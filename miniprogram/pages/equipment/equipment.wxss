@@ -1,0 +1,4 @@
+.capture{padding:20rpx}.photo{position:relative;width:100%;overflow:hidden;border-radius:24rpx;background:#e9edf4}.photo-image{position:absolute;left:0;top:0;display:block;width:100%}
+.photo-empty{min-height:330rpx;border-radius:24rpx;background:#edf1fb;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25rpx;gap:8rpx}.photo-symbol{font-size:64rpx;color:#2956dc;line-height:1.3}
+.detection{position:absolute;border:3rpx solid #95edb8;background:rgba(34,140,93,.08);box-sizing:border-box;pointer-events:none}.detection-label{position:absolute;left:0;top:0;background:#123f2f;color:#fff;font-size:21rpx;line-height:1.4;padding:3rpx 7rpx;border-radius:0 0 9rpx 0;white-space:nowrap}
+.model-state{border:1rpx solid #e1e6f1}.capture .buttons button{padding-left:12rpx;padding-right:12rpx}

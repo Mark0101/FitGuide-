@@ -1,0 +1,14 @@
+<view class="wrap">
+  <view class="row"><text class="eyebrow">FITGUIDE</text><view class="connection" bindtap="settings" hover-class="touch">{{connected === null ? '连接设置' : connected ? '● 服务已连接' : '连接服务 ›'}}</view></view>
+  <text class="h1">训练</text><text class="intro">选一个动作，准备好就开始。</text>
+  <view class="hero">
+    <image class="hero-art" src="/assets/orbit.svg" mode="aspectFit" />
+    <text class="hero-kicker">01 / 实时训练</text><text class="hero-title">跟着动作练</text>
+    <text class="hero-copy">实时计数，关键时刻给你提示。</text>
+    <button class="hero-button" hover-class="touch" bindtap="detail">练习{{latestName}} <text>›</text></button>
+  </view>
+  <view class="buttons quick"><button class="quiet" hover-class="touch" bindtap="upload">上传分析</button><button class="quiet" hover-class="touch" bindtap="plan">训练计划</button></view>
+  <view class="equipment-entry" bindtap="equipment" hover-class="touch"><text class="mark mint">AI</text><view class="grow"><text class="name">识别手边的器材</text><text class="muted small">拍照确认器材，发现可练动作</text></view><text class="chevron">›</text></view>
+  <text class="section">动作库</text>
+  <view class="group"><view class="list-row" wx:for="{{items}}" wx:key="id" data-id="{{item.id}}" bindtap="detail" hover-class="touch"><text class="mark {{item.color}}">{{item.mark}}</text><view class="grow"><text class="name">{{item.name}}</text><text class="muted small">{{item.area}} · {{item.equipmentText}}</text></view><text class="chevron">›</text></view></view>
+</view>

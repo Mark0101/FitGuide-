@@ -1,0 +1,8 @@
+{
+  "appid": "wx2d11419930485a82",
+  "projectname": "FitGuide",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "miniprogram/",
+  "setting": { "urlCheck": true, "es6": true },
+  "packOptions": { "ignore": [] }
+}

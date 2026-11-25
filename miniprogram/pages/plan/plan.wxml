@@ -1,0 +1,17 @@
+<view class="wrap"><text class="eyebrow">MY ROUTINE</text><text class="h1">训练计划</text><text class="intro">先确认手边的器械，再选择这次要练的动作。</text>
+<view class="card"><text class="name">手边的器械</text><view class="chip-list"><button wx:for="{{equipment}}" wx:key="id" class="chip {{item.active ? 'on' : ''}}" data-id="{{item.id}}" bindtap="toggleEq" disabled="{{busy}}">{{item.name}}</button></view>
+<button class="primary spaced" bindtap="recognize" disabled="{{busy}}">拍照识别器材</button>
+<view class="buttons spaced"><button class="quiet" bindtap="scan" disabled="{{busy}}">扫码添加器械</button><button class="secondary" bindtap="suggest" disabled="{{busy || !equipmentSelected.length}}">推荐可练动作</button></view>
+<text wx:if="{{filtered && !selected.length}}" class="muted spaced">当前器械没有对应的完整组合，可以补选或手动选择动作。</text></view>
+<view class="card"><text class="name">本次动作</text><view class="chip-list"><button wx:for="{{items}}" wx:key="id" class="chip {{item.active ? 'on' : ''}}" data-id="{{item.id}}" bindtap="toggle" disabled="{{busy}}">{{item.name}}</button></view>
+<text class="label">计划名称</text><input class="field" value="{{name}}" data-key="name" bindinput="edit" maxlength="30" disabled="{{busy}}"/>
+<text class="label">每组次数（1–50）</text><input class="field" type="number" value="{{target_repetitions}}" data-key="target_repetitions" bindinput="edit" disabled="{{busy}}"/>
+<text class="label">组数（1–12）</text><input class="field" type="number" value="{{sets}}" data-key="sets" bindinput="edit" disabled="{{busy}}"/>
+<text class="label">组间休息（秒）</text><input class="field" type="number" value="{{rest_seconds}}" data-key="rest_seconds" bindinput="edit" disabled="{{busy}}"/>
+<text wx:if="{{error}}" class="error">{{error}}</text>
+<text wx:if="{{saved}}" class="muted ok spaced">已保存训练计划。</text></view>
+<button class="primary" bindtap="save" loading="{{busy}}" disabled="{{busy}}">保存计划</button>
+<button class="secondary spaced" wx:if="{{active}}" bindtap="resume">继续未完成的计划</button>
+<button class="quiet spaced" wx:if="{{active}}" bindtap="end">结束当前计划</button>
+<button class="quiet spaced" wx:if="{{saved && !active}}" bindtap="train">按计划开始训练</button>
+</view><privacy-sheet id="privacy" />

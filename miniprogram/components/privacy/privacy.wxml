@@ -1,0 +1,9 @@
+<view wx:if="{{visible}}" class="shade" catchtouchmove="preventScroll">
+  <view class="sheet">
+    <text class="title">使用前请阅读隐私说明</text>
+    <text class="description">FitGuide 使用相机或您选择的照片和视频进行训练分析。分析时，画面会发送至 FitGuide 分析服务；拍照识别器材时，照片还会发送至百度 EasyDL 在线模型。</text>
+    <button class="link" bindtap="policy">查看小程序隐私保护指引</button>
+    <button class="agree" id="privacy-agree" open-type="agreePrivacyAuthorization" bindagreeprivacyauthorization="agree">同意并继续</button>
+    <button class="decline" bindtap="decline">暂不同意</button>
+  </view>
+</view>

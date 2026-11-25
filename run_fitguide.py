@@ -1,0 +1,53 @@
+"""Run the local service and print the phone connection details."""
+import argparse
+import getpass
+import os
+import secrets
+import socket
+
+
+def lan_ip():
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+            sock.connect(("192.0.2.1", 9))  # routing lookup; no datagram sent
+            return sock.getsockname()[0]
+    except OSError:
+        return "电脑局域网IP"
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--lan", action="store_true", help="allow devices on the local network")
+    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--configure-equipment", action="store_true", help="enter the EasyDL API URL and application credentials for this run")
+    args = parser.parse_args()
+    if args.configure_equipment:
+        from backend.equipment import valid_service_url
+        endpoint = input("EasyDL 服务详情中的接口地址: ").strip().rstrip("/")
+        if not valid_service_url(endpoint):
+            parser.error("接口地址格式不正确，请完整复制 EasyDL 服务详情中的 HTTPS 地址")
+        key = getpass.getpass("EasyDL API Key（输入时不显示）: ").strip()
+        secret = getpass.getpass("EasyDL Secret Key（输入时不显示）: ").strip()
+        if not key or not secret:
+            parser.error("未输入完整应用密钥；不配置模型时可直接省略 --configure-equipment")
+        os.environ["EASYDL_API_URL"] = endpoint
+        os.environ["EASYDL_API_KEY"] = key
+        os.environ["EASYDL_SECRET_KEY"] = secret
+    if args.lan:
+        os.environ.setdefault("FITGUIDE_ACCESS_KEY", secrets.token_urlsafe(9))
+        if not os.environ["FITGUIDE_ACCESS_KEY"]:
+            parser.error("LAN mode requires a non-empty FITGUIDE_ACCESS_KEY")
+        print(f"手机连接地址: http://{lan_ip()}:{args.port}", flush=True)
+        print(f"连接密钥: {os.environ['FITGUIDE_ACCESS_KEY']}", flush=True)
+    print(f"本机地址: http://127.0.0.1:{args.port}", flush=True)
+    if all(os.environ.get(name, "").strip() for name in
+           ("EASYDL_API_URL", "EASYDL_API_KEY", "EASYDL_SECRET_KEY")):
+        print("器材识别: 已填写 EasyDL 在线模型配置，实际可用性将在首次识别时验证", flush=True)
+    else:
+        print("器材识别: 未配置；手选与扫码仍可用。配置模型时加 --configure-equipment", flush=True)
+    import uvicorn
+    uvicorn.run("backend.main:app", host="0.0.0.0" if args.lan else "127.0.0.1", port=args.port)
+
+
+if __name__ == "__main__":
+    main()

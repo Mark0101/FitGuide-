@@ -1,0 +1,24 @@
+<view class="wrap" wx:if="{{item}}">
+  <text class="eyebrow">LIVE / 实时训练</text><text class="h1">{{item.name}}</text>
+  <text class="intro">{{item.angle}}</text>
+  <view class="card" wx:if="{{plan}}">
+    <text class="name">第 {{plan.group}} / {{plan.sets}} 组 · 目标 {{plan.target}} 次</text>
+    <view class="row" wx:if="{{rest}}"><text class="muted">组间休息 {{rest}} 秒</text><button class="quiet" bindtap="skipRest">跳过</button></view>
+  </view>
+  <view class="camera-shell">
+    <camera wx:if="{{camera}}" class="camera" data-generation="{{generation}}" device-position="{{position}}" flash="off" frame-size="small" resolution="medium" bindinitdone="cameraReady" binderror="cameraError" bindstop="cameraStop" />
+    <view wx:else class="camera-empty"><text>打开相机后，把人和训练器械放入画面。</text><button class="secondary" bindtap="enable">打开手机相机</button></view>
+  </view>
+  <view wx:if="{{camera}}" class="camera-tools"><button class="quiet" disabled="{{!ready || running || busy}}" bindtap="switchCamera">{{position === 'back' ? '切到前置' : '切到后置'}}</button><button class="quiet" bindtap="rotate">校正 {{rotation}}°</button><button class="quiet" bindtap="toggleVoice">语音{{voice ? '开' : '关'}}</button></view>
+  <view class="card counts"><view class="row"><view><text class="muted">已完成</text><text class="stat">{{repetitions}}</text><text> 次</text></view><view><text class="name">{{phase}}</text><text class="muted">{{view || (ready ? '相机已就绪' : '等待相机')}}</text></view></view>
+    <text wx:if="{{cue || hint}}" class="status">{{cue || hint}}</text>
+  </view>
+  <view class="buttons" wx:if="{{camera || sid}}">
+    <button wx:if="{{running}}" class="quiet" bindtap="pause">暂停</button>
+    <button wx:else class="primary" loading="{{busy}}" disabled="{{!ready || busy || rest}}" bindtap="start">{{sid ? '继续' : '开始检测'}}</button>
+    <button wx:if="{{sid}}" class="{{running ? 'primary' : 'secondary'}}" disabled="{{busy}}" bindtap="finish">结束并复盘</button>
+  </view>
+  <text class="error" wx:if="{{error}}">{{error}}</text>
+  <button wx:if="{{error && !camera}}" class="quiet spaced" bindtap="settings">检查相机权限</button>
+</view>
+<privacy-sheet id="privacy" />

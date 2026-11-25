@@ -1,0 +1,162 @@
+const {call} = require('../../lib/api')
+const {find} = require('../../lib/catalog')
+const {sizeFrame,privacy} = require('../../lib/camera')
+const routine=require('../../lib/routine')
+Page({
+  data:{ item:null,camera:false,ready:false,generation:0,position:'back',rotation:0,voice:true,
+    busy:false,running:false,sid:'',repetitions:0,phase:'等待开始',hint:'',cue:'',view:'',error:'',plan:null,rest:0 },
+  onLoad(o) {
+    const item=find(o.id)
+    wx.setStorageSync('fitguide.lastExercise',item.id)
+    this.setData({item,voice:wx.getStorageSync('fitguide.voice') !== false})
+    this.audio = wx.createInnerAudioContext()
+    const s=routine.step(routine.get())
+    if(s && s.exercise===o.id && s.runId===o.run && s.index===Number(o.step)){
+      this.setData({plan:s})
+      this.tickRest()
+    }
+  },
+  tickRest(){
+    clearTimeout(this.restTimer)
+    if(!this.data.plan || this.hidden || this.destroyed)return
+    const rest=Math.max(0,Math.ceil((this.data.plan.readyAt-Date.now())/1000))
+    this.setData({rest})
+    if(rest)this.restTimer=setTimeout(()=>this.tickRest(),1000)
+  },
+  skipRest(){routine.skipRest();this.setData({'plan.readyAt':0});this.tickRest()},
+  async enable() {
+    if (this.enabling) return
+    this.enabling=true
+    this.setData({error:''})
+    try {
+      await privacy()
+      await new Promise((resolve,reject)=>wx.authorize({scope:'scope.camera',success:resolve,fail:reject}))
+      if (!this.destroyed && !this.hidden) this.mountCamera(this.data.position)
+    } catch(e) {
+      if (!this.destroyed) this.setData({error:'请同意隐私说明并开启相机权限，再试一次。'})
+    } finally { this.enabling=false }
+  },
+  settings() { wx.openSetting({success:r=>{if(r.authSetting['scope.camera'] && !this.destroyed)this.setData({error:''})}}) },
+  mountCamera(position){
+    this.setData({camera:true,ready:false,position,generation:this.data.generation+1,error:''})
+  },
+  currentCamera(e){
+    return this.data.camera && !this.hidden && !this.destroyed &&
+      Number(e.currentTarget.dataset.generation)===this.data.generation
+  },
+  cameraReady(e){ if (this.currentCamera(e)) this.setData({ready:true,error:''}) },
+  cameraError(e){
+    if (e && !this.currentCamera(e)) return
+    this.pause()
+    this.setData({camera:false,ready:false,error:'相机已停止。请检查相机权限，再重新打开。'})
+  },
+  cameraStop(e){ this.cameraError(e) },
+  switchCamera(){
+    if (this.data.running || this.data.busy) return
+    this.setData({ready:false,camera:false,rotation:0},()=>{
+      if(!this.destroyed && !this.hidden) this.mountCamera(this.data.position==='back'?'front':'back')
+    })
+  },
+  rotate(){
+    this.resetFrame=true
+    this.orientationRevision=(this.orientationRevision || 0)+1
+    this.setData({rotation:(this.data.rotation+90)%360,hint:'',cue:'',view:''})
+  },
+  async start(){
+    if (!this.data.ready || this.data.busy || this.data.running || this.data.rest) return
+    this.setData({busy:true,error:'',cue:''})
+    try {
+      if (!this.data.sid){
+        const res=await call('/api/session/start',{method:'POST',data:{exercise:this.data.item.id}})
+        if(this.destroyed)return
+        this.setData({sid:res.session_id})
+      }
+      if (this.destroyed || this.hidden || !this.data.ready) return
+      const ctx=wx.createCameraContext()
+      if (!ctx.onCameraFrame) throw new Error('当前微信版本不支持连续取帧，请升级微信或使用上传分析')
+      this.startedAt=this.startedAt || Date.now()
+      this.lastSent=0; this.failures=0; this.resetFrame=true
+      const listener=ctx.onCameraFrame(f=>{if(this.listener===listener)this.frame(f)})
+      this.listener=listener
+      this.setData({running:true,phase:'找到起始姿势'})
+      listener.start({fail:()=>{if(this.listener===listener)this.cameraError()}})
+      wx.setKeepScreenOn({keepScreenOn:true})
+    } catch(e) { if(!this.destroyed)this.setData({error:e.message}) }
+    finally { if(!this.destroyed)this.setData({busy:false}) }
+  },
+  async frame(frame){
+    const now=Date.now()
+    if (!this.data.running || this.pending || now-this.lastSent<145) return
+    const f=sizeFrame(frame,384)
+    if (!f) return
+    this.lastSent=now
+    const {sid,rotation}=this.data
+    const revision=this.orientationRevision
+    const listener=this.listener
+    const aspect = f.width > f.height ? 'landscape' : 'portrait'
+    if(this.lastAspect && this.lastAspect!==aspect)this.resetFrame=true
+    this.lastAspect=aspect
+    const task=call('/api/session/'+sid+'/frame?width='+f.width+'&height='+f.height+'&ms='+Math.max(0,now-this.startedAt)+'&rotation='+rotation+'&reset='+Boolean(this.resetFrame),
+      {method:'POST',data:f.data,header:{'content-type':'application/octet-stream'},timeout:4500})
+    this.pending=task
+    try {
+      const r=await task
+      if (!this.data.running || this.destroyed || this.listener!==listener || this.orientationRevision!==revision) return
+      this.failures=0; this.resetFrame=false
+      this.setData({repetitions:r.repetitions,phase:r.phase,hint:r.hint,view:r.view || '',error:'',
+        ...(r.cue ? {cue:r.cue.text} : {})})
+      if(r.cue && this.data.voice && this.audio){
+        this.audio.stop(); this.audio.src='/assets/voice/'+r.cue.code+'.wav'; this.audio.play()
+      }
+      if(r.cue){
+        clearTimeout(this.cueTimer)
+        this.cueTimer=setTimeout(()=>{if(!this.destroyed)this.setData({cue:''})},4200)
+      }
+    } catch(e){
+      if (!e.aborted && this.data.running && this.listener===listener && !this.destroyed && (e.status===404 || ++this.failures>=3)) {
+        this.pause()
+        if(e.status===404){
+          this.startedAt=null
+          this.setData({sid:'',repetitions:0,hint:'',view:'',error:e.message})
+        }else this.setData({error:e.message+'。恢复连接后可继续。'})
+      }
+    } finally { if(this.pending===task)this.pending=null }
+  },
+  toggleVoice(){ const voice=!this.data.voice; wx.setStorageSync('fitguide.voice',voice); if(!voice && this.audio)this.audio.stop(); this.setData({voice}) },
+  pause(){
+    if (this.listener) { const listener=this.listener; this.listener=null; listener.stop() }
+    if (this.audio) this.audio.stop()
+    if (this.data.running){
+      this.setData({running:false,phase:'已暂停',cue:''})
+      wx.setKeepScreenOn({keepScreenOn:false})
+    }
+  },
+  async finish(){
+    if(!this.data.sid || this.data.busy)return
+    this.pause()
+    this.setData({busy:true,error:''})
+    try {
+      if(this.pending) await this.pending.catch(()=>{})
+      const summary=await call('/api/session/'+this.data.sid+'/finish',{method:'POST'})
+      if(this.destroyed)return
+      const p=this.data.plan
+      const planReview=routine.advance(p,summary) ||
+        (p ? {retry:true,runId:p.runId,nextIndex:p.index,group:p.group,sets:p.sets,target:p.target} : null)
+      wx.setStorageSync('fitguide.lastReview',{...summary,planReview})
+      this.setData({sid:'',repetitions:0,camera:false,ready:false,hint:'',view:'',cue:'',phase:'等待开始'})
+      this.startedAt=null
+      if(!this.hidden)wx.redirectTo({url:'/pages/review/review?origin=live'})
+    } catch(e) {if(!this.destroyed)this.setData({error:e.message})}
+    finally { if(!this.destroyed)this.setData({busy:false}) }
+  },
+  onShow(){this.hidden=false;this.tickRest()},
+  onHide(){this.hidden=true;clearTimeout(this.restTimer);this.pause();this.setData({camera:false,ready:false})},
+  onUnload(){
+    this.destroyed=true
+    this.pause()
+    if(this.pending)this.pending.abort()
+    if(this.audio)this.audio.destroy()
+    clearTimeout(this.cueTimer)
+    clearTimeout(this.restTimer)
+  }
+})

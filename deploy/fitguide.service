@@ -1,0 +1,23 @@
+[Unit]
+Description=FitGuide API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+WorkingDirectory=/opt/fitguide
+StateDirectory=fitguide
+Environment=FITGUIDE_DATA_DIR=/var/lib/fitguide
+EnvironmentFile=/etc/fitguide/fitguide.env
+ExecStart=/opt/fitguide/.venv/bin/uvicorn backend.main:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

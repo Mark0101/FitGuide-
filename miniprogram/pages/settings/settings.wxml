@@ -1,0 +1,8 @@
+<view class="wrap"><text class="eyebrow">SETUP</text><text class="h1">连接分析服务</text>
+<text class="intro">{{cloud ? '使用微信登录连接 FitGuide 云端服务。' : '手机和电脑连接同一个 Wi-Fi，然后填入电脑端启动时显示的地址。'}}</text>
+<view class="card"><block wx:if="{{!cloud}}"><text class="label">服务地址</text><input class="field" type="text" value="{{url}}" bindinput="change" data-key="url" maxlength="120" placeholder="http://192.168.1.20:8000" />
+<text class="label">连接密钥</text><input class="field" value="{{token}}" bindinput="change" data-key="token" password maxlength="128" placeholder="复制电脑端显示的密钥" /></block>
+<button class="primary spaced" bindtap="connect" loading="{{busy}}" disabled="{{busy}}">{{cloud ? '检查云端服务' : '测试并保存'}}</button>
+<text wx:if="{{feedback}}" class="{{ok ? 'muted ok spaced' : 'error'}}">{{feedback}}</text></view>
+<view wx:if="{{equipment}}" class="card"><text class="name">器材识别服务</text><text class="muted">{{equipment.message}}</text><text wx:if="{{equipment.configured}}" class="muted small spaced">模型：{{equipment.model_id}}</text></view>
+<text class="muted">{{cloud ? '照片、视频和相机画面发送到 FitGuide 云端服务，训练记录保存在云端。' : '照片、视频和相机画面发送到你填写的服务，训练记录保存在电脑上。'}}</text></view>

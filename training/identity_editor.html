@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>模型选人复核</title>
+<style>body{font:16px/1.6 system-ui;margin:20px}img{max-height:62vh;max-width:100%}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}button,select{padding:8px;margin:5px}@media(max-width:700px){section{display:block}}</style>
+<h1>Full／Heavy 选人复核</h1><p>这里只判断骨架是否属于正在训练的运动者，不判断动作对错。绿点也可能跟错人。全图复核已导入，请补充两种人工裁剪结果。</p>
+<button onclick="index=Math.max(0,index-1);show()">上一帧</button><button onclick="index=Math.min(items.length-1,index+1);show()">下一帧</button><select id="frames" onchange="index=+this.value;show()"></select><button onclick="download()">导出选人复核 JSON</button>
+<label>导入进度 JSON <input type="file" accept=".json" onchange="loadFile(this)"></label><a href="review.html">原图点位复核</a><p id="progress"></p><h3 id="title"></h3><section id="models"></section>
+<script>
+const items=__ITEMS__,models=__MODELS__,storage='fitguide_identity_v1';
+let index=0,identity=__IDENTITY__;
+const states=['same','different','undetected','uncertain'];
+function merge(records){for(const v of items){identity[v.id] ||= {};for(const [m,s] of Object.entries(records[v.id]||{})){if(models.includes(m)&&states.includes(s))identity[v.id][m]=s}}}
+merge(JSON.parse(localStorage.getItem(storage)||'{}'));
+document.getElementById('frames').innerHTML=items.map((v,i)=>`<option value="${i}">${i+1} ${v.id}</option>`).join('');
+function show(){const v=items[index];document.getElementById('frames').value=index;
+ document.getElementById('title').textContent=`${index+1}/${items.length} ${v.id}`;
+ document.getElementById('progress').textContent=models.map(m=>`${m}: ${items.filter(v=>states.includes(identity[v.id]?.[m])).length}/${items.length}`).join('；');
+ document.getElementById('models').innerHTML=models.map(m=>`<article><h3>${(m.startsWith('1_')?'Full':'Heavy')+' / '+(m.endsWith('_roi')?'人工裁剪':'全图')}</h3><select data-model="${m}" onchange="set(this)">${[['','尚未复核'],['same','跟对运动者'],['different','跟到其他人'],['undetected','未检出目标'],['uncertain','无法确认']].map(([value,label])=>`<option value="${value}" ${identity[v.id]?.[m]===value?'selected':''}>${label}</option>`).join('')}</select><br><img src="${m}_${v.id}.jpg"></article>`).join('');}
+function set(el){let a=identity[items[index].id]||(identity[items[index].id]={});a[el.dataset.model]=el.value;localStorage.setItem(storage,JSON.stringify(identity));show()}
+function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,identity},null,2)],{type:'application/json'}));a.download='reference_identity.json';a.click();URL.revokeObjectURL(a.href)}
+async function loadFile(input){try{let d=JSON.parse(await input.files[0].text());if(d.version!==1||!d.identity)throw Error('文件格式不匹配');merge(d.identity);localStorage.setItem(storage,JSON.stringify(identity));show()}catch(e){alert(e.message)}}
+show();
+</script></html>

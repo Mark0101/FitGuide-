@@ -1,0 +1,7 @@
+{"items":[
+  {"exercise":"squat","title":"The Back Squat","provider":"CrossFit","url":"https://www.crossfit.com/essentials/the-back-squat"},
+  {"exercise":"deadlift","title":"The Deadlift","provider":"CrossFit","url":"https://www.crossfit.com/essentials/the-deadlift"},
+  {"exercise":"bench_press","title":"The Bench Press","provider":"CrossFit","url":"https://www.crossfit.com/essentials/the-bench-press"},
+  {"exercise":"dumbbell_lateral_raise","title":"Dumbbell Lateral Raise","provider":"Catalyst Athletics","url":"https://www.catalystathletics.com/exercise/825/Dumbbell-Lateral-Raise/"},
+  {"exercise":"pull_up","title":"The Strict Pull-Up","provider":"CrossFit","url":"https://www.crossfit.com/essentials/the-strict-pull-up"}
+]}

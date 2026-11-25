@@ -1,0 +1,173 @@
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const path = require('node:path')
+const root = path.resolve(__dirname,'../miniprogram')
+const read = file => fs.readFileSync(path.join(root,file),'utf8').replace(/^\uFEFF/,'')
+let config, component, app, privacyHandler, current, pending, lastRoute, keepAwake, listener
+let now=10000, started=0
+const requests=[]
+const storage=new Map()
+Date.now=()=>now
+global.Page=value=>{config=value}
+global.Component=value=>{component=value}
+global.App=value=>{app=value}
+global.getCurrentPages=()=>[current]
+global.wx={
+  getStorageSync:k=>storage.get(k),
+  setStorageSync:(k,v)=>storage.set(k,structuredClone(v)),
+  removeStorageSync:k=>storage.delete(k),
+  onNeedPrivacyAuthorization:handler=>{privacyHandler=handler},
+  requirePrivacyAuthorize:opts=>privacyHandler(r=>r.event==='agree'?opts.success(r):opts.fail(r)),
+  authorize:opts=>{assert.equal(opts.scope,'scope.camera');opts.success()},
+  createInnerAudioContext:()=>({stop(){},play(){},destroy(){}}),
+  createCameraContext:()=>({onCameraFrame:fn=>{
+    listener={callback:fn,active:false,start(){this.active=true},stop(){this.active=false}}
+    return listener
+  }}),
+  setKeepScreenOn:opts=>{keepAwake=opts.keepScreenOn},
+  redirectTo:opts=>{lastRoute=opts.url},
+  request:opts=>{
+    const url=new URL(opts.url)
+    requests.push({opts,url})
+    if(url.pathname.endsWith('/start')) {
+      started++
+      opts.success({statusCode:200,data:{session_id:'local-test'}})
+    }else if(url.pathname.endsWith('/finish')){
+      opts.success({statusCode:200,data:{exercise:'squat',repetitions:2,valid_frames:2,pose_coverage:1}})
+    }else{
+      pending=opts
+    }
+    return {abort(){opts.fail({errMsg:'request:fail abort'})}}
+  }
+}
+function mount(def){
+  const obj={...def,data:structuredClone(def.data)}
+  obj.setData=(changes,done)=>{
+    for(const [key,value] of Object.entries(changes)){
+      const route=key.split('.'), field=route.pop()
+      route.reduce((data,part)=>data[part],obj.data)[field]=value
+    }
+    if(done)done()
+  }
+  return obj
+}
+function markup(file, handlers){
+  const source=read(file)
+  const tokens=/<(\/?)([\w-]+)((?:"[^"]*"|'[^']*'|[^'">])*)>/g
+  const stack=[]
+  for(const [tag,close,name,attrs] of source.matchAll(tokens)){
+    if(close)assert.equal(stack.pop(),name,file+' '+tag)
+    else if(!/\/\s*$/.test(attrs))stack.push(name)
+    for(const [,method] of attrs.matchAll(/(?:^|\s)(?:bind|catch)[\w:-]+="(\w+)"/g)){
+      assert.equal(typeof handlers[method],'function',file+': '+method)
+    }
+  }
+  assert.deepEqual(stack,[],file)
+}
+function page(file){
+  const modulePath=path.join(root,file+'.js')
+  delete require.cache[require.resolve(modulePath)]
+  require(modulePath)
+  markup(file+'.wxml',config)
+  return mount(config)
+}
+async function test(){
+  const manifest=JSON.parse(read('app.json'))
+  const demos=JSON.parse(read('../backend/data/demo_videos.json')).items
+  const catalog=require(path.join(root,'lib/catalog.js')).items
+  assert.deepEqual(demos.map(x=>x.url),catalog.map(x=>x.url))
+  for(const p of manifest.pages){
+    const settings=JSON.parse(read(p+'.json'))
+    page(p)
+    for(const src of Object.values(settings.usingComponents || {})){
+      assert.equal(JSON.parse(read(src.slice(1)+'.json')).component,true)
+    }
+  }
+  for(const tab of manifest.tabBar.list){
+    assert.ok(manifest.pages.includes(tab.pagePath))
+    assert.ok(fs.existsSync(path.join(root,tab.iconPath)))
+    assert.ok(fs.existsSync(path.join(root,tab.selectedIconPath)))
+  }
+  require(path.join(root,'app.js'))
+  app.onLaunch()
+  require(path.join(root,'components/privacy/privacy.js'))
+  markup('components/privacy/privacy.wxml',component.methods)
+  const dialog=mount({...component,...component.methods})
+
+  const routine=require(path.join(root,'lib/routine.js'))
+  const plan=routine.begin({exercises:['squat','pull_up'],sets:2,target_repetitions:5,rest_seconds:10})
+  const live=page('pages/live/live')
+  live.selectComponent=id=>id==='#privacy'?dialog:null
+  current=live
+  live.onLoad({id:'squat',run:plan.runId,step:0})
+  live.onShow()
+  let enabling=live.enable()
+  assert.equal(dialog.data.visible,true)
+  dialog.decline()
+  await enabling
+  assert.equal(live.data.camera,false)
+  enabling=live.enable()
+  dialog.agree()
+  await enabling
+  assert.equal(live.data.camera,true)
+  const cameraEvent=()=>({currentTarget:{dataset:{generation:live.data.generation}}})
+  live.cameraReady(cameraEvent())
+  const oldEvent=cameraEvent()
+  live.switchCamera()
+  live.cameraStop(oldEvent)
+  assert.equal(live.data.position,'front')
+  assert.equal(live.data.camera,true)
+  live.cameraReady(cameraEvent())
+  await live.start()
+  assert.equal(started,1)
+  assert.ok(keepAwake && listener.active)
+
+  const frame={width:640,height:480,data:new ArrayBuffer(640*480*4)}
+  listener.callback(frame)
+  assert.equal(pending.data.byteLength,384*288*4)
+  assert.equal(requests.at(-1).url.searchParams.get('reset'),'true')
+  const frameReply=()=>pending.success({statusCode:200,data:{repetitions:2,phase:'完成一次',hint:'已识别姿态'}})
+  const n=requests.length
+  now+=200
+  listener.callback(frame)
+  assert.equal(requests.length,n)
+  frameReply()
+  await live.pending
+  assert.equal(live.data.repetitions,2)
+  live.onHide()
+  assert.equal(live.data.camera,false)
+  assert.equal(listener.active,false)
+  assert.equal(keepAwake,false)
+  live.onShow()
+  live.mountCamera('front')
+  live.cameraReady(cameraEvent())
+  await live.start()
+  assert.equal(started,1)
+  live.rotate()
+  now+=200
+  listener.callback(frame)
+  assert.equal(requests.at(-1).url.searchParams.get('rotation'),'90')
+  assert.equal(requests.at(-1).url.searchParams.get('reset'),'true')
+  const finish=live.finish()
+  frameReply()
+  await finish
+  live.onUnload()
+  assert.equal(lastRoute,'/pages/review/review?origin=live')
+
+  const review=page('pages/review/review')
+  review.onLoad({origin:'live'})
+  assert.equal(review.data.summary.repetitions,2)
+  review.again()
+  const next=routine.step(routine.get())
+  assert.equal(next.group,2)
+  assert.equal(next.readyAt,now+10000)
+  assert.equal(lastRoute,routine.url(next))
+  assert.equal(routine.advance(next,{exercise:'squat',valid_frames:0}),null)
+  assert.equal(routine.advance(plan,{exercise:'squat',valid_frames:1}),null)
+  routine.skipRest()
+  assert.equal(routine.step(routine.get()).readyAt,0)
+  routine.advance(next,{exercise:'squat',valid_frames:2})
+  assert.equal(routine.step(routine.get()).exercise,'pull_up')
+  console.log('Mini Program page wiring and simulated privacy, camera, pause/resume, review and plan: OK')
+}
+test().catch(error=>{console.error(error);process.exitCode=1})

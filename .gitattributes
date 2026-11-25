@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.wav binary
+*.mp4 binary
+*.mov binary
+*.joblib binary
+*.npz binary
+*.pt binary
+*.tflite binary
