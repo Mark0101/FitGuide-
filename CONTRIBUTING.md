@@ -29,7 +29,7 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe run_fitguide.py
 ```
 
-4. 按 README 用微信开发者工具导入根目录，设置本机的服务地址。手机连接时按 README 使用 `--lan` 启动并更新连接密钥。
+4. 按 README 用微信开发者工具导入 `miniprogram` 文件夹，设置本机的服务地址。手机连接时按 README 使用 `--lan` 启动并更新连接密钥。
 5. EasyDL 密钥和微信 AppSecret 各自在本机或服务器配置；仓库只保留占位模板。AppID 是项目标识，不等于 AppSecret。
 
 新电脑若只开发页面和后台，不必安装时序训练依赖或下载 Fitness-AQA。研究环境见 [研发状态与本地数据](docs/研发状态与本地数据.md)。
