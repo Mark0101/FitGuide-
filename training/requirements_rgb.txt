@@ -1,0 +1,4 @@
+# CUDA 12.8 wheels support the local RTX 5060; use the official cu128 index.
+-r requirements.txt
+torch==2.7.1
+torchvision==0.22.1
