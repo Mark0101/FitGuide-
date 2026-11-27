@@ -16,6 +16,8 @@ const items = [
    source:'CrossFit', url:'https://www.crossfit.com/essentials/the-strict-pull-up', joint:'肘关节'}
 ]
 items.forEach(item => {item.equipmentText = item.equipment.join(' · ')})
-function find(id) { return items.find(x => x.id === id) || items[0] }
+const qualityItems = [Object.assign({}, items[0], {name:'杠铃深蹲'}),
+  {id:'barbell_row', name:'杠铃划船', equipment:['杠铃'], angle:'侧面或斜侧面 · 躯干入镜'}]
+function find(id) { return items.find(x => x.id === id) || qualityItems.find(x => x.id === id) || items[0] }
 function matches(selected) { return items.filter(x => x.equipment.every(e => selected.indexOf(e) >= 0)) }
-module.exports = {items, find, matches}
+module.exports = {items, qualityItems, find, matches}

@@ -4,5 +4,5 @@
 <view wx:if="{{error}}" class="card"><text class="error">{{error}}</text><button class="secondary spaced" bindtap="load">重试</button></view>
 <view wx:elif="{{busy && !records.length}}" class="card muted">正在加载…</view>
 <view wx:elif="{{!records.length}}" class="card muted">完成第一组训练后，记录会显示在这里。</view>
-<view wx:else class="group"><view wx:for="{{records}}" wx:key="key" class="list-row" bindtap="open" data-index="{{index}}" hover-class="touch"><view class="grow"><text class="name">{{item.title}}</text><text class="muted small">{{item.kind}} · {{item.date}}</text></view><text class="pill">{{item.repetitions}} 次</text><text class="chevron">›</text></view></view>
+<view wx:else class="group"><view wx:for="{{records}}" wx:key="key" class="list-row" bindtap="open" data-index="{{index}}" hover-class="touch"><view class="grow"><text class="name">{{item.title}}</text><text class="muted small">{{item.kind}} · {{item.date}}</text></view><text class="pill">{{item.quality ? '动作评价' : item.repetitions + ' 次'}}</text><text class="chevron">›</text></view></view>
 </view>

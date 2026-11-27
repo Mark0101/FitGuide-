@@ -23,7 +23,8 @@ def exercise_server(photo, folder):
     token = "local-smoke-test"
     env = {**os.environ, "FITGUIDE_ACCESS_KEY": token,
            "FITGUIDE_DATA_DIR": str(folder/"data"), "MPLCONFIGDIR": str(folder/"mpl"),
-           "PYTHONIOENCODING": "utf-8"}
+           "PYTHONIOENCODING": "utf-8", "EASYDL_QUALITY_API_URL": "",
+           "EASYDL_QUALITY_API_KEY": "", "EASYDL_QUALITY_SECRET_KEY": ""}
 
     def request(path, method="GET", data=None, content="application/json", expected=200, auth=True):
         headers = {"Content-Type": content}
@@ -64,7 +65,9 @@ def exercise_server(photo, folder):
                     time.sleep(.2)
             assert health["pose_engine_available"], health
             request("/health", expected=401, auth=False)
-            ids = {x["id"] for x in request("/api/exercises")}
+            catalog = request("/api/exercises")
+            ids = {x["id"] for x in catalog if x["live_supported"]}
+            assert {x["id"] for x in catalog if x["quality_supported"]} == {"squat", "barbell_row"}
             assert ids == {"squat","deadlift","bench_press","dumbbell_lateral_raise","pull_up"}
             demos = request("/api/demo-videos")["items"]
             assert 5 <= len(demos) <= 15 and {d["exercise"] for d in demos} == ids
@@ -76,8 +79,7 @@ def exercise_server(photo, folder):
             assert (folder/"data"/"plans.json").is_file()
             print("Health, LAN key, exercise catalog, demos, equipment and plan: OK")
 
-            image = upload("image","test.jpg",photo.read_bytes(),"image/jpeg")
-            assert image["detected"] and image["angle"] is not None and image["repetitions"] is None, image
+            upload("image","test.jpg",photo.read_bytes(),"image/jpeg",503)
             upload("image","invalid.jpg",b"not a photo","image/jpeg",400)
             sid = request("/api/session/start","POST",{"exercise":"squat"})["session_id"]
             src = cv2.imread(str(photo))
@@ -101,22 +103,10 @@ def exercise_server(photo, folder):
             frame(src,400,expected=409)
             print("Real pose photo, phone-format RGBA, 90-degree correction, stale and invalid frames: OK")
 
-            path = folder/"fixture.mp4"
-            h,w = src.shape[:2]
-            writer = cv2.VideoWriter(str(path),cv2.VideoWriter_fourcc(*"mp4v"),15,(w,h))
-            assert writer.isOpened()
-            try:
-                for i in range(21):
-                    affine = cv2.getRotationMatrix2D((w/2,h/2),(i-10)*.55,1)
-                    writer.write(cv2.warpAffine(src,affine,(w,h),borderMode=cv2.BORDER_REPLICATE))
-            finally:
-                writer.release()
-            clip = upload("video",path.name,path.read_bytes(),"video/mp4")
-            assert clip["detected"] and clip["valid_frames"] > 1 and clip["duration_seconds"]==1.4, clip
-            saved = request(f"/api/session/{clip['session_id']}/finish","POST")
-            assert saved["source"]=="video" and request("/api/sessions")==[saved,live]
+            upload("video", "test.mp4", b"clip", "video/mp4", 503)
+            assert request("/api/sessions") == [live]
             assert len(list((folder/"data").iterdir())) == 2
-            print("MP4 decode and pose inference, live/video review, idempotent history and upload cleanup: OK")
+            print("Unconfigured quality API rejection, live review and history: OK")
         except BaseException:
             print(log.read_text(encoding="utf-8",errors="replace"), file=sys.stderr)
             raise

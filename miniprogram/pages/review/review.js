@@ -9,6 +9,7 @@ Page({data:{summary:null,coverage:0,tips:[],title:'',plan:null},onLoad(o){
   again(){
     const {summary,plan}=this.data
     if(!summary)return
+    if(summary.quality){wx.redirectTo({url:'/pages/upload/upload?id='+summary.exercise});return}
     if(plan && plan.finished){this.logs();return}
     const run=routine.get(), next=routine.step(run)
     if(next && plan && plan.runId===next.runId && plan.nextIndex===next.index){

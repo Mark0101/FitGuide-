@@ -179,14 +179,15 @@ class EquipmentDetector:
             raise EquipmentError(502, f"EasyDL 鉴权或接口权限校验失败（{code}: {message}）")
         raise EquipmentError(502, f"EasyDL 未能处理图片（{code}: {message}），请检查模型接口和上线状态")
 
-    def _predict(self, jpeg):
+    def _predict(self, jpeg, parameters=None, timeout=(5, 25)):
         for attempt in range(2):
             token = self._access_token(force_refresh=attempt > 0)
             try:
                 response = requests.post(self.endpoint, params={"access_token": token},
-                    json={"image": base64.b64encode(jpeg).decode(), "threshold": self.threshold},
+                    json={"image": base64.b64encode(jpeg).decode(), **(
+                        {"threshold": self.threshold} if parameters is None else parameters)},
                     headers={"Content-Type": "application/json", "Accept": "application/json"},
-                    timeout=(5, 25))
+                    timeout=timeout)
                 raw = response.content
             except requests.exceptions.Timeout:
                 raise EquipmentError(504, "EasyDL 模型响应超时，请稍后重试") from None

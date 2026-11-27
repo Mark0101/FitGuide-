@@ -1,13 +1,13 @@
-<view class="wrap"><text class="eyebrow">MEDIA REVIEW</text><text class="h1">上传分析</text><text class="intro">照片查看关节姿态，视频回看动作次数和节奏。</text>
+<view class="wrap"><text class="eyebrow">MEDIA REVIEW</text><text class="h1">上传分析</text><text class="intro">支持杠铃深蹲的深度、杠铃划船的躯干角度和下背部姿态。肩上推举暂未支持。照片评价当前画面，视频最多抽取 12 帧。</text>
 <view class="card"><text class="label">动作</text><picker range="{{items}}" range-key="name" value="{{index}}" disabled="{{busy}}" bindchange="pick"><view class="field row"><text>{{exercise.name}}</text><text class="chevron">›</text></view></picker>
 <button class="quiet spaced" bindtap="choose" disabled="{{busy}}">{{file ? '重新选择' : '从相册选择'}}</button>
 <image wx:if="{{file && file.type === 'image'}}" src="{{file.path}}" mode="aspectFit" class="skeleton spaced" />
 <text wx:if="{{file && file.type === 'video'}}" class="muted spaced">已选视频 · 最长 90 秒</text>
 <button wx:if="{{file}}" class="primary spaced" bindtap="analyze" loading="{{busy}}" disabled="{{busy}}">开始分析</button>
 <text wx:if="{{busy}}" class="muted spaced">{{progress < 100 ? '正在上传 ' + progress + '%' : '正在分析画面，请稍候'}}</text>
-<button wx:if="{{busy}}" class="quiet spaced" bindtap="cancel">取消上传</button><text wx:if="{{error}}" class="error">{{error}}</text></view>
-<view wx:if="{{result}}" class="card"><text class="name">分析结果</text>
-<text wx:if="{{!result.detected}}" class="muted">没有检测到足够清晰的姿态。试试让所需关节完整入镜。</text>
-<block wx:elif="{{file.type === 'image'}}"><text class="stat">{{result.angle}}°</text><text class="muted">{{exercise.joint}} · {{result.view || '视角未确定'}} · 单帧不计次</text></block>
-<block wx:else><text class="stat">{{result.repetitions}}</text><text> 次</text><text class="muted spaced">时长 {{result.duration_seconds}} 秒</text><text wx:for="{{result.feedback_summary}}" wx:key="code" class="muted spaced">{{item.text}} · {{item.count}} 次</text><button class="secondary spaced" bindtap="save" disabled="{{busy || saved}}">{{saved ? '已保存' : '保存并查看复盘'}}</button></block></view>
+<button wx:if="{{busy}}" class="quiet spaced" bindtap="cancel">取消等待</button><text wx:if="{{error}}" class="error">{{error}}</text></view>
+<view wx:if="{{result && result.quality}}" class="card"><text class="name">评价结果</text>
+<view wx:for="{{result.quality.findings}}" wx:key="code" class="spaced"><text class="name">{{item.code}} · {{item.title}}</text><text wx:if="{{item.advice}}" class="muted spaced">{{item.advice}}</text><text wx:if="{{file.type === 'video' && item.timestamps.length}}" class="muted small spaced">相关画面时间（秒）：{{item.timestamps}}</text></view>
+<text class="muted spaced">{{result.quality.notice}}</text><text class="muted small spaced">模型版本：{{result.quality.model_version}} · 已分析 {{result.quality.frames_analyzed}} 帧</text>
+<button wx:if="{{result.session_id}}" class="secondary spaced" bindtap="save" disabled="{{busy || saved}}">{{saved ? '已保存' : '保存并查看复盘'}}</button></view>
 </view><privacy-sheet id="privacy" />

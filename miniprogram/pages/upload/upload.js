@@ -1,9 +1,10 @@
-const {items,find}=require('../../lib/catalog')
+const {qualityItems:items}=require('../../lib/catalog')
 const {call,navigate}=require('../../lib/api')
 const {privacy}=require('../../lib/camera')
 Page({
   data:{items,index:0,exercise:items[0],file:null,busy:false,progress:0,result:null,error:'',saved:false},
-  onLoad(o){const exercise=find(o.id);this.setData({exercise,index:items.indexOf(exercise)})},
+  onLoad(o){const index=Math.max(0,items.findIndex(x=>x.id===o.id));this.setData({exercise:items[index],index,
+    error:o.id&&!items.some(x=>x.id===o.id)?'此动作暂未支持上传评价，请选择杠铃深蹲或杠铃划船。':''})},
   pick(e){const index=Number(e.detail.value);this.setData({index,exercise:items[index],result:null,saved:false,error:''})},
   async choose(){
     if(this.data.busy || this.choosing)return

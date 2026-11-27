@@ -20,7 +20,20 @@ def main():
     parser.add_argument("--lan", action="store_true", help="allow devices on the local network")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--configure-equipment", action="store_true", help="enter the EasyDL API URL and application credentials for this run")
+    parser.add_argument("--configure-quality", action="store_true", help="enter action-quality API configuration for this run")
     args = parser.parse_args()
+    if args.configure_quality:
+        from backend.equipment import valid_service_url
+        endpoint = input("动作评价 API 完整 HTTPS 地址: ").strip().rstrip("/")
+        if not valid_service_url(endpoint):
+            parser.error("请填写已发布图像分类 API 的完整 HTTPS 地址")
+        key = getpass.getpass("动作评价 API Key（输入隐藏）: ").strip()
+        secret = getpass.getpass("动作评价 Secret Key（输入隐藏）: ").strip()
+        version = input("实际发布的模型版本号: ").strip()
+        if not key or not secret or not version:
+            parser.error("动作模型密钥和版本号必须填写完整")
+        os.environ.update(EASYDL_QUALITY_API_URL=endpoint, EASYDL_QUALITY_API_KEY=key,
+                          EASYDL_QUALITY_SECRET_KEY=secret, EASYDL_QUALITY_MODEL_VERSION=version)
     if args.configure_equipment:
         from backend.equipment import valid_service_url
         endpoint = input("EasyDL 服务详情中的接口地址: ").strip().rstrip("/")

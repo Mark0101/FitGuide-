@@ -13,9 +13,9 @@ Page({
     const cfg={url,token:this.data.token.trim()}
     try {
       const result=await api.call('/health',cloud ? {timeout:5500} : {connection:cfg,timeout:5500})
-      if(!result.pose_engine_available || !result.version)throw new Error('服务未加载姿态模型，请检查服务端。')
+      if(!result.version)throw new Error('服务版本信息不完整，请检查服务端。')
       if(!cloud)api.setConnection(cfg)
-      this.setData({ok:true,feedback:'连接成功。现在可以开始训练。',equipment:result.equipment_model || null})
+      this.setData({ok:true,feedback:result.quality_model ? result.quality_model.message : '连接成功。',equipment:result.equipment_model || null})
     } catch(e){this.setData({ok:false,feedback:e.message,equipment:null})}
     finally{this.setData({busy:false})}
   }
