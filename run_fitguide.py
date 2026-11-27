@@ -54,6 +54,12 @@ def main():
         print(f"连接密钥: {os.environ['FITGUIDE_ACCESS_KEY']}", flush=True)
     print(f"本机地址: http://127.0.0.1:{args.port}", flush=True)
     if all(os.environ.get(name, "").strip() for name in
+           ("EASYDL_QUALITY_API_URL", "EASYDL_QUALITY_API_KEY", "EASYDL_QUALITY_SECRET_KEY")):
+        print("动作评价: 已填写 EasyDL 配置，实际可用性在首次调用时验证；版本标识: " +
+              os.environ.get("EASYDL_QUALITY_MODEL_VERSION", "unversioned"), flush=True)
+    else:
+        print("动作评价: 未配置；配置时加 --configure-quality", flush=True)
+    if all(os.environ.get(name, "").strip() for name in
            ("EASYDL_API_URL", "EASYDL_API_KEY", "EASYDL_SECRET_KEY")):
         print("器材识别: 已填写 EasyDL 在线模型配置，实际可用性将在首次识别时验证", flush=True)
     else:

@@ -2,6 +2,8 @@
 
 当前接入一个图像分类 API，六个标签必须为 `SS_error`、`SS_noerror`、`TorsoAngle_error`、`TorsoAngle_noerror`、`Lumbar_error`、`Lumbar_noerror`。
 
+2026-11-27 已完成少量真实图片、三段视频与保存流程验证，模型质量尚未验收，详见 [真实接口验收记录](EasyDL真实接口验收记录.md)。
+
 支持杠铃深蹲（SS）和杠铃划船（TorsoAngle、Lumbar）。肩上推举暂未支持。模型在百度推理，后端负责解码、抽帧、汇总与保存，小程序只访问后端。
 
 ## 本地启动
@@ -25,6 +27,7 @@ $env:EASYDL_QUALITY_THRESHOLD='0.8'
 - `POST /api/analyze/image`：multipart `image`、`exercise`，支持 `squat`、`barbell_row`。单张图片不计次、不保存视频会话。
 - `POST /api/analyze/video`：multipart `video`、`exercise`。最大 40 MB、90 秒；最多均匀抽取 12 帧。建议先使用 10–30 秒的短视频。
 - 原响应增加 `quality`：`provider`、`model_version`、`status`、`findings`、`frames_analyzed`、`threshold`、`calibrated`、`notice`。每项 finding 包含 `code`、`status`、`title`、`advice`、`timestamps`、`evidence_count`。
+- `quality.frame_predictions` 保留每帧最高分类标签、置信度与时间戳，仅用于复核，不把置信度当作准确率。新增字段需要重启后端后生效，旧保存记录仍兼容。
 - 视频返回 `session_id`，通过原 `POST /api/session/{id}/finish` 保存分析快照，重复保存不会产生重复记录。会话 30 分钟过期，记录沿用现有按用户保存方式。
 - 每帧只采用全局最高分标签，不能把单标签分类的多个分数解释成独立错误概率。其他动作的预测不作为所选动作的证据。
 - 测试阈值为 0.8；视频至少两帧出现同类高分 error 才提示。没有任何高分 error 且至少两帧对应 noerror，才显示该项抽样未检出；其余为 uncertain。图片只需要一帧。

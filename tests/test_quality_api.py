@@ -39,6 +39,15 @@ class QualityTests(unittest.TestCase):
         result = summarize('squat', [observation('SS_error', i) for i in (1, 2)], 'v1', .8, True)
         self.assertEqual(result['findings'][0]['timestamps'], [1, 2])
         self.assertTrue(result['findings'][0]['advice'])
+        self.assertEqual(result['frame_predictions'], [observation('SS_error', i) for i in (1, 2)])
+        self.assertFalse(result['calibrated'])
+
+    def test_diagnostic_evidence_preserves_low_confidence_and_competing_task(self):
+        observations = [observation('Lumbar_error', 1, .6), observation('TorsoAngle_noerror', 2, .95)]
+        result = summarize('barbell_row', observations, 'pending-version', .8, True)
+        self.assertEqual(result['frame_predictions'], observations)
+        self.assertEqual(result['status'], 'uncertain')
+        self.assertEqual(result['findings'][1]['status'], 'uncertain')
 
     def test_classification_body_token_refresh_and_bad_response(self):
         env = dict(EASYDL_QUALITY_API_URL='https://example.com/classification/model',

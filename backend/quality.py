@@ -37,6 +37,7 @@ def summarize(exercise, observations, version, threshold, video):
             "evidence_count": len(positive) if positive else len(negative)})
     return {"provider": "easydl", "model_version": version, "findings": findings,
         "status": "complete" if all(f["status"] != "uncertain" for f in findings) else "uncertain",
+        "frame_predictions": [dict(o) for o in observations],
         "frames_analyzed": len(observations), "threshold": threshold,
         "calibrated": False,
         "notice": "仅评价抽样画面中的当前三类错误，不代表整套动作正确；测试阈值尚待真实样本验证。"}
