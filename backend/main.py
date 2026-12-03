@@ -246,7 +246,7 @@ def analyze_image(image: UploadFile = File(...), exercise: str = Form(...)):
     try:
         from .equipment import prepare_image
         jpeg, _ = prepare_image(data)
-        return quality_classifier.result(exercise, [quality_classifier.classify(jpeg, 0)])
+        return quality_classifier.result(exercise, [quality_classifier.classify(jpeg, 0, exercise)])
     except EquipmentError as exc:
         raise HTTPException(exc.status, str(exc)) from None
     finally:

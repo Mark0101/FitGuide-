@@ -27,9 +27,10 @@ $env:EASYDL_QUALITY_THRESHOLD='0.8'
 - `POST /api/analyze/image`：multipart `image`、`exercise`，支持 `squat`、`barbell_row`。单张图片不计次、不保存视频会话。
 - `POST /api/analyze/video`：multipart `video`、`exercise`。最大 40 MB、90 秒；最多均匀抽取 12 帧。建议先使用 10–30 秒的短视频。
 - 原响应增加 `quality`：`provider`、`model_version`、`status`、`findings`、`frames_analyzed`、`threshold`、`calibrated`、`notice`。每项 finding 包含 `code`、`status`、`title`、`advice`、`timestamps`、`evidence_count`。
-- `quality.frame_predictions` 保留每帧最高分类标签、置信度与时间戳，仅用于复核，不把置信度当作准确率。新增字段需要重启后端后生效，旧保存记录仍兼容。
+- `quality.frame_predictions` 保留所选动作范围内的每帧最高分类标签、原始置信度与时间戳；另存 `global_label`、`global_confidence` 供复核全部类别的最高分结果，不把置信度当作准确率。旧保存记录仍兼容。
 - 视频返回 `session_id`，通过原 `POST /api/session/{id}/finish` 保存分析快照，重复保存不会产生重复记录。会话 30 分钟过期，记录沿用现有按用户保存方式。
-- 每帧只采用全局最高分标签，不能把单标签分类的多个分数解释成独立错误概率。其他动作的预测不作为所选动作的证据。
+- 用户先选动作，后端仅在对应标签范围内选取每帧最高分：深蹲为 SS_error/SS_noerror，划船为 TorsoAngle 与 Lumbar 的四个标签。无匹配标签时返回未知；原始分数不重新归一化，0.8 测试阈值保持不变。
+- 这属于输出筛选，百度六分类模型内部仍计算全部类别，不能据此保证召回率提高。划船两项任务的标签竞争仍可能存在，也不能把多个类别分数解释成独立错误概率。更强的模型级限制需要分别配置动作模型或重新训练。
 - 测试阈值为 0.8；视频至少两帧出现同类高分 error 才提示。没有任何高分 error 且至少两帧对应 noerror，才显示该项抽样未检出；其余为 uncertain。图片只需要一帧。
 - noerror 只针对对应错误，不代表整个动作正确。当前版本始终标为未校准；须记录独立样本误报、漏报后再调整阈值，不用测试集调参。
 - `repetitions` 为 null，不推断次数、损伤、严重程度或整体分数。低置信度不等于正确。接口失败返回明确 HTTP 错误，不降级成规则结论。

@@ -1,4 +1,5 @@
 import json
+import io
 import os
 import tempfile
 import unittest
@@ -58,12 +59,45 @@ class QualityTests(unittest.TestCase):
                    Response({'results': [{'name': 'SS_error', 'score': .95}]}),
                    Response({'results': [{'name': 'unexpected', 'score': .95}]})]) as post:
             classifier = QualityClassifier()
-            self.assertEqual(classifier.classify(b'image', 1)['label'], 'SS_error')
+            self.assertEqual(classifier.classify(b'image', 1, 'squat')['label'], 'SS_error')
             self.assertEqual(get.call_count, 2)
             self.assertEqual(post.call_args.kwargs['json']['top_num'], 6)
             self.assertNotIn('threshold', post.call_args.kwargs['json'])
             with self.assertRaises(EquipmentError):
-                classifier.classify(b'image', 2)
+                classifier.classify(b'image', 2, 'squat')
+
+    def test_exercise_selection_filters_without_inflating_confidence(self):
+        classifier = QualityClassifier()
+        payload = {'results': [{'name': 'TorsoAngle_noerror', 'score': .65},
+                               {'name': 'SS_error', 'score': .30},
+                               {'name': 'SS_noerror', 'score': .05}]}
+        with patch.object(classifier, 'require_configured'), patch.object(classifier, '_predict', return_value=payload):
+            result = classifier.classify(b'image', 1, 'squat')
+        self.assertEqual(result['label'], 'SS_error')
+        self.assertEqual(result['confidence'], .30)
+        self.assertEqual(result['global_label'], 'TorsoAngle_noerror')
+        self.assertEqual(classifier.result('squat', [result])['quality']['status'], 'uncertain')
+        with patch.object(classifier, 'require_configured'), patch.object(classifier, '_predict', return_value={
+                'results': [{'name': 'SS_noerror', 'score': .9}, {'name': 'Lumbar_error', 'score': .1}]}):
+            result = classifier.classify(b'image', 1, 'barbell_row')
+        self.assertEqual(result['label'], 'Lumbar_error')
+        self.assertEqual(result['confidence'], .1)
+
+    def test_no_matching_label_remains_unknown(self):
+        classifier = QualityClassifier()
+        with patch.object(classifier, 'require_configured'), patch.object(classifier, '_predict', return_value={
+                'results': [{'name': 'TorsoAngle_noerror', 'score': .99}]}):
+            result = classifier.classify(b'image', 0, 'squat')
+        self.assertIsNone(result['label'])
+        self.assertEqual(classifier.result('squat', [result])['quality']['status'], 'uncertain')
+
+    def test_unsupported_exercise_never_calls_provider(self):
+        classifier = QualityClassifier()
+        with patch.object(classifier, '_predict') as predict:
+            with self.assertRaises(EquipmentError) as error:
+                classifier.classify(b'image', 0, 'overhead_press')
+        self.assertEqual(error.exception.status, 400)
+        predict.assert_not_called()
 
     def test_video_samples_at_most_twelve_frames(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -75,10 +109,11 @@ class QualityTests(unittest.TestCase):
             writer.release()
             classifier = QualityClassifier()
             with patch.object(classifier, 'require_configured'), \
-                 patch.object(classifier, 'classify', side_effect=lambda image, t: observation('SS_error', t)) as classify, \
+                 patch.object(classifier, 'classify', side_effect=lambda image, t, exercise: observation('SS_error', t)) as classify, \
                  patch('backend.quality.time.sleep'):
                 result = classifier.video(path, 'squat')
             self.assertEqual(classify.call_count, 12)
+            self.assertTrue(all(call.args[2] == 'squat' for call in classify.call_args_list))
             self.assertIsNone(result['repetitions'])
             self.assertEqual(result['quality']['findings'][0]['status'], 'error_detected')
 
@@ -90,6 +125,15 @@ class QualityRouteTests(unittest.TestCase):
         from fastapi.testclient import TestClient
         cls.main = main
         cls.client = TestClient(main.app)
+
+    def test_image_passes_selected_exercise_to_classifier(self):
+        photo = io.BytesIO()
+        Image.new('RGB', (80, 80)).save(photo, format='JPEG')
+        with patch.object(self.main.quality_classifier, 'classify', return_value=observation('Lumbar_error')) as classify:
+            response = self.client.post('/api/analyze/image', files={'image': ('a.jpg', photo.getvalue(), 'image/jpeg')},
+                                        data={'exercise': 'barbell_row'})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(classify.call_args.args[2], 'barbell_row')
 
     def test_save_snapshot_is_idempotent_and_owned(self):
         main = self.main

@@ -68,7 +68,9 @@ class QualityClassifier(EquipmentDetector):
         if not state["configured"]:
             raise EquipmentError(503, state["message"])
 
-    def classify(self, jpeg, timestamp):
+    def classify(self, jpeg, timestamp, exercise):
+        if exercise not in TASKS:
+            raise EquipmentError(400, "此动作暂未支持质量评价")
         self.require_configured()
         payload = self._predict(jpeg, {"top_num": 6}, timeout=(3, 8))
         if not isinstance(payload, dict) or not isinstance(payload.get("results"), list) or not payload["results"]:
@@ -81,9 +83,13 @@ class QualityClassifier(EquipmentDetector):
             if label not in LABELS or score is None or not 0 <= score <= 1:
                 raise EquipmentError(502, "动作模型标签或分数与约定不一致，请检查模型版本")
             predictions.append((score, label))
-        # Single-label scores compete; do not interpret top-k as independent binary tasks.
-        score, label = max(predictions)
-        return {"label": label, "confidence": score, "timestamp": round(timestamp, 3)}
+        global_score, global_label = max(predictions)
+        allowed = {f"{code}_{suffix}" for code in TASKS[exercise] for suffix in ("error", "noerror")}
+        candidates = [(score, label) for score, label in predictions if label in allowed]
+        # Restrict labels, but keep raw scores: renormalizing would inflate weak evidence.
+        score, label = max(candidates) if candidates else (0., None)
+        return {"label": label, "confidence": score, "timestamp": round(timestamp, 3),
+                "global_label": global_label, "global_confidence": global_score}
 
     def result(self, exercise, observations, duration=0, video=False):
         quality = summarize(exercise, observations, self.model, self.threshold, video)
@@ -122,7 +128,7 @@ class QualityClassifier(EquipmentDetector):
                 jpeg, _ = prepare_image(encoded.tobytes())
                 if observations:
                     time.sleep(1)  # Start with at most one classification request per second.
-                observations.append(self.classify(jpeg, float(index)/fps))
+                observations.append(self.classify(jpeg, float(index)/fps, exercise))
             if not observations:
                 raise EquipmentError(400, "视频中没有可读取的画面")
             return self.result(exercise, observations, duration, video=True)
