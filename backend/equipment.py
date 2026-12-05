@@ -177,14 +177,16 @@ class EquipmentDetector:
             raise EquipmentError(503, f"EasyDL 模型暂时不可用，请稍后重试（{code}: {message}）")
         if code in {6, 14, 15, 100, 110, 111}:
             raise EquipmentError(502, f"EasyDL 鉴权或接口权限校验失败（{code}: {message}）")
-        raise EquipmentError(502, f"EasyDL 未能处理图片（{code}: {message}），请检查模型接口和上线状态")
+        raise EquipmentError(502, f"EasyDL 未能处理媒体（{code}: {message}），请检查模型接口和上线状态")
 
-    def _predict(self, jpeg, parameters=None, timeout=(5, 25)):
+    def _predict(self, jpeg, parameters=None, timeout=(5, 25), *, media_field="image"):
+        if media_field not in {"image", "video"}:
+            raise ValueError("Unsupported EasyDL media field")
         for attempt in range(2):
             token = self._access_token(force_refresh=attempt > 0)
             try:
                 response = requests.post(self.endpoint, params={"access_token": token},
-                    json={"image": base64.b64encode(jpeg).decode(), **(
+                    json={media_field: base64.b64encode(jpeg).decode(), **(
                         {"threshold": self.threshold} if parameters is None else parameters)},
                     headers={"Content-Type": "application/json", "Accept": "application/json"},
                     timeout=timeout)
@@ -212,7 +214,7 @@ class EquipmentDetector:
             if isinstance(payload, dict) and payload.get("error_code") is not None:
                 self._raise_api_error(payload)
             if response.status_code >= 400:
-                raise EquipmentError(502, "EasyDL 拒绝了本次请求，请检查模型接口和图片参数")
+                raise EquipmentError(502, "EasyDL 拒绝了本次请求，请检查模型接口和媒体参数")
             return payload
         raise EquipmentError(502, "EasyDL 调用凭证刷新后仍无效，请重新检查应用配置")
 

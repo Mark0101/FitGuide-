@@ -1,5 +1,17 @@
 # FitGuide 团队协作与首次上传
 
+## 2026-12-05 当前版本供同学使用
+
+仓库地址：`https://github.com/Mark0101/FitGuide-.git`。当前更新在`feature/easydl-quality-api`分支，对应[PR #1](https://github.com/Mark0101/FitGuide-/pull/1)。先在GitHub Desktop中Fetch最新提交，切换到该分支后Pull；评审合并后再统一使用`main`。不要用旧的本地文件覆盖新代码。有未提交改动时先自行提交或保存，再同步。
+
+小程序默认配置为`https://api.myfitguide.cn`和微信登录模式。使用真实接口需要有此小程序的开发／体验权限；在微信公众平台加入对应成员后，用自己的微信账号登录。AppID、模型ID和接口URL可以随源码共享，AppSecret、百度Key及登录令牌不在仓库中。
+
+只开发页面时，按下方步骤导入`miniprogram`。需要本地后端时，在自己的开发分支将`miniprogram/config.js`改为`BASE_URL: 'http://127.0.0.1:8000', AUTH_MODE: 'local'`，再运行本地服务；真机开发使用`--lan`及终端显示的局域网地址。不要将临时本地连接配置覆盖团队默认HTTPS配置。
+
+动作上传当前有三项：杠铃深蹲、杠铃划船、肩上推举。深蹲和推举视频最长10秒，划船最长90秒；Elbow暂作“模型待更新”项，后续再换正确模型。详细状态见[四个视频模型接入](docs/EasyDL四个视频模型接入.md)和[HTTPS部署记录](docs/HTTPS与微信体验版部署记录.md)。这些记录说明功能联通范围，不代表模型精度已验收。
+
+已包含页面运行所需的插画、启动图集和音效；`design/`预览稿、动画导出帧、训练数据、权重、真实媒体、报告及本机环境保留在本地。前端与一般后端开发无需下载Fitness-AQA。
+
 ## 第一次发布：登录后再操作
 
 本地仓库的默认分支为 `main`。下面是首次发布步骤；如果仓库已经发布，组员直接从“同学第一次运行”开始。提交需要使用你自己的 GitHub 提交身份，不使用临时或虚构姓名邮箱。
@@ -29,7 +41,7 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe run_fitguide.py
 ```
 
-4. 按 README 用微信开发者工具导入 `miniprogram` 文件夹，设置本机的服务地址。手机连接时按 README 使用 `--lan` 启动并更新连接密钥。
+4. 按 README 用微信开发者工具导入 `miniprogram` 文件夹。默认使用团队HTTPS服务；如需本地调试，按本页当前版本说明切换为local配置，手机开发使用`--lan`。
 5. EasyDL 密钥和微信 AppSecret 各自在本机或服务器配置；仓库只保留占位模板。AppID 是项目标识，不等于 AppSecret。
 
 新电脑若只开发页面和后台，不必安装时序训练依赖或下载 Fitness-AQA。研究环境见 [研发状态与本地数据](docs/研发状态与本地数据.md)。
@@ -53,6 +65,8 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m unittest discover -s tests -p test_auth.py
 .\.venv\Scripts\python.exe -m unittest discover -s tests -p test_equipment.py
 .\.venv\Scripts\python.exe -m unittest discover -s tests -p test_pose.py
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_quality_api.py
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_video_quality.py
 ```
 
 页面逻辑（需要 Node.js）：
@@ -60,6 +74,11 @@ py -3.11 -m venv .venv
 ```powershell
 node tests/miniprogram_test.js
 node tests/miniprogram_api_test.js
+node tests/miniprogram_quality_test.js
+node tests/miniprogram_ui_test.js
+node tests/miniprogram_motion_test.js
+node tests/miniprogram_sheet_motion_test.js
+node tests/miniprogram_release_ui_test.js
 ```
 
 训练基础检查（另安装 `training/requirements.txt`）：

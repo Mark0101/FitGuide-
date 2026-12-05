@@ -151,7 +151,7 @@ class QualityRouteTests(unittest.TestCase):
     def test_unconfigured_and_unsupported_are_not_normal_results(self):
         with patch.object(self.main, 'authenticate', return_value='local'):
             response = self.client.post('/api/analyze/video', files={'video': ('a.mp4', b'bad')},
-                                        data={'exercise': 'overhead_press'})
+                                        data={'exercise': 'deadlift'})
             self.assertEqual(response.status_code, 400)
         with patch.object(self.main.quality_classifier, 'require_configured', side_effect=EquipmentError(503, 'not configured')):
             response = self.client.post('/api/analyze/video', files={'video': ('a.mp4', b'bad')}, data={'exercise': 'squat'})

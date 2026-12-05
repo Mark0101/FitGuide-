@@ -1,1 +1,4 @@
-{"navigationBarTitleText":"动作准备"}
+{
+  "navigationBarTitleText": "动作准备",
+  "navigationStyle": "custom"
+}

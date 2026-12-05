@@ -19,5 +19,5 @@ Page({data:{summary:null,coverage:0,tips:[],title:'',plan:null},onLoad(o){
       wx.redirectTo({url:'/pages/'+page+'/'+page+'?id='+summary.exercise})
     }
   },
-  logs(){wx.switchTab({url:'/pages/logs/logs'})}
+  logs(){wx.reLaunch({url:'/pages/logs/logs'})}
 })

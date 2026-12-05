@@ -1,11 +1,1 @@
-<view class="wrap" wx:if="{{item}}">
-  <text class="eyebrow">{{item.area}} / 动作准备</text><text class="h1">{{item.name}}</text><text class="intro">{{item.equipmentText}}</text>
-  <view class="card">
-    <image class="skeleton" mode="aspectFit" src="/assets/guide/{{item.id}}.{{playing ? 'gif' : 'png'}}" aria-label="动作阶段示意"/>
-    <view class="buttons spaced"><button class="secondary" hover-class="touch" bindtap="toggle">{{playing ? '暂停演示' : '播放阶段示意'}}</button><button class="quiet" hover-class="touch" bindtap="copy">复制原视频链接</button></view>
-    <text class="muted small spaced">原视频：{{item.source}}。可在浏览器打开。</text>
-  </view>
-  <view class="card"><text class="name">拍摄建议</text><text class="muted">{{item.angle}}</text></view>
-  <button class="primary" hover-class="touch" bindtap="live">进入实时训练</button><button class="quiet spaced" hover-class="touch" bindtap="upload">分析已有图片或视频</button>
-  <text class="section">动作提示</text><view class="group"><view class="list-row" wx:for="{{item.cues}}" wx:key="*this"><text class="mark">{{index + 1}}</text><text class="grow">{{item}}</text></view></view>
-</view>
+<page-header title="动作示意" back="{{true}}" /><view class="wrap" wx:if="{{item}}"><view class="movement-detail paper"><text class="h1">{{item.name}}</text><text class="muted">{{item.equipmentText}}</text><movement-guide id="movement" exercise="{{item.id}}" /><button wx:if="{{trainable}}" class="primary" bindtap="live">开始训练 ↗</button><button wx:else class="primary" bindtap="upload">评价这个动作 ↗</button><text class="muted small spaced">拍摄：{{item.angle}}</text><button wx:if="{{item.url}}" class="quiet" bindtap="copy">教学视频来源 · {{item.source}}</button></view></view>

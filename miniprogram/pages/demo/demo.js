@@ -1,3 +1,5 @@
-const {items}=require('../../lib/catalog')
+const {items,qualityItems}=require('../../lib/catalog')
+const {movement}=require('../../lib/movements')
 const {navigate}=require('../../lib/api')
-Page({data:{items},open(e){navigate('detail',e.currentTarget.dataset.id)}})
+const library=items.concat(qualityItems.filter(x=>!items.some(y=>y.id===x.id))).filter(x=>movement(x.id).length>1).map(x=>({...x,movementArt:movement(x.id)[1].image}))
+Page({data:{items:library},open(e){navigate('detail',e.currentTarget.dataset.id)}})

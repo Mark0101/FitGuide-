@@ -1,52 +1,30 @@
-<view class="wrap">
-  <text class="eyebrow">EQUIPMENT / 发现可练动作</text>
-  <text class="h1">识别器材</text>
-  <text class="intro">拍下手边的器材，确认识别结果，再安排训练。</text>
-  <view class="card model-state" wx:if="{{checking && !status}}"><text class="muted">正在检查识别服务…</text></view>
-  <view class="card model-state" wx:elif="{{status && !status.configured}}">
-    <text class="name">先连接器材模型</text>
-    <text class="muted">服务端尚未配置识别模型。请联系管理员配置，或在下方手选器材。</text>
-    <button class="secondary spaced" bindtap="check" loading="{{checking}}" disabled="{{checking || busy}}">重新检查</button>
-  </view>
-  <view class="card model-state" wx:elif="{{statusError}}">
-    <text class="muted">{{statusError}}</text>
-    <view class="buttons spaced"><button class="secondary" bindtap="check" disabled="{{checking || busy}}">重试</button><button class="quiet" bindtap="settings">连接设置</button></view>
-  </view>
-  <view class="capture card">
-    <view wx:if="{{file}}" class="photo" style="padding-top:{{file.ratio}}%;">
-      <image src="{{file.path}}" mode="widthFix" class="photo-image" bindload="imageReady" binderror="imageError" />
-      <block wx:if="{{result && file.ready}}">
-        <view wx:for="{{result.detections}}" wx:key="id" class="detection" style="{{item.style}}">
-          <text class="detection-label">{{item.equipment}} {{item.percent}}%</text>
-        </view>
-      </block>
+<page-meta page-style="{{selectionOpen ? 'overflow:hidden;' : ''}}" />
+<view class="stack-surrounding {{selectionOpen ? 'is-pushed' : ''}}">
+  <page-header title="识别器械" back="{{fromPlan}}" />
+</view>
+<view class="wrap with-nav">
+  <view class="stack-surrounding {{selectionOpen ? 'is-pushed' : ''}}">
+    <view class="capture card lime organic">
+
+      <view wx:if="{{file}}" class="photo spaced" style="padding-top:{{file.ratio}}%;"><image src="{{file.path}}" mode="widthFix" class="photo-image" bindload="imageReady" binderror="imageError" /><block wx:if="{{result && file.ready}}"><view wx:for="{{result.detections}}" wx:key="id" class="detection" style="{{item.style}}"><text class="detection-label">{{item.equipment}} {{item.percent}}%</text></view></block></view>
+      <image wx:else class="capture-art" src="/assets/ui/barbell.png" mode="aspectFit" />
+      <view class="buttons spaced"><button class="dark-button" data-source="camera" bindtap="choose" disabled="{{busy}}">{{file ? '重新拍摄' : '拍照识别'}}</button><button class="dark-button outline" data-source="album" bindtap="choose" disabled="{{busy}}">从相册选</button></view>
+      <button wx:if="{{file}}" class="dark-button spaced" bindtap="detect" loading="{{busy}}" disabled="{{busy || !status || !status.configured}}">{{result ? '重新识别' : '开始识别'}}</button>
+      <text wx:if="{{busy}}" class="muted spaced">{{progress < 100 ? '正在上传 ' + progress + '%' : '正在识别，请稍候…'}}</text><button wx:if="{{busy}}" class="dark-button outline spaced" bindtap="cancel">取消识别</button>
     </view>
-    <view wx:else class="photo-empty"><text class="photo-symbol">＋</text><text class="name">对准器材，拍一张清晰照片</text><text class="muted">尽量保留完整轮廓，避免多人遮挡</text></view>
-    <view class="buttons spaced">
-      <button class="secondary" data-source="camera" bindtap="choose" disabled="{{busy}}">{{file ? '重新拍摄' : '拍照识别'}}</button>
-      <button class="quiet" data-source="album" bindtap="choose" disabled="{{busy}}">从相册选</button>
-    </view>
-    <button wx:if="{{file}}" class="primary spaced" bindtap="detect" loading="{{busy}}" disabled="{{busy || !status || !status.configured}}">{{result ? '重新识别' : '开始识别'}}</button>
-    <text wx:if="{{busy}}" class="muted spaced">{{progress < 100 ? '正在上传 ' + progress + '%' : '正在识别，请稍候…'}}</text>
-    <button wx:if="{{busy}}" class="quiet spaced" bindtap="cancel">取消本次识别</button>
-    <text class="muted small spaced">仅在你点击开始识别后，照片才会经 FitGuide 分析服务发送至百度 EasyDL 在线模型。识别分数表示模型置信度。</text>
+    <view class="card" wx:if="{{checking && !status}}"><text class="muted">正在检查识别服务…</text></view>
+    <view class="card" wx:elif="{{status && !status.configured}}"><text class="name">识别服务尚未配置</text><text class="muted">可以先在下方手选器械，或联系管理员配置模型。</text><button class="quiet spaced" bindtap="check" loading="{{checking}}" disabled="{{checking || busy}}">重新检查</button></view>
+    <view class="card" wx:elif="{{statusError}}"><text class="error">{{statusError}}</text><view class="buttons spaced"><button class="secondary" bindtap="check" disabled="{{checking || busy}}">重试</button><button class="quiet" bindtap="settings">连接设置</button></view></view>
     <text wx:if="{{error}}" class="error">{{error}}</text>
+    <view wx:if="{{result}}" class="card"><text class="name">{{result.detected ? '请确认识别结果' : '暂未识别到支持的器械'}}</text><text class="muted">可以打开下方卡片堆，取消误识别项或补选器械。</text><view wx:for="{{result.detections}}" wx:key="id" class="list-row"><text class="grow">{{item.equipment}}</text><text class="pill">{{item.percent}}%</text></view><block wx:if="{{result.other_labels.length}}"><text class="muted small spaced">以下类别暂不参与动作推荐：</text><text wx:for="{{result.other_labels}}" wx:key="label" class="muted small">{{item.label}}</text></block></view>
+    <text class="section">选择器械</text>
   </view>
-  <view wx:if="{{result}}" class="card">
-    <text class="name">{{result.detected ? '请确认识别结果' : '暂未识别到这五类器材'}}</text>
-    <text class="muted">{{result.detected ? '可以取消误识别的器材，也可以在下方补选。' : '换个角度再拍，或在下方手选器材。'}}</text>
-    <view wx:for="{{result.detections}}" wx:key="id" class="list-row"><text class="grow">{{item.equipment}}</text><text class="pill">{{item.percent}}%</text></view>
-    <view wx:if="{{result.other_labels.length}}" class="spaced"><text class="muted small">模型还返回了其他类别，暂不参与推荐：</text><text wx:for="{{result.other_labels}}" wx:key="label" class="muted small">{{item.label}}</text></view>
-  </view>
-  <text class="section">这次使用的器材</text>
-  <view class="card">
-    <text class="muted">确认杠铃、训练凳等组合后，再选择训练动作。</text>
-    <view class="chip-list"><button wx:for="{{choices}}" wx:key="name" class="chip {{item.active ? 'on' : ''}}" bindtap="toggle" data-name="{{item.name}}" disabled="{{busy}}">{{item.name}}</button></view>
-    <view class="sep" />
-    <text class="name">{{recommended.length ? '可以安排的动作' : '选择器材后查看推荐'}}</text>
-    <view wx:for="{{recommended}}" wx:key="id" class="list-row"><text class="mark {{item.color}}">{{item.mark}}</text><view class="grow"><text class="name">{{item.name}}</text><text class="muted small">{{item.equipmentText}}</text></view></view>
-    <text wx:if="{{selected.length && !recommended.length}}" class="muted spaced">当前还缺少完整器材组合，可以继续补选。</text>
-    <button class="primary spaced" bindtap="use" disabled="{{busy || !selected.length}}">{{fromPlan ? '添加到训练计划' : '用这些器材安排训练'}}</button>
+  <exercise-deck id="equipment-picker" items="{{choices}}" variant="equipment" selected="{{selected}}" disabled="{{busy}}" bindexpandchange="pickerState" bindselect="chooseEquipment" />
+  <view class="stack-surrounding {{selectionOpen ? 'is-pushed' : ''}}">
+    <view class="selection-row"><text class="small">已选 {{selectedText}}</text><button class="primary" bindtap="recommend" disabled="{{busy || !selected.length}}">查看可练动作 ↗</button></view>
+    <view wx:if="{{expanded}}" id="recommended-actions" class="card"><text class="name">可以安排的动作</text><view class="list-row" wx:for="{{recommended}}" wx:key="id" data-id="{{item.id}}" bindtap="train" role="button"><image class="mini-art" src="{{item.art}}" mode="aspectFit" /><view class="grow"><text class="name">{{item.name}}</text><text class="muted small">{{item.equipmentText}}</text></view><text>↗</text></view><text wx:if="{{!recommended.length}}" class="muted spaced">当前还缺少完整器械组合，可以继续补选。</text><button class="secondary spaced" bindtap="use" disabled="{{busy || !selected.length}}">{{fromPlan ? '添加到训练计划' : '用这些器械安排训练'}}</button></view>
+    <text class="muted small spaced">点击“开始识别”后，照片会经 FitGuide 分析服务发送至百度 EasyDL。识别分数表示模型置信度，请确认结果。</text>
   </view>
 </view>
+<function-nav wx:if="{{!fromPlan}}" selected="{{0}}" locked="{{busy}}" pushed="{{selectionOpen}}" />
 <privacy-sheet id="privacy" />

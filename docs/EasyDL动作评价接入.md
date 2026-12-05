@@ -1,10 +1,12 @@
 # EasyDL 动作评价接入
 
+2026-12-04 更新：已增加 KIE、KFE、Elbow、Knees 四个视频分类接口的代码、配置和三动作选择入口，待填写发布后的真实配置。深蹲、推举视频上限10秒，划船仍为90秒。当前按测试版跑通链路，详见 [四个视频模型接入](EasyDL四个视频模型接入.md)。以下为原图像接口的行为说明。
+
 当前接入一个图像分类 API，六个标签必须为 `SS_error`、`SS_noerror`、`TorsoAngle_error`、`TorsoAngle_noerror`、`Lumbar_error`、`Lumbar_noerror`。
 
 2026-11-27 已完成少量真实图片、三段视频与保存流程验证，模型质量尚未验收，详见 [真实接口验收记录](EasyDL真实接口验收记录.md)。
 
-支持杠铃深蹲（SS）和杠铃划船（TorsoAngle、Lumbar）。肩上推举暂未支持。模型在百度推理，后端负责解码、抽帧、汇总与保存，小程序只访问后端。
+图像 API 支持杠铃深蹲（SS）和杠铃划船（TorsoAngle、Lumbar）；肩上推举使用新增视频 API。模型在百度推理，后端负责解码、转换、抽帧、汇总与保存，小程序只访问后端。
 
 ## 本地启动
 
@@ -25,7 +27,7 @@ $env:EASYDL_QUALITY_THRESHOLD='0.8'
 ## 接口与判断范围
 
 - `POST /api/analyze/image`：multipart `image`、`exercise`，支持 `squat`、`barbell_row`。单张图片不计次、不保存视频会话。
-- `POST /api/analyze/video`：multipart `video`、`exercise`。最大 40 MB、90 秒；最多均匀抽取 12 帧。建议先使用 10–30 秒的短视频。
+- `POST /api/analyze/video`：multipart `video`、`exercise`。最大40 MB；深蹲和肩上推举10秒以内，划船90秒以内。原图像任务最多均匀抽取12帧，新视频任务分析完整短视频。
 - 原响应增加 `quality`：`provider`、`model_version`、`status`、`findings`、`frames_analyzed`、`threshold`、`calibrated`、`notice`。每项 finding 包含 `code`、`status`、`title`、`advice`、`timestamps`、`evidence_count`。
 - `quality.frame_predictions` 保留所选动作范围内的每帧最高分类标签、原始置信度与时间戳；另存 `global_label`、`global_confidence` 供复核全部类别的最高分结果，不把置信度当作准确率。旧保存记录仍兼容。
 - 视频返回 `session_id`，通过原 `POST /api/session/{id}/finish` 保存分析快照，重复保存不会产生重复记录。会话 30 分钟过期，记录沿用现有按用户保存方式。

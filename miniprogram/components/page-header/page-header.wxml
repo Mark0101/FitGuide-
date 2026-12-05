@@ -1,0 +1,4 @@
+<view class="header" style="padding-top:{{top}}px;">
+  <view class="brand-row" style="height:{{barHeight}}px;"><text wx:if="{{back}}" class="back" bindtap="goBack" role="button" aria-label="返回">‹</text></view>
+  <view class="heading"><view class="heading-copy"><text class="title">{{title}}</text><text class="description">{{description}}</text></view><view class="settings" bindtap="settings" role="button" aria-label="连接设置"><image class="settings-icon" src="/assets/ui/settings.png" /></view></view>
+</view>

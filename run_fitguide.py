@@ -21,7 +21,23 @@ def main():
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--configure-equipment", action="store_true", help="enter the EasyDL API URL and application credentials for this run")
     parser.add_argument("--configure-quality", action="store_true", help="enter action-quality API configuration for this run")
+    parser.add_argument("--configure-video-quality", action="store_true", help="enter four video-quality APIs and credentials for this run")
     args = parser.parse_args()
+    if args.configure_video_quality:
+        from backend.equipment import valid_service_url
+        key = getpass.getpass('四个视频服务所属应用的 API Key（输入隐藏）: ').strip()
+        secret = getpass.getpass('该应用的 Secret Key（输入隐藏）: ').strip()
+        if not key or not secret:
+            parser.error('视频应用 API Key 和 Secret Key 必须填写完整')
+        os.environ.update(EASYDL_VIDEO_API_KEY=key,EASYDL_VIDEO_SECRET_KEY=secret)
+        for task in ('KIE', 'KFE', 'Elbow', 'Knees'):
+            prefix = 'EASYDL_'+task.upper()
+            default = 'https://aip.baidubce.com/rpc/2.0/ai_custom/v1/video_cls/fitguide'+task.lower()+'v1'
+            endpoint = input(task+' 视频 API 地址 ['+default+']: ').strip() or default
+            if not valid_service_url(endpoint):
+                parser.error('请填写完整的 HTTPS 视频分类接口地址')
+            version = input(task+' 模型版本号（找不到可直接回车）: ').strip() or 'unversioned'
+            os.environ.update({prefix+'_API_URL':endpoint, prefix+'_MODEL_VERSION':version})
     if args.configure_quality:
         from backend.equipment import valid_service_url
         endpoint = input("动作评价 API 完整 HTTPS 地址: ").strip().rstrip("/")
@@ -59,6 +75,10 @@ def main():
               os.environ.get("EASYDL_QUALITY_MODEL_VERSION", "unversioned"), flush=True)
     else:
         print("动作评价: 未配置；配置时加 --configure-quality", flush=True)
+    from backend.video_quality import VideoQualityModel, ADVICE
+    for task in ADVICE:
+        state = VideoQualityModel(task).status()
+        print(task+' 视频模型: '+('已配置，待真实调用验证' if state['configured'] else '未配置'), flush=True)
     if all(os.environ.get(name, "").strip() for name in
            ("EASYDL_API_URL", "EASYDL_API_KEY", "EASYDL_SECRET_KEY")):
         print("器材识别: 已填写 EasyDL 在线模型配置，实际可用性将在首次识别时验证", flush=True)

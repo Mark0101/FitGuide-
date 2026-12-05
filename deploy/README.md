@@ -1,5 +1,7 @@
 # FitGuide 腾讯云部署准备（Ubuntu）
 
+2026-12-04：已加入四个视频模型的配置与接入代码，待发布后填写真实 URL、版本和应用凭证。使用 `configure_quality.py --video` 可隐藏输入一组获授权的公共应用凭证，详见 [四个视频模型接入](../docs/EasyDL四个视频模型接入.md)。本轮按测试版先跑通链路。
+
 2026-11-27 已完成云端测试部署及真实微信开发工具的视频上传、评价、保存与复盘联通，见仓库中的 [云端测试部署记录](../docs/云端测试部署记录.md)。当前没有域名，通过私有 SSH 通道测试。
 
 动作模型密钥可在服务器网页终端执行 `sudo python3 /opt/fitguide/deploy/configure_quality.py` 隐藏输入并重启服务，不必把密钥发到聊天或 GitHub。新服务器仍需先完成下述环境准备。
@@ -65,7 +67,7 @@ sudo certbot --nginx -d 你的API域名 --redirect
 curl -f https://你的API域名/health/live
 ```
 
-部署模板将单次请求体限制为 42 MB，图片上限 10 MB，视频上限 40 MB / 90 秒；上传视频分析后删除临时文件。Nginx 的 HTTPS 证书续期由 Certbot 管理，完成后用 `sudo certbot renew --dry-run` 验证。
+部署模板将单次请求体限制为42 MB，图片上限10 MB，视频上限40 MB；深蹲、推举视频最长10秒，划船最长90秒。上传视频和转换文件分析后删除。Nginx 的 HTTPS 证书续期由 Certbot 管理，完成后用 `sudo certbot renew --dry-run` 验证。
 
 ## 小程序切换与验收
 

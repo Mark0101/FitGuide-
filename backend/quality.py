@@ -1,15 +1,18 @@
-"""Image-classification evidence, never a whole-action correctness score."""
+"""Route image and video evidence by exercise; never report an overall score."""
 from __future__ import annotations
 
 import os
+from pathlib import Path
+import tempfile
 import time
 
 import cv2
 import numpy as np
 
 from .equipment import EquipmentDetector, EquipmentError, number, prepare_image, valid_service_url
+from .video_quality import VIDEO_TASKS, MAX_VIDEO_SECONDS, VideoLabelMismatch, VideoQualityModel, prepare_video
 
-EXERCISES = {"squat": "杠铃深蹲", "barbell_row": "杠铃划船"}
+EXERCISES = {"squat": "杠铃深蹲", "barbell_row": "杠铃划船", "overhead_press": "肩上推举"}
 TASKS = {"squat": ("SS",), "barbell_row": ("TorsoAngle", "Lumbar")}
 ADVICE = {
     "SS": ("可能下蹲深度不足", "对照训练目标检查下蹲幅度，在动作可控的前提下练习。"),
@@ -23,7 +26,7 @@ MAX_FRAMES = 12
 def summarize(exercise, observations, version, threshold, video):
     minimum = 2 if video else 1
     findings = []
-    for code in TASKS[exercise]:
+    for code in TASKS.get(exercise, ()):
         positive = [o for o in observations if o["label"] == code+"_error" and o["confidence"] >= threshold]
         negative = [o for o in observations if o["label"] == code+"_noerror" and o["confidence"] >= threshold]
         status = "error_detected" if len(positive) >= minimum else (
@@ -55,18 +58,27 @@ class QualityClassifier(EquipmentDetector):
         if threshold is None or not 0 < threshold <= 1:
             raise RuntimeError("EASYDL_QUALITY_THRESHOLD 必须在 0 到 1 之间")
         self.threshold = threshold
+        self.video_models = {code: VideoQualityModel(code) for codes in VIDEO_TASKS.values() for code in codes}
+
+    def image_configured(self):
+        return bool(self.key and self.secret and self.valid_endpoint and self.valid_auth_url)
 
     def status(self):
-        configured = bool(self.key and self.secret and self.valid_endpoint and self.valid_auth_url)
+        models = {code: model.status() for code, model in self.video_models.items()}
+        configured = self.image_configured() or any(m['configured'] for m in models.values())
         return {"configured": configured, "provider": "easydl", "model_version": self.model,
+            "image_configured": self.image_configured(), "video_models": models,
             "supported_exercises": EXERCISES, "threshold": self.threshold, "calibrated": False,
-            "message": "动作模型已配置，实际可用性待调用验证" if configured else
-                "动作模型尚未配置，请在后端设置 EASYDL_QUALITY_API_URL、EASYDL_QUALITY_API_KEY、EASYDL_QUALITY_SECRET_KEY"}
+            "message": "动作服务已部分或全部配置，实际可用性待调用验证" if configured else "动作模型尚未配置"}
 
-    def require_configured(self):
-        state = self.status()
-        if not state["configured"]:
-            raise EquipmentError(503, state["message"])
+    def require_configured(self, exercise=None, video=False):
+        if exercise is not None and exercise not in EXERCISES:
+            raise EquipmentError(400, "请选择支持的评价动作")
+        available = self.image_configured() and (exercise is None or exercise in TASKS)
+        if video:
+            available |= any(self.video_models[c].status()['configured'] for c in VIDEO_TASKS.get(exercise, ()))
+        if not available:
+            raise EquipmentError(503, "所选动作的模型尚未配置，请先完成后端接口配置")
 
     def classify(self, jpeg, timestamp, exercise):
         if exercise not in TASKS:
@@ -99,7 +111,7 @@ class QualityClassifier(EquipmentDetector):
                                  for f in quality["findings"] if f["status"] == "error_detected"]}
 
     def video(self, path, exercise):
-        self.require_configured()
+        self.require_configured(exercise, video=True)
         cap = cv2.VideoCapture(str(path))
         try:
             fps, count = cap.get(cv2.CAP_PROP_FPS), cap.get(cv2.CAP_PROP_FRAME_COUNT)
@@ -108,6 +120,8 @@ class QualityClassifier(EquipmentDetector):
             duration = count / fps
             if duration > 90.1:
                 raise EquipmentError(400, "视频最多 90 秒，请先裁剪")
+            if exercise in VIDEO_TASKS and duration > MAX_VIDEO_SECONDS+.001:
+                raise EquipmentError(400, "深蹲和肩上推举请上传 10 秒以内、包含完整动作的短视频")
             width, height = cap.get(cv2.CAP_PROP_FRAME_WIDTH), cap.get(cv2.CAP_PROP_FRAME_HEIGHT)
             if not np.isfinite([width, height]).all() or width*height > 20_000_000:
                 raise EquipmentError(400, "视频分辨率过大，请压缩后重试")
@@ -115,22 +129,65 @@ class QualityClassifier(EquipmentDetector):
             indices = np.unique(np.linspace(0, int(count)-1, min(MAX_FRAMES, int(count)), dtype=int))
             observations = []
             started = time.monotonic()
-            for index in indices:
-                if time.monotonic()-started > 110:
-                    raise EquipmentError(504, "视频分析超时，请裁剪为更短的视频重试")
-                cap.set(cv2.CAP_PROP_POS_FRAMES, int(index))
-                ok, frame = cap.read()
-                if not ok:
-                    continue
-                ok, encoded = cv2.imencode(".jpg", frame)
-                if not ok:
-                    continue
-                jpeg, _ = prepare_image(encoded.tobytes())
-                if observations:
-                    time.sleep(1)  # Start with at most one classification request per second.
-                observations.append(self.classify(jpeg, float(index)/fps, exercise))
-            if not observations:
+            codes = VIDEO_TASKS.get(exercise, ())
+            active = [c for c in codes if self.video_models[c].status()['configured']]
+            image_issue = False
+            if exercise in TASKS:
+                try:
+                    for index in indices:
+                        if time.monotonic()-started > 110:
+                            raise EquipmentError(504, "视频分析超时，请裁剪为更短的视频重试")
+                        cap.set(cv2.CAP_PROP_POS_FRAMES, int(index))
+                        ok, frame = cap.read()
+                        if not ok:
+                            continue
+                        ok, encoded = cv2.imencode(".jpg", frame)
+                        if not ok:
+                            continue
+                        jpeg, _ = prepare_image(encoded.tobytes())
+                        if observations:
+                            time.sleep(1)
+                        observations.append(self.classify(jpeg, float(index)/fps, exercise))
+                except EquipmentError:
+                    if not active:
+                        raise
+                    image_issue = True
+            cap.release()
+            if not observations and not active:
                 raise EquipmentError(400, "视频中没有可读取的画面")
-            return self.result(exercise, observations, duration, video=True)
+            result = self.result(exercise, observations, duration, video=True)
+            quality = result['quality']
+            versions = {'image': self.model} if exercise in TASKS else {}
+            completed = len(observations)
+            clip = None
+            if active:
+                with tempfile.TemporaryDirectory(prefix='fitguide-video-') as temporary:
+                    clip = prepare_video(path, Path(temporary)/'short.mp4', duration)
+            for code in codes:
+                model = self.video_models[code]
+                versions[code] = model.model
+                finding = model.uncertain('此项视频服务尚未配置')
+                if code in active:
+                    try:
+                        finding = model.classify_video(clip, duration)
+                        completed += 1
+                    except VideoLabelMismatch:
+                        finding = model.uncertain('此项需更新为对应动作错误模型')
+                        finding['title'] += '（模型待更新）'
+                        finding.update(model_state='pending_replacement', diagnostic_code='label_mismatch')
+                    except EquipmentError as exc:
+                        finding = model.uncertain('此项视频服务暂时不可用，请稍后重试')
+                        finding['provider_status'] = exc.status
+                quality['findings'].append(finding)
+            if not completed:
+                raise EquipmentError(503, "动作模型暂时不可用，请稍后重试")
+            quality.update(status='complete' if all(f['status'] != 'uncertain' for f in quality['findings']) else 'uncertain',
+                           model_version=' / '.join(code+':'+version for code,version in versions.items()),
+                           model_versions=versions, clips_analyzed=1 if active else 0, image_service_issue=image_issue,
+                           notice='测试版：仅检查所选动作中已接入的错误类型，模型和阈值尚未完成效果验收；未检出错误不代表整套动作正确。')
+            result['detected'] = True
+            result['feedback_summary'] = [{'code': f['code'], 'text': f['title']+'。'+f['advice']}
+                                          for f in quality['findings'] if f['status']=='error_detected']
+            return result
         finally:
             cap.release()

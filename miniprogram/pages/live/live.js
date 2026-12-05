@@ -4,11 +4,12 @@ const {sizeFrame,privacy} = require('../../lib/camera')
 const routine=require('../../lib/routine')
 Page({
   data:{ item:null,camera:false,ready:false,generation:0,position:'back',rotation:0,voice:true,
-    busy:false,running:false,sid:'',repetitions:0,phase:'等待开始',hint:'',cue:'',view:'',error:'',plan:null,rest:0 },
+    busy:false,running:false,sid:'',repetitions:0,phase:'等待开始',hint:'',cue:'',view:'',error:'',plan:null,rest:0,top:24 },
   onLoad(o) {
     const item=find(o.id)
     wx.setStorageSync('fitguide.lastExercise',item.id)
-    this.setData({item,voice:wx.getStorageSync('fitguide.voice') !== false})
+    const info=wx.getWindowInfo?wx.getWindowInfo():{statusBarHeight:24}
+    this.setData({item,top:info.statusBarHeight||24,voice:wx.getStorageSync('fitguide.voice') !== false})
     this.audio = wx.createInnerAudioContext()
     const s=routine.step(routine.get())
     if(s && s.exercise===o.id && s.runId===o.run && s.index===Number(o.step)){
@@ -24,6 +25,10 @@ Page({
     if(rest)this.restTimer=setTimeout(()=>this.tickRest(),1000)
   },
   skipRest(){routine.skipRest();this.setData({'plan.readyAt':0});this.tickRest()},
+  changeExercise(){if(!this.data.sid && !this.data.busy)wx.redirectTo({url:'/pages/train/train?id='+this.data.item.id})},
+  openDemo(){if(!this.data.sid&&!this.data.busy)wx.navigateTo({url:'/pages/detail/detail?id='+this.data.item.id})},
+  toggleRun(){if(this.data.running)this.pause();else this.start()},
+  leaveCamera(){if(this.data.sid)this.finish();else{this.pause();this.setData({camera:false,ready:false})}},
   async enable() {
     if (this.enabling) return
     this.enabling=true

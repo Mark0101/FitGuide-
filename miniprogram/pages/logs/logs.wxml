@@ -1,8 +1,27 @@
-<view class="wrap"><text class="eyebrow">ACTIVITY</text><text class="h1">训练记录</text><text class="intro">回看每组次数、节奏与练习提示。</text>
-<button class="quiet" bindtap="plan">查看训练计划</button>
-<text class="section">最近训练</text>
-<view wx:if="{{error}}" class="card"><text class="error">{{error}}</text><button class="secondary spaced" bindtap="load">重试</button></view>
-<view wx:elif="{{busy && !records.length}}" class="card muted">正在加载…</view>
-<view wx:elif="{{!records.length}}" class="card muted">完成第一组训练后，记录会显示在这里。</view>
-<view wx:else class="group"><view wx:for="{{records}}" wx:key="key" class="list-row" bindtap="open" data-index="{{index}}" hover-class="touch"><view class="grow"><text class="name">{{item.title}}</text><text class="muted small">{{item.kind}} · {{item.date}}</text></view><text class="pill">{{item.quality ? '动作评价' : item.repetitions + ' 次'}}</text><text class="chevron">›</text></view></view>
+<page-meta page-style="{{selectedRecord || selectionOpen ? 'overflow:hidden;' : ''}}" />
+<view class="stack-surrounding {{selectionOpen ? 'is-pushed' : ''}}"><page-header title="健身历史" /></view>
+<view class="wrap with-nav">
+  <view class="stack-surrounding {{selectionOpen ? 'is-pushed' : ''}}">
+    <button class="quiet plan-link" bindtap="plan">训练计划 ↗</button>
+    <view wx:if="{{error}}" class="card"><text class="error">{{error}}</text><button class="quiet spaced" bindtap="load">重试</button></view>
+    <view wx:elif="{{busy && !records.length}}" class="card empty"><text class="muted">正在加载训练记录…</text></view>
+    <view wx:elif="{{!records.length}}" class="card paper empty"><image class="empty-art" src="/assets/ui/dumbbell.png" mode="aspectFit" /><text class="name">还没有训练记录</text><text class="muted">完成训练或保存视频评价后，记录会显示在这里。</text><button class="dark-button spaced" bindtap="train">开始训练 ↗</button></view>
+  </view>
+  <block wx:if="{{records.length && !error}}">
+    <view class="stack-surrounding {{selectionOpen ? 'is-pushed' : ''}}">
+      <view class="history-heading"><text class="section">最近训练</text><text class="pill">共 {{records.length}} 张</text></view>
+      <text wx:if="{{busy}}" class="muted small">正在更新…</text>
+    </view>
+    <exercise-deck id="history-picker" items="{{records}}" variant="history" current="{{recordIndex}}" disabled="{{busy}}" bindexpandchange="pickerState" bindselect="chooseRecord" />
+    <view class="stack-surrounding {{selectionOpen ? 'is-pushed' : ''}}">
+
+    </view>
+  </block>
 </view>
+<function-nav selected="{{3}}" pushed="{{selectionOpen}}" />
+<card-sheet id="history-sheet" open="{{!!selectedRecord}}" bindclose="close"><view class="sheet-body" wx:if="{{selectedRecord}}">
+  <text class="eyebrow">{{selectedRecord.kind}} · {{selectedRecord.date}} {{selectedRecord.time}}</text><text class="h1">{{selectedRecord.title}} · 本组复盘</text><image class="review-art" src="{{selectedRecord.art}}" mode="aspectFit" />
+  <block wx:if="{{selectedRecord.quality}}"><view class="card lilac" wx:for="{{selectedRecord.quality.findings}}" wx:key="code"><text class="name">{{item.title}}</text><text class="muted">{{item.advice}}</text><text class="muted small spaced" wx:if="{{item.timestamps.length}}">相关时间点（秒）：{{item.timestamps}}</text></view><text class="muted">{{selectedRecord.quality.notice}}</text></block>
+  <block wx:else><view class="card lime metrics"><view><text class="stat">{{selectedRecord.repetitions || 0}}</text><text>完成次数</text></view><view><text class="stat">{{selectedRecord.duration_seconds || 0}}<text class="small"> 秒</text></text><text>分析时长</text></view></view><view class="metrics"><view><text class="stat">{{selectedRecord.average_rep_seconds || '—'}}</text><text class="muted small">平均每次 / 秒</text></view><view><text class="stat">{{selectedRecord.coverage}}%</text><text class="muted small">关键点可见帧</text></view></view><text class="muted small spaced">可见帧比例反映拍摄覆盖情况。</text><text class="section">本组提示</text><view class="card lilac"><view wx:for="{{selectedRecord.tips}}" wx:key="code" class="list-row"><text class="grow">{{item.text}}</text><text class="pill">{{item.count}} 次</text></view><text wx:if="{{!selectedRecord.tips.length}}" class="muted">{{selectedRecord.coverage < 60 ? '可见帧较少，下次请让所需关节保持入镜。' : '本组没有触发提示。'}}</text></view></block>
+  <button class="dark-button spaced" bindtap="again">{{selectedRecord.quality ? '再次评价' : '再练一组'}} ↗</button><button class="quiet" bindtap="dismiss">返回健身历史</button>
+</view></card-sheet>

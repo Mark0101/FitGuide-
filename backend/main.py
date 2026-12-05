@@ -21,7 +21,7 @@ from starlette.concurrency import run_in_threadpool
 from .pose_engine import EXERCISES, PoseEngine
 from .equipment import EquipmentDetector, EquipmentError
 from .auth import AuthService
-from .quality import QualityClassifier, EXERCISES as QUALITY_EXERCISES
+from .quality import QualityClassifier, EXERCISES as QUALITY_EXERCISES, TASKS as IMAGE_QUALITY_EXERCISES
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("FITGUIDE_DATA_DIR", ROOT/"data"))
@@ -144,7 +144,8 @@ def health():
 
 @app.get("/api/exercises", dependencies=[Depends(authenticate)])
 def exercises():
-    catalog = {**EXERCISES, "barbell_row": {"name": "杠铃划船", "equipment": ["杠铃"]}}
+    catalog = {**EXERCISES, "barbell_row": {"name": "杠铃划船", "equipment": ["杠铃"]},
+               "overhead_press": {"name": "肩上推举", "equipment": ["杠铃"]}}
     return [{"id": k, "name": v["name"], "equipment": v["equipment"],
              "quality_supported": k in QUALITY_EXERCISES, "live_supported": k in EXERCISES}
             for k,v in catalog.items()]
@@ -228,8 +229,8 @@ def finish(sid: str, owner: str = Depends(authenticate)):
 
 @app.post("/api/analyze/image", dependencies=[Depends(authenticate)])
 def analyze_image(image: UploadFile = File(...), exercise: str = Form(...)):
-    if exercise not in QUALITY_EXERCISES:
-        raise HTTPException(400, "上传评价目前支持杠铃深蹲和杠铃划船，肩上推举暂未支持")
+    if exercise not in IMAGE_QUALITY_EXERCISES:
+        raise HTTPException(400, "图片评价支持深蹲深度和划船姿态；肩上推举请上传短视频")
     data = image.file.read(IMAGE_MAX+1)
     if len(data)>IMAGE_MAX:
         raise HTTPException(413, "图片超过 10 MB")
@@ -257,9 +258,9 @@ def analyze_image(image: UploadFile = File(...), exercise: str = Form(...)):
 def analyze_video(video: UploadFile = File(...), exercise: str = Form(...),
                   owner: str = Depends(authenticate)):
     if exercise not in QUALITY_EXERCISES:
-        raise HTTPException(400, "上传评价目前支持杠铃深蹲和杠铃划船，肩上推举暂未支持")
+        raise HTTPException(400, "上传评价支持杠铃深蹲、杠铃划船和肩上推举")
     try:
-        quality_classifier.require_configured()
+        quality_classifier.require_configured(exercise, video=True)
     except EquipmentError as exc:
         raise HTTPException(exc.status, str(exc)) from None
     suffix = Path(video.filename or "").suffix.lower()

@@ -1,16 +1,42 @@
 const {call,navigate}=require('../../lib/api')
-const {find}=require('../../lib/catalog')
-Page({data:{records:[],busy:false,error:''},onShow(){this.load()},
+const {recordView}=require('../../lib/ui')
+Page({
+  data:{records:[],recordIndex:0,selectionOpen:false,selectedRecord:null,busy:false,error:''},
+  onShow(){if(!this.data.selectionOpen)this.load()},
   async load(){
     if(this.data.busy)return
     this.setData({busy:true,error:''})
-    try {
+    try{
       const rows=await call('/api/sessions')
-      this.setData({records:rows.map((r,i)=>Object.assign({},r,{key:r.session_id||String(i),title:r.exercise_name||find(r.exercise).name,
-        date:new Date(r.created_at*1000).toLocaleString(),kind:r.source==='video'?'视频分析':'实时训练'}))})
-    }catch(e){this.setData({error:e.message})}
-    finally{this.setData({busy:false})}
+      const current=this.data.records[this.data.recordIndex]
+      const records=rows.map((r,i)=>{
+        const view=recordView(r),id=r.session_id||String(i)
+        return {...view,id,key:id,name:view.title}
+      })
+      const recordIndex=Math.max(0,current?records.findIndex(record=>record.id===current.id):0)
+      if(!this.destroyed)this.setData({records,recordIndex})
+    }catch(e){if(!this.destroyed)this.setData({error:e.message})}
+    finally{if(!this.destroyed)this.setData({busy:false})}
   },
-  open(e){const r=this.data.records[e.currentTarget.dataset.index];wx.setStorageSync('fitguide.lastReview',r);navigate('review')},
-  plan(){navigate('plan')}
+  pickerState(e){this.setData({selectionOpen:!!e.detail.open})},
+  chooseRecord(e){
+    const index=Number(e.detail.current)
+    if(!Number.isInteger(index) || !this.data.records[index])return
+    this.setData({recordIndex:index})
+    this.open({currentTarget:{dataset:{index}}})
+  },
+  open(e){const record=this.data.records[Number(e.currentTarget.dataset.index)];if(record)this.setData({selectedRecord:record})},
+  close(){this.setData({selectedRecord:null})},
+  dismiss(){const sheet=this.selectComponent('#history-sheet');if(sheet)sheet.close();else this.close()},
+  again(){
+    const record=this.data.selectedRecord
+    if(!record)return
+    wx.setStorageSync('fitguide.lastReview',record)
+    this.close()
+    if(record.quality)navigate('upload',record.exercise)
+    else navigate('live',record.exercise)
+  },
+  train(){navigate('train')},
+  plan(){navigate('plan')},
+  onUnload(){this.destroyed=true}
 })

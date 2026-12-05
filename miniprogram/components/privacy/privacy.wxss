@@ -1,5 +1,5 @@
-.shade{position:fixed;inset:0;z-index:100;background:rgba(17,24,39,.42);display:flex;align-items:flex-end}
-.sheet{box-sizing:border-box;width:100%;background:#fff;border-radius:40rpx 40rpx 0 0;padding:38rpx 34rpx calc(24rpx + env(safe-area-inset-bottom));color:#141923}
+.shade{position:fixed;inset:0;z-index:1000;background:rgba(17,24,39,.42);display:flex;align-items:flex-end}
+.sheet{box-sizing:border-box;width:100%;background:#f7f5f0;border-radius:40rpx 40rpx 0 0;padding:38rpx 34rpx calc(24rpx + env(safe-area-inset-bottom));color:#141923}
 .title{display:block;font-size:37rpx;font-weight:700;margin-bottom:14rpx}.description{display:block;font-size:27rpx;line-height:1.6;color:#575f70}
 .sheet button{min-height:88rpx;margin:0;padding:22rpx 16rpx;border-radius:22rpx;font-size:28rpx;font-weight:650;line-height:1.4}.sheet button::after{border:0}
-.sheet .link,.sheet .decline{background:#fff;color:#2849b1}.sheet .agree{background:#2956dc;color:#fff}
+.sheet .link,.sheet .decline{background:#f7f5f0;color:#6943a5}.sheet .agree{background:#ddfc32;color:#121113}

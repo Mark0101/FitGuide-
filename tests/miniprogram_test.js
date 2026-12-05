@@ -2,6 +2,10 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
 const root = path.resolve(__dirname,'../miniprogram')
+// Page mocks use local transport; miniprogram_api_test.js covers WeChat authentication.
+const configFile = path.join(root,'config.js')
+require.cache[configFile] = {id:configFile,filename:configFile,loaded:true,
+  exports:{BASE_URL:'http://127.0.0.1:8000',AUTH_MODE:'local'}}
 const read = file => fs.readFileSync(path.join(root,file),'utf8').replace(/^\uFEFF/,'')
 let config, component, app, privacyHandler, current, pending, lastRoute, keepAwake, listener
 let now=10000, started=0
@@ -83,10 +87,12 @@ async function test(){
       assert.equal(JSON.parse(read(src.slice(1)+'.json')).component,true)
     }
   }
-  for(const tab of manifest.tabBar.list){
-    assert.ok(manifest.pages.includes(tab.pagePath))
-    assert.ok(fs.existsSync(path.join(root,tab.iconPath)))
-    assert.ok(fs.existsSync(path.join(root,tab.selectedIconPath)))
+  for(const tab of require(path.join(root,'lib/ui.js')).tabs){
+    assert.ok(manifest.pages.includes('pages/'+tab.page+'/'+tab.page))
+    assert.ok(fs.existsSync(path.join(root,'assets/ui/'+tab.icon+'.png')))
+  }
+  for(const src of Object.values(manifest.usingComponents || {})){
+    assert.equal(JSON.parse(read(src.slice(1)+'.json')).component,true)
   }
   require(path.join(root,'app.js'))
   app.onLaunch()

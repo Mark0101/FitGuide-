@@ -1,1 +1,4 @@
-{"navigationBarTitleText":"示范"}
+{
+  "navigationBarTitleText": "示范",
+  "navigationStyle": "custom"
+}

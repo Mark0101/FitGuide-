@@ -1,1 +1,8 @@
-
+.plan-link{width:auto;min-height:64rpx;padding:14rpx 24rpx;font-size:24rpx;display:inline-flex;margin-bottom:8rpx}
+.history-heading{display:flex;align-items:baseline;justify-content:space-between;gap:20rpx}
+.history-heading .section{margin:20rpx 0 12rpx}
+.history-tip{margin-top:22rpx}
+.empty-art{height:220rpx;width:100%;margin-bottom:20rpx}
+.review-art{width:100%;height:160rpx;margin-bottom:20rpx}
+.sheet-body .metrics>view{background:transparent}
+.sheet-body .metrics:not(.card)>view{background:#fff}

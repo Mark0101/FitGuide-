@@ -1,0 +1,8 @@
+.sheet-root{position:fixed;inset:0;z-index:300}
+.backdrop{position:absolute;inset:0;background:rgba(0,0,0,.64);opacity:0;transition:opacity 220ms ease}
+.sheet{position:absolute;bottom:0;left:0;right:0;background:#f7f5f0;color:#121113;border-radius:44rpx 44rpx 0 0;padding:0 0 env(safe-area-inset-bottom);overflow:hidden;transform:translate3d(0,100%,0);transition:transform 220ms cubic-bezier(.22,1,.36,1);will-change:transform}
+.sheet.dragging,.backdrop.dragging{transition:none}
+.handle-zone{height:64rpx;display:flex;align-items:center;justify-content:center}
+.handle{height:7rpx;width:75rpx;border-radius:9rpx;background:#a5a0a7}
+.close{position:absolute;z-index:2;right:26rpx;top:30rpx;width:62rpx;height:62rpx;border-radius:50%;padding:0;background:#121113;color:#fff;line-height:56rpx;font-size:47rpx;text-align:center}
+.sheet-scroll{height:76vh}
