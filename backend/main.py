@@ -21,6 +21,7 @@ from starlette.concurrency import run_in_threadpool
 from .pose_engine import EXERCISES, PoseEngine
 from .equipment import EquipmentDetector, EquipmentError
 from .auth import AuthService
+from .video_review import review_video
 from .quality import QualityClassifier, EXERCISES as QUALITY_EXERCISES, TASKS as IMAGE_QUALITY_EXERCISES
 
 ROOT = Path(__file__).resolve().parent
@@ -310,3 +311,33 @@ def set_plan(plan: Plan, owner: str = Depends(authenticate)):
     with store_lock:
         write("plans.json", result, owner)
     return result
+
+
+@app.post("/api/analyze/video-review")
+def analyze_video_review(video: UploadFile = File(...), exercise: str = Form(...),
+                         rotation: int = Form(0), owner: str = Depends(authenticate)):
+    pose_required()
+    exercise_id(exercise)
+    if rotation not in (0,90,180,270):
+        raise HTTPException(400, "视频方向只支持 0、90、180、270 度")
+    if not video_gate.acquire(blocking=False):
+        raise HTTPException(429, "正在分析另一份媒体，请稍后再试；实时训练仍可继续")
+    try:
+        with tempfile.TemporaryDirectory(dir=DATA) as directory:
+            path = Path(directory)/"upload.mp4"
+            total = 0
+            with path.open("wb") as output:
+                while chunk := video.file.read(1024*1024):
+                    total += len(chunk)
+                    if total > VIDEO_MAX:
+                        raise HTTPException(413, "视频超过 40 MB，请先裁剪")
+                    output.write(chunk)
+            if not total:
+                raise HTTPException(400, "上传的视频为空")
+            try:
+                summary = review_video(path, exercise, engine, owner, rotation)
+                return quality_session(summary, owner) if summary["detected"] else {**summary, "session_id": None}
+            except EquipmentError as exc:
+                raise HTTPException(exc.status, str(exc)) from None
+    finally:
+        video_gate.release()
