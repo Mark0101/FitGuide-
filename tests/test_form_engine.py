@@ -139,7 +139,8 @@ class FaultDetectionTest(unittest.TestCase):
         coach = FormCoach(load_spec("squat"))
         _, out = run_rep(coach, heel_up)
         self.assertIn("heel", codes(out))
-        self.assertIn("heel", out[-1]["active"])
+        self.assertTrue(any("heel" in p["active"] for p in out))
+        self.assertNotIn("heel", out[-1]["active"], "上一轮提示不能残留到站立休息")
 
     def test_excessive_forward_lean(self):
         coach = FormCoach(load_spec("squat"))
@@ -195,6 +196,45 @@ class FeedbackPolicyTest(unittest.TestCase):
         payload = coach.update(side_pose(120, 25, 40), vis, 0.1, 0.0)
         self.assertIsNone(payload["score"])
         self.assertIn("遮挡", payload["pose_hint"])
+
+    def test_wrong_or_unknown_view_never_scores(self):
+        for frontal in (None, .95):
+            coach = FormCoach(load_spec("squat"))
+            payload = coach.update(side_pose(95, 20, 38), VIS, frontal, 0.)
+            self.assertIsNone(payload["score"])
+            self.assertEqual(payload["issues"], [])
+            self.assertTrue(payload["pose_hint"])
+
+    def test_front_view_requires_both_legs_and_never_checks_depth(self):
+        coach = FormCoach(load_spec("squat_front"))
+        self.assertEqual(set(coach.checks), {"valgus", "symmetry"})
+        vis = list(VIS)
+        vis[26] = .1
+        payload = coach.update(front_pose(.07), vis, .95, 0.)
+        self.assertIsNone(payload["score"])
+        self.assertTrue(payload["pose_hint"])
+
+    def test_nonfinite_landmarks_never_become_a_good_score(self):
+        world = side_pose(95, 20, 38)
+        world[25][0] = float('nan')
+        payload = FormCoach(load_spec('squat')).update(world, VIS, .1, 0.)
+        self.assertIsNone(payload['score'])
+
+    def test_unseen_continuous_check_is_not_assumed_correct(self):
+        coach = FormCoach(load_spec('squat'))
+        coach.rep_checks = {'depth': .8}
+        coach.rep_frames = 30
+        coach.rep_started = 0.
+        coach._finalize(3.)
+        self.assertEqual(coach.last_rep['score'], 80)
+        self.assertIn('heel', coach.last_rep['unchecked'])
+
+    def test_multiple_faults_still_produce_one_cue_per_rep(self):
+        coach = FormCoach(load_spec('squat'))
+        def combined(p):
+            return side_pose(45*p, 15*p, 10+70*p, heel=.08*p), .1
+        _, out = run_rep(coach, combined, down=3., hold=1.2, up=3.)
+        self.assertLessEqual(sum(bool(p.get('cue')) for p in out), 1)
 
 
 if __name__ == "__main__":

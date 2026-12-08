@@ -1,4 +1,6 @@
 <view class="wrap"><text class="eyebrow">MY ROUTINE</text><text class="h1">训练计划</text><text class="intro">先确认手边的器械，再选择这次要练的动作。</text>
+<button class="quiet spaced" bindtap="profile" disabled="{{busy}}">更新活动资料</button>
+<view wx:if="{{draftApplied}}" class="card"><text class="muted">已载入本机建议草稿，仅列出当前支持的同名动作。请核对可用器械和动作，再点击保存；此操作尚未修改服务端计划。</text></view>
 <view class="card"><text class="name">手边的器械</text><view class="chip-list"><button wx:for="{{equipment}}" wx:key="id" class="chip {{item.active ? 'on' : ''}}" data-id="{{item.id}}" bindtap="toggleEq" disabled="{{busy}}">{{item.name}}</button></view>
 <button class="primary spaced" bindtap="recognize" disabled="{{busy}}">拍照识别器材</button>
 <view class="buttons spaced"><button class="quiet" bindtap="scan" disabled="{{busy}}">扫码添加器械</button><button class="secondary" bindtap="suggest" disabled="{{busy || !equipmentSelected.length}}">推荐可练动作</button></view>

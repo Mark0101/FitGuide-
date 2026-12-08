@@ -1,14 +1,47 @@
 {
-  "pages": ["pages/index/index","pages/equipment/equipment","pages/upload/upload","pages/train/train","pages/logs/logs","pages/demo/demo","pages/detail/detail","pages/live/live","pages/plan/plan","pages/settings/settings","pages/review/review"],
-  "window": {"navigationBarTitleText":"fitguide","navigationBarBackgroundColor":"#121113","navigationBarTextStyle":"white","backgroundColor":"#121113","pageOrientation":"portrait"},
-  "usingComponents": {"page-header":"/components/page-header/page-header","function-nav":"/components/navigation/navigation","card-sheet":"/components/card-sheet/card-sheet","exercise-deck":"/components/exercise-deck/exercise-deck","movement-guide":"/components/movement-guide/movement-guide"},
-  "style":"v2",
+  "pages": [
+    "pages/index/index",
+    "pages/equipment/equipment",
+    "pages/upload/upload",
+    "pages/train/train",
+    "pages/logs/logs",
+    "pages/demo/demo",
+    "pages/detail/detail",
+    "pages/live/live",
+    "pages/plan/plan",
+    "pages/settings/settings",
+    "pages/review/review",
+    "pages/onboard/onboard"
+  ],
+  "window": {
+    "navigationBarTitleText": "fitguide",
+    "navigationBarBackgroundColor": "#121113",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#121113",
+    "pageOrientation": "portrait"
+  },
+  "usingComponents": {
+    "page-header": "/components/page-header/page-header",
+    "function-nav": "/components/navigation/navigation",
+    "card-sheet": "/components/card-sheet/card-sheet",
+    "exercise-deck": "/components/exercise-deck/exercise-deck",
+    "movement-guide": "/components/movement-guide/movement-guide"
+  },
+  "style": "v2",
   "permission": {
-    "scope.camera": { "desc": "用于拍摄器材照片进行识别" },
-    "scope.writePhotosAlbum": { "desc": "用于选择相册中的器材照片" }
+    "scope.camera": {
+      "desc": "用于拍摄器材照片进行识别"
+    },
+    "scope.writePhotosAlbum": {
+      "desc": "用于选择相册中的器材照片"
+    }
   },
   "lazyCodeLoading": "requiredComponents",
-  "sitemapLocation":"sitemap.json",
-  "networkTimeout":{"request":12000,"uploadFile":180000,"downloadFile":10000},
-  "__usePrivacyCheck__":false
+  "sitemapLocation": "sitemap.json",
+  "networkTimeout": {
+    "request": 12000,
+    "uploadFile": 180000,
+    "downloadFile": 10000
+  },
+  "__usePrivacyCheck__": false
 }

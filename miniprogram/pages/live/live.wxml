@@ -6,7 +6,10 @@
  <cover-view class="live-summary">
   <cover-view class="summary-main"><cover-view class="summary-count">{{repetitions < 10 ? '0' + repetitions : repetitions}}</cover-view><cover-view class="summary-action"><cover-view class="summary-name">{{item.name}}</cover-view><cover-view class="summary-phase">{{phase}}</cover-view></cover-view></cover-view>
   <cover-view wx:if="{{plan}}" class="summary-plan">第 {{plan.group}} / {{plan.sets}} 组 · 目标 {{plan.target}} 次</cover-view>
-  <cover-view class="summary-cue">{{cue || hint || (running ? '让所需关节保持入镜' : ready ? '准备好后开始' : '相机准备中…')}}</cover-view>
+  <cover-view wx:if="{{coachingCount}}" class="summary-form">记录完整往返 · 次数包含待复核动作</cover-view>
+  <cover-view class="summary-cue">{{form.pose_hint || cue || formText || hint || (running ? '让所需关节保持入镜' : ready ? '准备好后开始' : '相机准备中…')}}</cover-view>
+  <cover-view wx:if="{{form && !form.pose_hint && form.last_rep && form.last_rep.score !== null}}" class="summary-form">上一轮{{form.last_rep.view}}参考分 {{form.last_rep.score}} / 100</cover-view>
+  <cover-view wx:if="{{form}}" class="summary-form">{{form.spec_id === 'squat_front' ? '正面：膝内扣与左右对称' : '侧面：深度、躯干、站起与脚跟'}} · 规则尚待验收</cover-view>
   <cover-view wx:if="{{error}}" class="summary-error">{{error}}</cover-view>
   <cover-view wx:if="{{rest}}" class="summary-rest" bindtap="skipRest">休息 {{rest}} 秒 · 点此跳过</cover-view>
   <cover-view wx:if="{{!running}}" class="summary-tools"><cover-view bindtap="switchCamera">{{position === 'back' ? '前置镜头' : '后置镜头'}}</cover-view><cover-view bindtap="rotate">校正 {{rotation}}°</cover-view><cover-view bindtap="toggleVoice">语音{{voice ? '开' : '关'}}</cover-view></cover-view>

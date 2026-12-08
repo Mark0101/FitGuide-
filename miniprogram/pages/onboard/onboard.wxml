@@ -1,0 +1,6 @@
+<page-header title="完善资料" /><view class="wrap"><text class="h1">你的活动资料</text><text class="intro">可以跳过，之后仍能使用器材识别和动作功能。资料只保存在这台设备。</text>
+<view class="card"><text class="label">年龄</text><input class="field" type="number" value="{{age}}" data-field="age" bindinput="edit" />
+<block wx:if="{{adult}}"><text class="label">身高（厘米）</text><input class="field" type="digit" value="{{height}}" data-field="height" bindinput="edit" /><text class="label">体重（千克）</text><input class="field" type="digit" value="{{weight}}" data-field="weight" bindinput="edit" /><text class="muted small">成人建议是规则计算的草稿，不是体能评估或健康诊断。</text></block>
+<text wx:elif="{{youth}}" class="muted onboard-note">成长阶段不使用成人体重分级或体重目标。可以继续使用活动记录与动作功能；活动以兴趣、舒适和安全为先。</text>
+<text wx:if="{{error}}" class="error">{{error}}</text></view>
+<view class="onboard-actions"><button class="primary" bindtap="submit">{{adult ? '生成草稿并去确认' : '保存并继续'}}</button><button class="quiet spaced" bindtap="skip">暂时跳过</button></view></view><privacy id="privacy" />

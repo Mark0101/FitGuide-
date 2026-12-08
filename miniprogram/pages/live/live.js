@@ -2,9 +2,10 @@ const {call} = require('../../lib/api')
 const {find} = require('../../lib/catalog')
 const {sizeFrame,privacy} = require('../../lib/camera')
 const routine=require('../../lib/routine')
+const features=require('../../lib/features')
 Page({
   data:{ item:null,camera:false,ready:false,generation:0,position:'back',rotation:0,voice:true,
-    busy:false,running:false,sid:'',repetitions:0,phase:'等待开始',hint:'',cue:'',view:'',error:'',plan:null,rest:0,top:24 },
+    busy:false,running:false,sid:'',repetitions:0,coachingCount:false,phase:'等待开始',hint:'',cue:'',view:'',form:null,formText:'',error:'',plan:null,rest:0,top:24 },
   onLoad(o) {
     const item=find(o.id)
     wx.setStorageSync('fitguide.lastExercise',item.id)
@@ -65,7 +66,7 @@ Page({
   rotate(){
     this.resetFrame=true
     this.orientationRevision=(this.orientationRevision || 0)+1
-    this.setData({rotation:(this.data.rotation+90)%360,hint:'',cue:'',view:''})
+    this.setData({rotation:(this.data.rotation+90)%360,hint:'',cue:'',view:'',form:null,formText:''})
   },
   async start(){
     if (!this.data.ready || this.data.busy || this.data.running || this.data.rest) return
@@ -108,12 +109,21 @@ Page({
       const r=await task
       if (!this.data.running || this.destroyed || this.listener!==listener || this.orientationRevision!==revision) return
       this.failures=0; this.resetFrame=false
-      this.setData({repetitions:r.repetitions,phase:r.phase,hint:r.hint,view:r.view || '',error:'',
-        ...(r.cue ? {cue:r.cue.text} : {})})
-      if(r.cue && this.data.voice && this.audio){
-        this.audio.stop(); this.audio.src='/assets/voice/'+r.cue.code+'.wav'; this.audio.play()
+      const form=r.form || null
+      const coaching=features.realtimeCoaching ? r.coaching : null
+      const coachingText=coaching ? (coaching.issues || []).slice(0,2).map(i=>i.text).join('；') || coaching.message : ''
+      const cue=form && form.pose_hint ? null : r.cue
+      if(form && form.pose_hint){clearTimeout(this.cueTimer);if(this.audio)this.audio.stop()}
+      this.setData({repetitions:r.repetitions,coachingCount:!!r.coaching,phase:coaching ? coaching.message : r.phase,hint:r.hint,view:r.view || '',error:'',
+        form,formText:form ? form.pose_hint || (form.issues || []).slice(0,2).map(i=>i.text).join('；') || coachingText || '请完成一次下蹲和站起，查看本轮反馈' : coachingText,
+        ...(form && form.pose_hint ? {cue:''} : cue ? {cue:cue.text} : {})})
+      if(cue && this.data.voice && this.audio){
+        this.audio.stop()
+        if(['tempo','arms','range'].includes(cue.code)){
+          this.audio.src='/assets/voice/'+cue.code+'.wav'; this.audio.play()
+        }
       }
-      if(r.cue){
+      if(cue){
         clearTimeout(this.cueTimer)
         this.cueTimer=setTimeout(()=>{if(!this.destroyed)this.setData({cue:''})},4200)
       }
@@ -122,17 +132,18 @@ Page({
         this.pause()
         if(e.status===404){
           this.startedAt=null
-          this.setData({sid:'',repetitions:0,hint:'',view:'',error:e.message})
+          this.setData({sid:'',repetitions:0,hint:'',view:'',form:null,formText:'',error:e.message})
         }else this.setData({error:e.message+'。恢复连接后可继续。'})
       }
     } finally { if(this.pending===task)this.pending=null }
   },
   toggleVoice(){ const voice=!this.data.voice; wx.setStorageSync('fitguide.voice',voice); if(!voice && this.audio)this.audio.stop(); this.setData({voice}) },
   pause(){
+    clearTimeout(this.cueTimer)
     if (this.listener) { const listener=this.listener; this.listener=null; listener.stop() }
     if (this.audio) this.audio.stop()
     if (this.data.running){
-      this.setData({running:false,phase:'已暂停',cue:''})
+      this.setData({running:false,phase:'已暂停',cue:'',form:null,formText:''})
       wx.setKeepScreenOn({keepScreenOn:false})
     }
   },
@@ -148,7 +159,7 @@ Page({
       const planReview=routine.advance(p,summary) ||
         (p ? {retry:true,runId:p.runId,nextIndex:p.index,group:p.group,sets:p.sets,target:p.target} : null)
       wx.setStorageSync('fitguide.lastReview',{...summary,planReview})
-      this.setData({sid:'',repetitions:0,camera:false,ready:false,hint:'',view:'',cue:'',phase:'等待开始'})
+      this.setData({sid:'',repetitions:0,camera:false,ready:false,hint:'',view:'',cue:'',form:null,formText:'',phase:'等待开始'})
       this.startedAt=null
       if(!this.hidden)wx.redirectTo({url:'/pages/review/review?origin=live'})
     } catch(e) {if(!this.destroyed)this.setData({error:e.message})}

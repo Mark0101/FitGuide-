@@ -11,6 +11,7 @@ let config, component, app, privacyHandler, current, pending, lastRoute, keepAwa
 let now=10000, started=0
 const requests=[]
 const storage=new Map()
+const played=[]
 Date.now=()=>now
 global.Page=value=>{config=value}
 global.Component=value=>{component=value}
@@ -23,7 +24,7 @@ global.wx={
   onNeedPrivacyAuthorization:handler=>{privacyHandler=handler},
   requirePrivacyAuthorize:opts=>privacyHandler(r=>r.event==='agree'?opts.success(r):opts.fail(r)),
   authorize:opts=>{assert.equal(opts.scope,'scope.camera');opts.success()},
-  createInnerAudioContext:()=>({stop(){},play(){},destroy(){}}),
+  createInnerAudioContext:()=>({stop(){},play(){played.push(this.src)},destroy(){}}),
   createCameraContext:()=>({onCameraFrame:fn=>{
     listener={callback:fn,active:false,start(){this.active=true},stop(){this.active=false}}
     return listener
@@ -37,7 +38,8 @@ global.wx={
       started++
       opts.success({statusCode:200,data:{session_id:'local-test'}})
     }else if(url.pathname.endsWith('/finish')){
-      opts.success({statusCode:200,data:{exercise:'squat',repetitions:2,valid_frames:2,pose_coverage:1}})
+      opts.success({statusCode:200,data:{exercise:'squat',repetitions:2,valid_frames:2,pose_coverage:1,
+        form_summary:{repetitions_analyzed:2,average_score:72,notice:'reference score only'}}})
     }else{
       pending=opts
     }
@@ -132,15 +134,30 @@ async function test(){
   listener.callback(frame)
   assert.equal(pending.data.byteLength,384*288*4)
   assert.equal(requests.at(-1).url.searchParams.get('reset'),'true')
-  const frameReply=()=>pending.success({statusCode:200,data:{repetitions:2,phase:'完成一次',hint:'已识别姿态'}})
+  const frameReply=(extra={})=>pending.success({statusCode:200,data:{repetitions:2,phase:'完成一次',hint:'已识别姿态',...extra}})
   const n=requests.length
   now+=200
   listener.callback(frame)
   assert.equal(requests.length,n)
-  frameReply()
+  frameReply({form:{spec_id:'squat',issues:[{code:'heel',text:'heel feedback'}],last_rep:{score:64}},
+    cue:{code:'heel',text:'heel feedback'}})
   await live.pending
   assert.equal(live.data.repetitions,2)
+  assert.equal(live.data.form.last_rep.score,64)
+  assert.equal(live.data.formText,'heel feedback')
+  assert.equal(live.data.cue,'heel feedback')
+  assert.deepEqual(played,[],'Missing voice assets must not be requested')
+  now+=200;listener.callback(frame)
+  frameReply({form:{spec_id:'squat',issues:[{code:'depth',text:'depth feedback'}]},cue:{code:'range',text:'depth feedback'}})
+  await live.pending
+  assert.deepEqual(played,['/assets/voice/range.wav'])
+  now+=200;listener.callback(frame)
+  frameReply({form:{spec_id:'squat',pose_hint:'pose not available',score:null,issues:[]}})
+  await live.pending
+  assert.equal(live.data.formText,'pose not available')
+  assert.equal(live.data.cue,'','Old correction must disappear when pose is unavailable')
   live.onHide()
+  assert.equal(live.data.form,null)
   assert.equal(live.data.camera,false)
   assert.equal(listener.active,false)
   assert.equal(keepAwake,false)
@@ -163,6 +180,7 @@ async function test(){
   const review=page('pages/review/review')
   review.onLoad({origin:'live'})
   assert.equal(review.data.summary.repetitions,2)
+  assert.equal(review.data.summary.form_summary.average_score,72)
   review.again()
   const next=routine.step(routine.get())
   assert.equal(next.group,2)

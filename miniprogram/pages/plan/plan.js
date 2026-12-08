@@ -3,6 +3,7 @@ const {call}=require('../../lib/api')
 const {privacy}=require('../../lib/camera')
 const routine=require('../../lib/routine')
 const handoff=require('../../lib/equipment')
+const onboarding=require('../../lib/onboarding')
 const labels={barbell:'杠铃',rack:'深蹲架',bench:'卧推凳',dumbbell:'哑铃',pullup:'单杠'}
 const list=['杠铃','深蹲架','卧推凳','哑铃','单杠']
 function decorate(list,selected){return list.map(x=>typeof x==='string'?{id:x,name:x,active:selected.includes(x)}:Object.assign({},x,{active:selected.includes(x.id)}))}
@@ -19,6 +20,13 @@ Page({
       this.suggest()
     }
   },
+  applyDraft(){
+    const p=onboarding.draft()
+    if(!p)return
+    this.setData({...p,selected:p.exercises,items:decorate(items,p.exercises),saved:false,draftApplied:true,error:''})
+    onboarding.consumed()
+  },
+  profile(){if(!this.data.busy)wx.navigateTo({url:'/pages/onboard/onboard'})},
   async onLoad(){
     this.setData({busy:true})
     try {
@@ -26,7 +34,7 @@ Page({
       this.setData({name:p.name,...(this.equipmentApplied ? {} : {selected,items:decorate(items,selected),saved:!!selected.length}),
         target_repetitions:p.target_repetitions,sets:p.sets,rest_seconds:p.rest_seconds})
     }catch(e){this.setData({error:e.message})}
-    finally{this.setData({busy:false})}
+    finally{this.setData({busy:false});this.applyDraft()}
   },
   toggleEq(e){
     const id=e.currentTarget.dataset.id, selected=this.data.equipmentSelected

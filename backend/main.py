@@ -223,6 +223,8 @@ def finish(sid: str, owner: str = Depends(authenticate)):
             return result
     motion = get_motion(sid, owner)
     with motion.lock:
+        if motion.realtime:
+            motion.realtime.interrupt(motion.last_input or 0., '本组结束，未完成的动作不计入完整往返')
         motion.ended = True
         return save_record(motion.summary(), sid, motion.source, owner)
 
