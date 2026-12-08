@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+import os
 import threading
 import time
 import uuid
@@ -9,10 +10,11 @@ from collections import Counter
 from contextlib import nullcontext
 from dataclasses import dataclass, field
 
-from .realtime_coach import RealtimeCoach
-
 import cv2
 import numpy as np
+
+from .form_engine import FormCoach, load_spec
+from .realtime_coach import RealtimeCoach
 
 try:
     import mediapipe as mp
@@ -35,6 +37,8 @@ TIPS = {
     "range": "调整动作幅度，先回到起始位",
 }
 ROTATIONS = {90: cv2.ROTATE_90_CLOCKWISE, 180: cv2.ROTATE_180, 270: cv2.ROTATE_90_COUNTERCLOCKWISE}
+FORM_SPECS = {name: load_spec(name) for name in ("squat", "squat_front")}
+FORM_NOTICE = "规则参考分仅覆盖当前机位可检查的项目，不代表整套动作正确；阈值尚待真实视频验收。"
 cv2.setNumThreads(1)
 
 
@@ -103,18 +107,37 @@ class Motion:
     rotation: int | None = None
     lock: threading.RLock = field(default_factory=threading.RLock, repr=False)
     ended: bool = False
-    coach: RealtimeCoach = field(init=False, repr=False)
-    view_axis: object = field(default=None, repr=False)
-    view_time: float | None = None
-    unstable_until: float = 0.
+    coach: FormCoach | None = None
+    form_reps: list[dict] = field(default_factory=list)
+    form_feedback: Counter = field(default_factory=Counter)
+    realtime: RealtimeCoach | None = field(default=None, init=False, repr=False)
 
     def __post_init__(self):
-        self.coach = RealtimeCoach(self.exercise, EXERCISES[self.exercise])
+        if self.source == 'live' and os.environ.get('FITGUIDE_REALTIME_COACH','1') != '0':
+            self.realtime = RealtimeCoach(self.exercise, EXERCISES[self.exercise])
+        if self.exercise == "squat" and self.source == "live":
+            self.coach = FormCoach(FORM_SPECS["squat"])
 
     def reset_partial(self):
-        self.coach.interrupt(self.last_input or 0.)
+        if self.realtime:
+            self.realtime.interrupt(self.last_input or 0.)
         self.stage, self.phase, self.hold_key = "waiting", "找到起始姿势", ""
         self.smooth = self.side = self.onset = self.asym_since = None
+        if self.coach:
+            self.coach.reset()
+
+    def update_form(self, world, visibility, frontal, t):
+        if self.coach is None:
+            return None
+        name = self.coach.spec["id"]
+        form = self.coach.update(world, visibility, frontal, t, rep_index=len(self.form_reps)+1)
+        if "rep" in form:
+            rep = {**form["rep"], "view": form["view"], "spec_id": name}
+            self.form_reps.append(rep)
+            for code in rep["issues"]:
+                self.form_feedback[code] += 1
+        return {**form, "spec_id": name, "calibrated": False, "notice": FORM_NOTICE,
+                "last_rep": self.form_reps[-1] if self.form_reps else None}
 
     def _hold(self, key, ok, t, duration=.105):
         if not ok:
@@ -185,6 +208,8 @@ class Motion:
         else:
             self.asym_since = None
         if cue and t-self.last_cue > 4:
+            if self.coach:
+                return cue
             self.last_cue = t
             self.feedback[cue] += 1
             return cue
@@ -197,15 +222,32 @@ class Motion:
 
     def summary(self):
         with self.lock:
-            coaching = self.coach.summary()
-            return dict(exercise=self.exercise, exercise_name=EXERCISES[self.exercise]["name"],
+            result = dict(exercise=self.exercise, exercise_name=EXERCISES[self.exercise]["name"],
                         repetitions=self.repetitions, phase=self.phase,
                         valid_frames=self.visible, frames_analyzed=self.sampled,
                         pose_coverage=round(self.visible/max(1,self.sampled), 2),
                         average_rep_seconds=round(float(np.mean(self.durations)), 2) if self.durations else None,
-                        feedback_summary=[{"code": f["code"], "text": f["advice"], "count": f["evidence_count"]} for f in coaching["findings"]],
-                        coaching=coaching,
+                        feedback_summary=[{"code": k, "text": TIPS[k], "count": v} for k,v in self.feedback.most_common()],
                         duration_seconds=round(self.duration_override if self.duration_override is not None else self.last_input or 0, 1))
+            if self.coach:
+                checks = {code: chk for spec in FORM_SPECS.values() for code, chk in spec["checks"].items()}
+                result["feedback_summary"] += [{"code": "form_"+code, "text": checks[code]["text"], "count": count}
+                                               for code, count in self.form_feedback.most_common()]
+                scores = [r["score"] for r in self.form_reps if r["score"] is not None]
+                result["form_summary"] = {"repetitions_analyzed": len(self.form_reps),
+                    "average_score": round(sum(scores)/len(scores)) if scores else None,
+                    "reps": list(self.form_reps), "calibrated": False, "notice": FORM_NOTICE}
+            if self.realtime:
+                result['coaching'] = self.realtime.summary()
+                result['legacy_full_repetitions'] = self.repetitions
+                result['repetitions'] = self.reported_repetitions()
+                result['count_basis'] = 'returned_visible_attempts'
+                durations = [a['duration_seconds'] for a in self.realtime.attempts if a['complete']]
+                result['average_rep_seconds'] = round(sum(durations)/len(durations), 2) if durations else None
+            return result
+
+    def reported_repetitions(self):
+        return sum(a['complete'] for a in self.realtime.attempts) if self.realtime else self.repetitions
 
 
 class PoseEngine:
@@ -272,42 +314,51 @@ class PoseEngine:
             value, confidence, side, delta = (extract_measurement(world, visibility, EXERCISES[exercise]["joint"],
                                                                  motion.side if motion else None, frontal)
                                               if world is not None else (None, 0., None, None))
-            torso = None
-            if motion and world is not None and np.isfinite(world).all():
-                if min(visibility[i] for i in (11,12)) >= .65:
-                    axis = world[12]-world[11]
-                    norm = np.linalg.norm(axis)
-                    if norm > 1e-7:
-                        axis = axis/norm
-                        if motion.view_axis is not None and motion.view_time is not None and timestamp-motion.view_time < .5:
-                            change = np.degrees(np.arccos(np.clip(np.dot(axis,motion.view_axis),-1,1)))
-                            if change > 40:
-                                motion.reset_partial()
-                                motion.unstable_until = timestamp+.55
-                        motion.view_axis, motion.view_time = axis, timestamp
-                if min(visibility[i] for i in (11,12,23,24)) >= .75:
-                    vector = (world[11]+world[12]-world[23]-world[24])/2
-                    if .15 <= np.linalg.norm(vector) <= 1.2:
-                        torso = float(np.degrees(np.arctan2(np.linalg.norm(vector[[0,2]]),abs(vector[1]))))
             # A large discontinuity when the visible body side changes can look
             # like a completed movement. Re-arm at the starting pose instead.
             if (motion and side and motion.side and side != motion.side and
                     motion.smooth is not None and abs(value-motion.smooth) > 28):
                 motion.reset_partial()
-                motion.unstable_until = timestamp+.55
-            unstable = bool(motion and timestamp < motion.unstable_until)
-            if unstable:
-                value, confidence, side, delta = None, 0., None, None
+            if motion and motion.coach and frontal is not None:
+                # Keep the current spec at oblique angles to avoid frame-by-frame switching.
+                name = "squat_front" if frontal >= .83 else "squat" if frontal < .5 else motion.coach.spec["id"]
+                if name != motion.coach.spec["id"]:
+                    motion.reset_partial()
+                    motion.coach = FormCoach(FORM_SPECS[name])
             event = motion.step(value, timestamp, delta) if motion else None
-            form = motion.coach.update(value, timestamp, confidence, delta, torso, frontal) if motion else None
             if motion and side is not None:
                 motion.side = side
-            hint = ("镜头或身体朝向变化，稳定后回到起始姿势" if unstable else "关键关节未完整入镜，后退一点或转到斜侧面" if value is None
+            form = motion.update_form(world, visibility, frontal, timestamp) if motion else None
+            coaching = None
+            if motion and motion.realtime:
+                torso = None
+                if world is not None and min(visibility[i] for i in [11,12,23,24]) >= MIN_VIS:
+                    trunk = (world[11]+world[12]-world[23]-world[24])/2
+                    torso = math.degrees(math.atan2(float(np.linalg.norm(trunk[[0,2]])),abs(float(trunk[1]))+1e-8))
+                coaching = motion.realtime.update(value,timestamp,confidence,delta,torso,frontal)
+            cue = {"code": event, "text": TIPS[event]} if event else None
+            if form is not None:
+                cue = form.get("cue")
+                if (not cue and event == "tempo" and not form.get("pose_hint")
+                        and not motion.coach.voiced and timestamp-motion.coach.last_voice_at > 4):
+                    cue = {"code": event, "text": TIPS[event]}
+                    motion.coach.voiced.add(event)
+                    motion.coach.last_voice_at = timestamp
+                    motion.feedback[event] += 1
+            hint = ("关键关节未完整入镜，后退一点或转到斜侧面" if value is None
                     else "已识别姿态")
-            return dict(detected=value is not None, exercise=exercise, exercise_name=EXERCISES[exercise]["name"],
+            payload = dict(detected=value is not None, exercise=exercise, exercise_name=EXERCISES[exercise]["name"],
                         confidence=round(confidence, 2), angle=round(value, 1) if value is not None else None,
                         joint=EXERCISES[exercise]["joint"],
                         view=("侧向" if frontal < .5 else "斜向" if frontal < .83 else "正向") if frontal is not None else None,
                         phase=motion.phase if motion else "单帧姿态",
-                        repetitions=motion.repetitions if motion else None, hint=hint,
-                        form=form, cue=form.get("cue") if form else None)
+                        repetitions=motion.reported_repetitions() if motion else None, hint=hint,
+                        cue=cue)
+            if form is not None:
+                payload["form"] = form
+            if coaching is not None:
+                payload['coaching'] = coaching
+                # Preserve the existing squat feedback; use the new cue only when it is absent.
+                if form is None:
+                    payload['cue'] = coaching.get('cue')
+            return payload

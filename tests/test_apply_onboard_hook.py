@@ -86,6 +86,13 @@ class HookTest(unittest.TestCase):
 
     # ---------- 保护 ----------
 
+    def test_legacy_hook_refuses_integrated_onboarding(self):
+        self._write(os.path.join('lib','onboarding.js'),'// integrated onboarding')
+        before=read(os.path.join(self.dir,'app.js'))
+        code,_=run(self.dir,'--write','--i-have-permission')
+        self.assertNotEqual(code,0)
+        self.assertEqual(read(os.path.join(self.dir,'app.js')),before)
+
     def test_dry_run_does_not_write(self):
         before = read(os.path.join(self.dir, "app.js"))
         code, _ = run(self.dir)

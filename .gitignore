@@ -13,6 +13,8 @@ project.private.config.json
 work/
 outputs/
 /output/
+# Design drafts and rendered preview frames; runtime assets stay in miniprogram/assets.
+/design/
 /.backup*/
 /.slidep/
 /.workbuddy/

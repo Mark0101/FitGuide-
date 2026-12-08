@@ -2,10 +2,11 @@ const {call,navigate}=require('../../lib/api')
 const {privacy}=require('../../lib/camera')
 const {matches}=require('../../lib/catalog')
 const {labels,storeSelection,boxStyle}=require('../../lib/equipment')
-function choices(selected){return labels.map(name=>({name,active:selected.includes(name)}))}
+const artwork={'杠铃':'barbell','深蹲架':'squat','卧推凳':'bench','哑铃':'dumbbell','单杠':'pullup'}
+function choices(selected){return labels.map((name,index)=>({id:name,name,active:selected.includes(name),art:'/assets/ui/'+artwork[name]+'.png',theme:index%2?'paper':'lilac'}))}
 Page({
   data:{status:null,checking:false,statusError:'',file:null,busy:false,progress:0,result:null,
-    error:'',selected:[],choices:choices([]),recommended:[],fromPlan:false},
+    error:'',selected:[],selectedText:'尚未选择',choices:choices([]),recommended:[],expanded:false,selectionOpen:false,fromPlan:false},
   onLoad(options){this.setData({fromPlan:options.source==='plan'});this.check()},
   async check(){
     if(this.data.checking || this.destroyed)return
@@ -31,7 +32,7 @@ Page({
           if(file.size>10*1024*1024){this.setData({error:'图片超过 10 MB，请压缩后再选择。'});return}
           // Invalidate image dimensions and detector results whenever the photo changes.
           this.setData({file:{path:file.tempFilePath,ratio:75,ready:false},result:null,
-            selected:[],choices:choices([]),recommended:[],error:'',progress:0})
+            selected:[],selectedText:'尚未选择',choices:choices([]),recommended:[],expanded:false,error:'',progress:0})
         },
         fail:error=>{if(!this.destroyed && !/cancel/.test(error.errMsg||''))this.setData({error:'无法打开相机或相册。请在手机「设置→应用→微信→权限」中允许相机和存储/照片，或点右上角···在小程序设置里开启权限后重试。'})},
         complete:()=>{this.choosing=false}})
@@ -64,7 +65,19 @@ Page({
     }catch(error){if(!this.destroyed && !error.aborted)this.setData({error:error.message})}
     finally{if(this.task===task)this.task=null;if(!this.destroyed)this.setData({busy:false})}
   },
-  select(selected){this.setData({selected,choices:choices(selected),recommended:matches(selected)})},
+  select(selected){this.setData({selected,selectedText:selected.join(' + ')||'尚未选择',choices:choices(selected),recommended:matches(selected)})},
+  pickerState(event){this.setData({selectionOpen:!!(event.detail && event.detail.open)})},
+  chooseEquipment(event){
+    if(this.data.busy)return
+    const selected=event.detail && event.detail.selected
+    if(!Array.isArray(selected))return
+    this.select(labels.filter(name=>selected.includes(name)))
+    this.setData({expanded:true,selectionOpen:false},()=>{
+      if(!this.destroyed && wx.pageScrollTo)wx.pageScrollTo({selector:'#recommended-actions',duration:260})
+    })
+  },
+  recommend(){if(this.data.selected.length)this.setData({expanded:true})},
+  train(event){if(!this.data.busy)navigate('live',event.currentTarget.dataset.id)},
   toggle(event){
     if(this.data.busy)return
     const name=event.currentTarget.dataset.name

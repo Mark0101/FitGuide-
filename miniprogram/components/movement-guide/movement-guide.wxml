@@ -1,0 +1,5 @@
+<view wx:if="{{frames.length}}" class="movement-guide">
+  <view class="movement-hero"><view class="movement-glow" /><image src="{{frames[active].image}}" mode="aspectFit" aria-label="{{frames[active].label}}" /><text class="movement-phase">{{frames[active].label}}</text></view>
+  <view class="movement-steps"><button wx:for="{{frames}}" wx:key="image" class="movement-step {{active === index ? 'is-active' : ''}}" data-index="{{index}}" bindtap="select" aria-label="查看{{item.label}}阶段"><image src="{{item.image}}" mode="aspectFit" /><text>0{{index + 1}} {{item.label}}</text></button></view>
+  <view class="movement-controls"><text>{{active + 1}} / 3</text><button class="movement-play" bindtap="toggle">{{playing ? 'Ⅱ 暂停' : '▷ 分步连播'}}</button><button class="movement-credit" bindtap="credit" aria-label="插画来源">ⓘ</button></view>
+</view>

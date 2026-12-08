@@ -21,6 +21,7 @@ const m = require(process.argv[2]);
 const inputs = JSON.parse(require('fs').readFileSync(process.argv[3], 'utf8'));
 const out = inputs.map(([h, w, a]) => {
   const r = m.buildPlan(h, w, a);
+  if(!r.plan)return [r.profile,r.plan,r.target,r.bmi,r.exercises];
   return [
     r.bmi, r.bmi_class, r.target,
     r.factors.age, r.factors.bmi, r.factors.capacity,
@@ -37,6 +38,8 @@ process.stdout.write(JSON.stringify(out));
 
 def py_row(h, w, a):
     r = build_plan(h, w, a)
+    if r["plan"] is None:
+        return [r["profile"],r["plan"],r["target"],r["bmi"],r["exercises"]]
     p = r["plan"]
     return [
         r["bmi"], r["bmi_class"], r["target"],
@@ -61,11 +64,8 @@ def main():
         inp = os.path.join(tmp, "in.json")
         with open(inp, "w", encoding="utf-8") as f:
             json.dump(cases, f)
-        runner = os.path.join(tmp, "run.js")
-        with open(runner, "w", encoding="utf-8") as f:
-            f.write(NODE_SNIPPET)
-        r = subprocess.run(["node", runner, JS, inp],
-                           capture_output=True, text=True)
+        r = subprocess.run(["node", "-e", NODE_SNIPPET, "parity", JS, inp], cwd=ROOT,
+                           capture_output=True, text=True, encoding="utf-8")
         if r.returncode != 0:
             print("node 执行失败：")
             print(r.stderr[-1500:])

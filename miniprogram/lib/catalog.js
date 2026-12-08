@@ -15,7 +15,16 @@ const items = [
    cues:['从稳定悬垂开始','弯肘拉起，尽量减少摆动','控制下降，回到起始位'],
    source:'CrossFit', url:'https://www.crossfit.com/essentials/the-strict-pull-up', joint:'肘关节'}
 ]
-items.forEach(item => {item.equipmentText = item.equipment.join(' · ')})
-function find(id) { return items.find(x => x.id === id) || items[0] }
+const art=['squat','barbell','bench','dumbbell','pullup']
+const themes=['lime','paper','lilac','paper','lime']
+const english=['SQUAT','DEADLIFT','BENCH PRESS','LATERAL RAISE','PULL UP']
+items.forEach((item,index) => {item.equipmentText = item.equipment.join(' · ');item.art='/assets/ui/'+art[index]+'.png';item.theme=themes[index];item.english=english[index]})
+const qualityItems = [Object.assign({}, items[0], {name:'杠铃深蹲'}),
+  {id:'barbell_row', name:'杠铃划船', equipment:['杠铃'], equipmentText:'杠铃',art:'/assets/ui/barbell.png',theme:'lilac',mark:'02',english:'BARBELL ROW',angle:'侧面或斜侧面 · 躯干入镜'},
+  {id:'overhead_press',name:'肩上推举',equipment:['杠铃'],equipmentText:'杠铃',art:'/assets/ui/barbell.png',theme:'paper',mark:'03',english:'OVERHEAD PRESS',angle:'侧面或斜侧面 · 肘、髋、膝入镜',focus:'肘部位置 · 膝部借力',videoOnly:true}]
+qualityItems[0].focus='下蹲深度 · 膝部内移与前移'
+qualityItems[1].focus='躯干角度 · 下背部姿态'
+qualityItems.forEach(item=>{item.maxVideoSeconds=item.id==='barbell_row'?90:10;item.mediaHint=item.id==='squat'?'图片仅看下蹲深度；10 秒以内的视频可检查三项错误。':item.id==='overhead_press'?'上传 10 秒以内、包含完整动作的短视频，分别检查两项错误。':'图片或 90 秒以内的视频，检查躯干角度与下背部姿态。'})
+function find(id) { return items.find(x => x.id === id) || qualityItems.find(x => x.id === id) || items[0] }
 function matches(selected) { return items.filter(x => x.equipment.every(e => selected.indexOf(e) >= 0)) }
-module.exports = {items, find, matches}
+module.exports = {items, qualityItems, find, matches}

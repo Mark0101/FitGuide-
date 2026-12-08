@@ -1,1 +1,1 @@
-module.exports = { BASE_URL: 'http://127.0.0.1:8000', AUTH_MODE: 'local' }
+module.exports = { BASE_URL: 'https://api.myfitguide.cn', AUTH_MODE: 'wechat' }

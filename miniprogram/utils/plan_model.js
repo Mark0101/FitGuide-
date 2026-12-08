@@ -2,11 +2,10 @@
  * BMI × 年龄 → 训练量推荐模型（小程序端）
  *
  * 与 backend/plan_model.py 是同一套公式，两侧必须保持一致：
- * 前端负责即时反馈（用户还在输入时就显示 BMI 和分级），
- * 后端负责权威计算与存档。任何一侧改公式，另一侧必须同步。
+ * 当前接入只在本机生成成人计划草稿；后端模块保留用于一致性校验，未新增推荐接口。
+ * 不显示体重分级；未成年人仅记录年龄，不生成成人计划或体重目标。
  *
- * 权重依据见 docs/BMI与训练量模型.md：
- *   年龄 0.6，BMI 0.4，由两者在常见跨度内的可量化衰减幅度（0.30 : 0.20）归一化而来。
+ * 年龄 0.6、BMI 0.4 是同学模块的工程假设，尚未验证适用性。
  */
 
 var BMI_LOW = 18.5;
@@ -38,6 +37,7 @@ function bmiValue(heightCm, weightKg) {
 }
 
 function bmiClass(bmi, age) {
+  if (Number(age) < 18) return null;
   var hi = age >= AGE_RELAX ? BMI_NORMAL_HI_SENIOR : BMI_NORMAL_HI;
   if (bmi < BMI_LOW) return '偏瘦';
   if (bmi < hi) return '正常';
@@ -133,7 +133,7 @@ function assertRange(v, key, label) {
  * @param {number} age 年龄
  * @param {string} [sex] 'male' | 'female'，仅用于文案，不参与计算
  */
-function buildPlan(heightCm, weightKg, age, sex) {
+function adultPlan(heightCm, weightKg, age, sex) {
   var h = Number(heightCm);
   var w = Number(weightKg);
   var a = Math.round(Number(age));
@@ -206,6 +206,12 @@ function buildPlan(heightCm, weightKg, age, sex) {
   };
 }
 
+function buildPlan(heightCm, weightKg, age, sex) {
+  var a=Number(age);
+  if(!Number.isInteger(a)||a<10||a>100)throw new Error('年龄需为10到100之间的整数');
+  if(a<18)return {status:'youth',profile:{age:a},bmi:null,bmi_class:null,target:null,plan:null,exercises:[],notes:['成长阶段以兴趣、舒适和安全的活动体验为先。'],warnings:[]};
+  return adultPlan(heightCm,weightKg,a,sex);
+}
 var API = {
   bmiValue: bmiValue,
   bmiClass: bmiClass,

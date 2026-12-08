@@ -1,13 +1,19 @@
-<view class="wrap"><text class="eyebrow">MEDIA REVIEW</text><text class="h1">上传分析</text><text class="intro">照片查看关节姿态，视频回看动作次数和节奏。</text>
-<view class="card"><text class="label">动作</text><picker range="{{items}}" range-key="name" value="{{index}}" disabled="{{busy}}" bindchange="pick"><view class="field row"><text>{{exercise.name}}</text><text class="chevron">›</text></view></picker>
-<button class="quiet spaced" bindtap="choose" disabled="{{busy}}">{{file ? '重新选择' : '从相册选择'}}</button>
-<image wx:if="{{file && file.type === 'image'}}" src="{{file.path}}" mode="aspectFit" class="skeleton spaced" />
-<text wx:if="{{file && file.type === 'video'}}" class="muted spaced">已选视频 · 最长 90 秒</text>
-<button wx:if="{{file}}" class="primary spaced" bindtap="analyze" loading="{{busy}}" disabled="{{busy}}">开始分析</button>
-<text wx:if="{{busy}}" class="muted spaced">{{progress < 100 ? '正在上传 ' + progress + '%' : '正在分析画面，请稍候'}}</text>
-<button wx:if="{{busy}}" class="quiet spaced" bindtap="cancel">取消上传</button><text wx:if="{{error}}" class="error">{{error}}</text></view>
-<view wx:if="{{result}}" class="card"><text class="name">分析结果</text>
-<text wx:if="{{!result.detected}}" class="muted">没有检测到足够清晰的姿态。试试让所需关节完整入镜。</text>
-<block wx:elif="{{file.type === 'image'}}"><text class="stat">{{result.angle}}°</text><text class="muted">{{exercise.joint}} · {{result.view || '视角未确定'}} · 单帧不计次</text></block>
-<block wx:else><text class="stat">{{result.repetitions}}</text><text> 次</text><text class="muted spaced">时长 {{result.duration_seconds}} 秒</text><text wx:for="{{result.feedback_summary}}" wx:key="code" class="muted spaced">{{item.text}} · {{item.count}} 次</text><button class="secondary spaced" bindtap="save" disabled="{{busy || saved}}">{{saved ? '已保存' : '保存并查看复盘'}}</button></block></view>
-</view><privacy-sheet id="privacy" />
+<page-meta page-style="{{detail || selectionOpen ? 'overflow:hidden;' : ''}}" />
+<view class="stack-surrounding {{selectionOpen ? 'is-pushed' : ''}}"><page-header title="动作评价" back="{{analysisMode}}" /></view>
+<view class="wrap with-nav">
+  <block wx:if="{{!analysisMode}}">
+    <view class="stack-surrounding {{selectionOpen ? 'is-pushed' : ''}}"></view>
+    <exercise-deck id="evaluation-picker" items="{{items}}" current="{{index}}" evaluation="{{true}}" disabled="{{busy}}" bindexpandchange="pickerState" bindselect="chooseAction" />
+    <view class="stack-surrounding {{selectionOpen ? 'is-pushed' : ''}}"><view class="card paper"><text class="name">选择动作后上传</text><text class="muted">深蹲和推举请上传 10 秒以内的完整动作视频；划船支持图片或 90 秒以内视频。</text><text class="muted small spaced">测试版，识别效果尚未验收。</text></view><text wx:if="{{error}}" class="error">{{error}}</text></view>
+  </block>
+  <block wx:else>
+    <view class="card {{exercise.theme}}"><view class="row"><view class="grow"><text class="name">{{exercise.name}}</text><text class="muted small">{{exercise.focus}}</text></view><image class="mini-art" src="{{exercise.art}}" mode="aspectFit" /></view><button class="dark-button spaced" bindtap="pickAnother" disabled="{{busy}}">更换动作</button></view>
+  <view class="card paper"><text class="name">{{exercise.videoOnly ? '选择短视频' : '选择图片或视频'}}</text><text class="muted small">{{exercise.mediaHint}}</text><button class="dark-button spaced" bindtap="choose" disabled="{{busy}}">{{file ? '重新选择' : '从相册选择'}} ↗</button><image wx:if="{{file && file.type === 'image'}}" src="{{file.path}}" mode="aspectFit" class="skeleton spaced" /><video wx:if="{{file && file.type === 'video' && !detail}}" src="{{file.path}}" class="skeleton spaced" controls /><button wx:if="{{file}}" class="dark-button spaced" bindtap="analyze" loading="{{busy}}" disabled="{{busy}}">开始分析</button><text wx:if="{{busy}}" class="muted spaced">{{progress < 100 ? '正在上传 ' + progress + '%' : '正在分析动作，请稍候'}}</text><button wx:if="{{busy}}" class="dark-button outline spaced" bindtap="cancel">取消等待</button></view>
+  <text wx:if="{{error}}" class="error">{{error}}</text>
+  <view wx:if="{{result && result.quality}}" class="card"><text class="name">评价结果</text><view wx:for="{{result.quality.findings}}" wx:key="code" class="finding"><text class="name">{{item.title}}</text><text class="muted" wx:if="{{item.advice}}">{{item.advice}}</text><text class="muted small spaced" wx:if="{{file.type === 'video' && item.timestamps.length}}">相关时间点（秒）：{{item.timestamps}}</text></view><text class="muted spaced">{{result.quality.notice}}</text><text class="muted small spaced">测试版 · {{result.quality.clips_analyzed ? '已分析本段视频' : '已分析抽样画面'}}</text><button wx:if="{{result.session_id}}" class="primary spaced" bindtap="save" disabled="{{busy || saved}}">{{saved ? '已保存' : '保存并查看复盘'}}</button></view>
+  <view wx:elif="{{result}}" class="card"><text class="muted">当前画面未检测到可评价的姿态，请调整画面后重试。</text></view>
+  </block>
+</view>
+<function-nav selected="{{1}}" locked="{{busy}}" pushed="{{selectionOpen}}" />
+<card-sheet id="evaluation-sheet" open="{{!!detail}}" bindclose="close"><view class="sheet-body" wx:if="{{detail}}"><text class="eyebrow">动作评价</text><text class="h1">{{detail.name}}</text><movement-guide id="movement" exercise="{{detail.id}}" /><text class="name">{{detail.focus}}</text><text class="section">拍摄建议</text><text class="muted">{{detail.angle}}</text><text class="muted spaced">{{detail.mediaHint}} 评价结果不包含次数或综合评分。</text><button class="dark-button spaced" bindtap="dismiss">返回，选择媒体</button></view></card-sheet>
+<privacy-sheet id="privacy" />

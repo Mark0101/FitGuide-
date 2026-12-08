@@ -1,0 +1,5 @@
+<view class="nav {{pushed ? 'is-pushed' : ''}}" role="tablist" aria-label="功能导航">
+  <view class="nav-item" wx:for="{{tabs}}" wx:key="page" data-index="{{index}}" bindtap="switchPage" role="tab" aria-selected="{{selected === index}}" aria-label="{{item.text}}">
+    <view class="nav-disc {{selected === index ? 'selected' : ''}}"><image class="nav-icon" src="/assets/ui/{{item.icon}}.png" aria-hidden="true" /></view>
+  </view>
+</view>

@@ -1,0 +1,65 @@
+var math=Math;
+var easing='height 320ms cubic-bezier(.2,.8,.2,1), width 320ms cubic-bezier(.2,.8,.2,1), transform 320ms cubic-bezier(.2,.8,.2,1), opacity 250ms ease';
+function paint(owner,position,animate){
+  var state=owner.getState();
+  // The picker is unmounted on close; resolve the current nodes after reopening.
+  state.cards=owner.selectAllComponents('.motion-card');
+  state.art=owner.selectAllComponents('.deck-art');
+  for(var i=0;i<state.cards.length;i++){
+    var distance=math.max(-2,math.min(2,i-position));
+    var depth=math.abs(distance);
+    state.cards[i].setStyle({
+      transition:animate?easing:'none',
+      transform:'translate3d(0,'+(depth*12)+'px,0) scale('+(1-depth*0.08)+') rotate('+(distance*3.5)+'deg)',
+      opacity:1-math.min(depth,1.5)*0.17
+    });
+    if(state.art[i])state.art[i].setStyle({
+      transition:animate?'left 320ms cubic-bezier(.2,.8,.2,1), top 320ms cubic-bezier(.2,.8,.2,1), width 320ms cubic-bezier(.2,.8,.2,1), height 320ms cubic-bezier(.2,.8,.2,1), transform 320ms cubic-bezier(.2,.8,.2,1)':'none',
+      transform:'translate3d('+(-distance*10)+'px,'+(depth*3)+'px,0) rotate('+(-distance*1.5)+'deg)'
+    });
+  }
+}
+function activeChanged(value,old,owner){
+  var state=owner.getState();
+  state.target=value;
+  if(!state.dragging)paint(owner,value,true);
+}
+function start(event,owner){
+  if(event.currentTarget.dataset.disabled)return;
+  var point=event.touches[0];
+  var state=owner.getState();
+  state.x=point.clientX;state.y=point.clientY;
+  state.base=event.currentTarget.dataset.current;
+  state.target=state.base;state.dragging=true;state.horizontal=false;
+}
+function move(event,owner){
+  var state=owner.getState();
+  if(!state.dragging || event.currentTarget.dataset.disabled)return;
+  var point=event.touches[0];
+  var dx=point.clientX-state.x;
+  var dy=point.clientY-state.y;
+  if(!state.horizontal){
+    if(math.abs(dx)<7 || math.abs(dx)<=math.abs(dy))return;
+    state.horizontal=true;
+    owner.callMethod('dragStart');
+  }
+  var step=event.currentTarget.dataset.step||300;
+  var last=event.currentTarget.dataset.count-1;
+  var position=state.base-dx/step;
+  if(position<0)position*=0.18;
+  if(position>last)position=last+(position-last)*0.18;
+  paint(owner,position,false);
+}
+function end(event,owner){
+  var state=owner.getState();
+  if(!state.dragging)return;
+  state.dragging=false;
+  paint(owner,state.target===undefined?state.base:state.target,true);
+  if(state.horizontal)owner.callMethod('dragEnd');
+}
+function finish(event,owner){
+  var state=owner.getState();
+  if(!state.dragging)paint(owner,state.target===undefined?event.detail.current:state.target,true);
+}
+function block(){}
+module.exports={activeChanged:activeChanged,start:start,move:move,end:end,finish:finish,block:block};

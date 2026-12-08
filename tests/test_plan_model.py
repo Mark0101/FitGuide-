@@ -128,8 +128,15 @@ class TestPlan(unittest.TestCase):
 
     def test_all_profiles_within_clinical_bounds(self):
         for h, w in ((160, 50), (170, 65), (175, 90), (180, 130)):
-            for a in (16, 20, 30, 45, 60, 70, 80):
+            for a in (18, 20, 30, 45, 60, 70, 80):
                 self.check_bounds(build_plan(h, w, a))
+
+    def test_youth_has_no_adult_plan_or_weight_target(self):
+        for age in (10,13,16,17):
+            r=build_plan(None,None,age)
+            self.assertEqual(r['profile'],{'age':age})
+            self.assertIsNone(r['plan'])
+            self.assertIsNone(r['target'])
 
     def test_young_normal_hits_upper_end(self):
         r = build_plan(175, 68, 24)

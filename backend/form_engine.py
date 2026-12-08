@@ -112,6 +112,7 @@ class FormCoach:
         self.peak_phase = 0.0
         self.rep_checks = {}
         self.rep_bad = {}
+        self.rep_samples = {}
         self.rep_frames = 0
         self.rep_started = None
         self.bottom_at = None
@@ -143,18 +144,27 @@ class FormCoach:
         self.finished = False
 
         if world is None or len(world) < 33:
+            self.reset()
             return self._payload(None, [], score=None,
                                  pose_hint="走到画面中间，保持全身入镜")
+        if (visibility is None or len(visibility) < 33
+                or not all(math.isfinite(float(v)) for p in world for v in p)
+                or not all(math.isfinite(float(v)) for v in visibility)):
+            self.reset()
+            return self._payload(None, [], score=None, pose_hint="关键点不稳定，请重新站好")
 
         metrics, seen = self._metrics(world, visibility)
         hint = self._pose_hint(metrics, seen, frontal, visibility)
-        if "primary" not in metrics:
+        if hint:
+            self.reset()
             return self._payload(None, [], score=None, pose_hint=hint)
 
         self._tick(metrics["primary"], t)
         issues = self._checkpoints(metrics, t) + self._continuous(metrics, t, frontal)
         issues.sort(key=lambda i: (i["priority"], -i["severity_score"]))
         self._decay(t)
+        issues = sorted({i["code"]: i for i in [*(i for _, i in self.active.values()), *issues]}.values(),
+                        key=lambda i: (i["priority"], -i["severity_score"]))
 
         score = self.last_rep["score"] if (self.finished and self.last_rep["score"] is not None) else self._live_score()
         payload = self._payload(
@@ -263,10 +273,14 @@ class FormCoach:
             return "后退半步，让髋、膝、踝都在画面里"
         if "primary" not in metrics:
             return "关键关节被遮挡：侧身站好，别让器械挡住膝盖"
+        if frontal is None or not math.isfinite(frontal):
+            return "暂时无法确定机位，请让肩、髋和腿部保持入镜"
         if need == "side" and frontal is not None and frontal >= 0.72:
             return "请侧身对镜头，正面看不出下蹲深度"
-        if need == "front" and frontal is not None and frontal < 0.5:
+        if need == "front" and frontal < 0.62:
             return "请正对镜头，侧面看不出膝盖是否内扣"
+        if need == "front" and not all(seen.values()):
+            return "双侧髋、膝、踝需要同时入镜，暂不评价膝内扣和对称性"
         return None
 
     # ----------------------------------------------------------- checkpoints
@@ -312,6 +326,9 @@ class FormCoach:
             if chk.get("min_phase") is not None and self.phase < chk["min_phase"]:
                 continue
             s = self._score(chk, metrics.get(chk["metric"]))
+            if s is None:
+                continue
+            self.rep_samples[code] = self.rep_samples.get(code, 0) + 1
             bad = s is not None and s < 0.6
             window = self.windows[code]
             window.append(bad)
@@ -375,7 +392,9 @@ class FormCoach:
         scores = []
         for code, chk in self.checks.items():
             if chk.get("at") == "any":
-                ratio = self.rep_bad.get(code, 0) / max(1, self.rep_frames)
+                if self.rep_samples.get(code, 0) < int(chk.get("min_hits", 2)):
+                    continue
+                ratio = self.rep_bad.get(code, 0) / self.rep_samples[code]
                 s = _clamp(1 - ratio / float(chk.get("fail_ratio", 0.35)))
             else:
                 s = self.rep_checks.get(code)
@@ -393,7 +412,7 @@ class FormCoach:
             score = None
 
         issues = [c for c, s in self.rep_checks.items() if s < 0.55]
-        issues += [c for c in self.rep_bad if self.rep_bad[c] / max(1, self.rep_frames) > 0.2]
+        issues += [c for c in self.rep_bad if self.rep_bad[c] / max(1, self.rep_samples.get(c, 0)) > 0.2]
         self.last_rep = {
             "index": self.rep_index,
             "score": score,
@@ -401,15 +420,19 @@ class FormCoach:
             "issues": sorted(set(issues), key=lambda c: self.checks[c].get("priority", 5)),
             "duration": round(t - self.rep_started, 2) if self.rep_started else None,
             "checks": {k: round(v, 2) for k, v in self.rep_checks.items()},
+            "unchecked": [c for c in self.checks if c not in self.rep_checks and not self.rep_samples.get(c)],
         }
         self.finished = True
         self.rep_checks, self.rep_bad, self.rep_frames = {}, {}, 0
+        self.rep_samples = {}
         self.rep_started = None
         self.bottom_at = None
         self.bottom_done = False
         self.peak_phase = 0.0
         self.voiced.clear()
-        self.fired_at.clear()
+        self.active.clear()
+        for window in self.windows.values():
+            window.clear()
 
     @staticmethod
     def _level(score):
@@ -419,6 +442,8 @@ class FormCoach:
 
     # ----------------------------------------------------------------- voice
     def _voice(self, t):
+        if self.finished or self.voiced:
+            return None
         for issue in sorted(self.active.values(), key=lambda x: (x[1]["priority"], -x[1]["severity_score"])):
             issue = issue[1]
             code = issue["code"]

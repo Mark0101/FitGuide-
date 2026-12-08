@@ -92,7 +92,7 @@ def bmi_value(height_cm, weight_kg):
     return float(weight_kg) / (h * h)
 
 
-def bmi_class(bmi, age):
+def _adult_bmi_class(bmi, age):
     """按中国标准分级，60 岁以上用放宽后的上界（26.9）。"""
     hi = BMI_NORMAL_HI_SENIOR if age >= AGE_RELAX else BMI_NORMAL_HI
     if bmi < BMI_LOW:
@@ -223,7 +223,7 @@ def _exercises(bmi, age, n):
     return [{"name": a, "note": b} for a, b in pool[:n]]
 
 
-def build_plan(height_cm, weight_kg, age, sex=None):
+def _adult_plan(height_cm, weight_kg, age, sex=None):
     """生成完整建议。返回 dict，可直接作为接口响应。"""
     h = float(height_cm)
     w = float(weight_kg)
@@ -307,6 +307,24 @@ def build_plan(height_cm, weight_kg, age, sex=None):
         "notes": notes,
         "warnings": warnings,
     }
+
+
+def bmi_class(bmi, age):
+    return None if float(age) < 18 else _adult_bmi_class(bmi, age)
+
+
+def build_plan(height_cm, weight_kg, age, sex=None):
+    try:
+        a = float(age)
+    except (ValueError, TypeError):
+        raise ValueError('请输入有效年龄') from None
+    if not math.isfinite(a) or not a.is_integer() or not 10 <= a <= 100:
+        raise ValueError('年龄需为10到100之间的整数')
+    if a < 18:
+        return {'status':'youth','profile':{'age':int(a)},'bmi':None,'bmi_class':None,
+                'target':None,'plan':None,'exercises':[],
+                'notes':['成长阶段以兴趣、舒适和安全的活动体验为先。'], 'warnings':[]}
+    return _adult_plan(height_cm, weight_kg, int(a), sex)
 
 
 def _demo():

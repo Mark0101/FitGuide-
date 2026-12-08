@@ -1,14 +1,8 @@
-<view class="wrap">
-  <view class="row"><text class="eyebrow">FITGUIDE</text><view class="connection" bindtap="settings" hover-class="touch">{{connected === null ? '连接设置' : connected ? '● 服务已连接' : '连接服务 ›'}}</view></view>
-  <text class="h1">训练</text><text class="intro">选一个动作，准备好就开始。</text>
-  <view class="hero">
-    <image class="hero-art" src="/assets/orbit.svg" mode="aspectFit" />
-    <text class="hero-kicker">01 / 实时训练</text><text class="hero-title">跟着动作练</text>
-    <text class="hero-copy">实时计数，关键时刻给你提示。</text>
-    <button class="hero-button" hover-class="touch" bindtap="detail">练习{{latestName}} <text>›</text></button>
-  </view>
-  <view class="buttons quick"><button class="quiet" hover-class="touch" bindtap="upload">上传分析</button><button class="quiet" hover-class="touch" bindtap="plan">训练计划</button></view>
-  <view class="equipment-entry" bindtap="equipment" hover-class="touch"><text class="mark mint">AI</text><view class="grow"><text class="name">识别手边的器材</text><text class="muted small">拍照确认器材，发现可练动作</text></view><text class="chevron">›</text></view>
-  <text class="section">动作库</text>
-  <view class="group"><view class="list-row" wx:for="{{items}}" wx:key="id" data-id="{{item.id}}" bindtap="detail" hover-class="touch"><text class="mark {{item.color}}">{{item.mark}}</text><view class="grow"><text class="name">{{item.name}}</text><text class="muted small">{{item.area}} · {{item.equipmentText}}</text></view><text class="chevron">›</text></view></view>
+<view class="welcome" style="height:{{layout.height}}px;">
+  <canvas wx:if="{{!finished}}" id="logo-canvas" type="2d" class="logo-stage" style="width:{{layout.width}}px;height:{{layout.width * .75}}px;left:{{lifting ? layout.finalLeft : 0}}px;top:{{lifting ? layout.finalTop : layout.introTop}}px;transform:scale({{lifting ? .54945054945 : 1}});" aria-label="fitguide Logo 动效" />
+  <image wx:if="{{finished}}" class="welcome-logo" src="/assets/startup/logo.png" mode="aspectFit" style="width:{{150 * layout.scale}}px;height:{{50 * layout.scale}}px;top:{{layout.logoTop}}px;" aria-label="fitguide" />
+  <view class="welcome-copy {{copyShown ? 'is-shown' : ''}}" style="top:{{layout.copyTop}}px;"><text class="welcome-title">Stay Healthy</text><text class="welcome-title">With fitguide</text><text class="welcome-description">让每一次训练，都有方向。</text></view>
+  <image class="welcome-art {{artShown ? 'is-shown' : ''}}" src="/assets/ui/welcome.png" mode="aspectFit" style="top:{{layout.artTop}}px;height:{{layout.artHeight}}px;" aria-label="三位正在拉伸的健身者与树木插画" />
+  <view class="welcome-bottom {{actionShown ? 'is-shown' : ''}}" style="top:{{layout.buttonTop}}px;"><button class="welcome-start" bindtap="start" hover-class="touch">Get started <text>→</text></button><text class="welcome-caption">开启你的训练指引</text></view>
+  <button class="sound-toggle" style="top:{{top + 12}}px;" bindtap="toggleSound" aria-label="{{muted ? '开启启动音效' : '关闭启动音效'}}">{{muted ? '♪̸' : '♪'}}</button>
 </view>

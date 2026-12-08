@@ -1,0 +1,39 @@
+<wxs module="motion" src="./motion.wxs" />
+<view class="deck">
+  <view wx:if="{{front}}" class="stack-trigger {{disabled ? 'is-disabled' : ''}}" style="opacity:{{mounted ? 0 : 1}};" bindtap="expand" hover-class="stack-pressed" role="button" aria-expanded="{{mounted}}" aria-disabled="{{disabled}}" aria-label="展开卡片选择">
+    <view wx:if="{{back2}}" class="stack-back stack-back-two {{back2.theme}}" />
+    <view wx:if="{{back1}}" class="stack-back stack-back-one {{back1.theme}}" />
+    <view class="stack-front organic {{front.theme}}">
+      <view class="stack-copy"><text class="stack-name">{{front.name || front.title}}</text><text wx:if="{{variant === 'history'}}" class="stack-kicker">{{front.date}}</text><text class="stack-hint">↗</text></view>
+      <image class="stack-art" src="{{front.art}}" mode="aspectFit" />
+    </view>
+  </view>
+  <view wx:if="{{mounted}}" class="picker-layer {{expanded ? 'is-expanded' : ''}}" catchtouchmove="{{motion.block}}" role="dialog" aria-modal="true" aria-label="卡片选择">
+    <view class="picker-blocker" catchtouchmove="noop" />
+    <view class="picker-heading" style="top:{{safeTop + 56}}px;"><view><text class="picker-title">{{variant === 'equipment' ? '选择器械' : variant === 'history' ? '选择训练记录' : '选择动作'}}</text></view><view class="picker-close" bindtap="cancel" role="button" aria-label="取消选择，收起卡片">×</view></view>
+    <view class="picker-body" style="top:{{stageTop + (expanded ? 0 : originY)}}px;"
+      data-current="{{active}}" data-step="{{step}}" data-count="{{cards.length}}" data-disabled="{{disabled || phase !== 'open'}}"
+      active="{{active}}" change:active="{{motion.activeChanged}}" bindtouchstart="{{motion.start}}" bindtouchmove="{{motion.move}}" bindtouchend="{{motion.end}}" bindtouchcancel="{{motion.end}}">
+      <swiper class="deck-swiper" style="height:{{(expanded ? cardHeight : originHeight) + 36}}px;" current="{{active}}" previous-margin="40rpx" next-margin="40rpx" duration="400" easing-function="easeOutCubic" disable-touch="{{disabled || phase !== 'open'}}" bindchange="change" bindanimationfinish="{{motion.finish}}">
+        <swiper-item class="deck-slide {{cardIndex === active ? 'is-current-slide' : ''}}" wx:for="{{cards}}" wx:for-index="cardIndex" wx:key="id">
+          <view class="unfold-card" style="transform:translate3d({{expanded ? 0 : (active - cardIndex) * step}}px,{{expanded ? 0 : (cardIndex - active) * 7}}rpx,0);opacity:{{expanded || item.nearStart ? 1 : 0}};transition-delay:{{phase === 'opening' ? item.unfoldDelay : 0}}ms;">
+            <view class="motion-card {{cardIndex === active ? 'is-active' : cardIndex < active ? 'is-before' : 'is-after'}}" style="height:{{expanded ? cardHeight : originHeight}}px;width:{{expanded ? openWidth : originWidth}}px;" data-index="{{cardIndex}}" bindtap="tap" role="button" aria-label="{{variant === 'equipment' ? '选择' : '进入'}}{{item.name || item.title}}">
+              <view class="exercise-card organic {{item.theme}}">
+                <view class="row"><text class="card-kicker">{{variant === 'history' ? item.date : ''}}</text><text class="arrow">{{variant === 'equipment' ? item.picked ? '✓' : '＋' : '↗'}}</text></view>
+                <text class="card-title">{{item.name || item.title}}</text>
+                <view wx:if="{{variant === 'exercise'}}" class="equipment-tags"><text class="equipment-tag" wx:for="{{item.equipment}}" wx:for-item="gear" wx:key="*this">{{gear}}</text></view>
+                <text wx:if="{{variant === 'history' && !item.quality}}" class="record-number">{{item.repetitions || 0}} 次</text>
+                <image class="art deck-art" src="{{item.art}}" mode="aspectFit" />
+                <text class="pill">{{variant === 'equipment' ? item.picked ? '已选择 · 再点取消' : '点击选择这件器械' : variant === 'history' ? item.quality ? '查看动作评价' : '查看本组复盘' : evaluation ? item.focus : '计数 + 实时提示'}}</text>
+              </view>
+            </view>
+          </view>
+        </swiper-item>
+      </swiper>
+      <view class="picker-footer">
+        <view class="deck-controls"><button class="deck-arrow" bindtap="previous" disabled="{{disabled || phase !== 'open' || active === 0}}" aria-label="上一张卡片">‹</button><text class="deck-position">{{active + 1}} / {{cards.length}}</text><button class="deck-arrow" bindtap="next" disabled="{{disabled || phase !== 'open' || active === cards.length - 1}}" aria-label="下一张卡片">›</button></view>
+        <button class="primary picker-confirm" bindtap="confirm" disabled="{{disabled || phase !== 'open' || variant === 'equipment' && !draftSelected.length}}">{{variant === 'equipment' ? '使用选中的 ' + draftSelected.length + ' 类器械' : variant === 'history' ? '查看这次记录' : '选择 · ' + (cards[active].name || cards[active].title)}} ↗</button>
+      </view>
+    </view>
+  </view>
+</view>

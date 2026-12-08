@@ -1,1 +1,1 @@
-
+.demo-card{height:310rpx;border-radius:48rpx;padding:42rpx 34rpx;margin-bottom:24rpx;position:relative;overflow:hidden}.demo-name{display:block;font-size:45rpx;font-weight:650;max-width:55%;position:relative;z-index:1}.demo-equipment{display:block;font-size:25rpx;margin-top:14rpx}.demo-card image{position:absolute;right:-12rpx;top:-8rpx;width:330rpx;height:330rpx}.demo-arrow{position:absolute;bottom:34rpx;left:36rpx;font-size:37rpx}

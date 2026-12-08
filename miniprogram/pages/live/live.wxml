@@ -1,24 +1,18 @@
-<view class="wrap" wx:if="{{item}}">
-  <text class="eyebrow">LIVE / 实时训练</text><text class="h1">{{item.name}}</text>
-  <text class="intro">{{item.angle}}</text>
-  <view class="card" wx:if="{{plan}}">
-    <text class="name">第 {{plan.group}} / {{plan.sets}} 组 · 目标 {{plan.target}} 次</text>
-    <view class="row" wx:if="{{rest}}"><text class="muted">组间休息 {{rest}} 秒</text><button class="quiet" bindtap="skipRest">跳过</button></view>
-  </view>
-  <view class="camera-shell">
-    <camera wx:if="{{camera}}" class="camera" data-generation="{{generation}}" device-position="{{position}}" flash="off" frame-size="small" resolution="medium" bindinitdone="cameraReady" binderror="cameraError" bindstop="cameraStop" />
-    <view wx:else class="camera-empty"><text>打开相机后，把人和训练器械放入画面。</text><button class="secondary" bindtap="enable">打开手机相机</button></view>
-  </view>
-  <view wx:if="{{camera}}" class="camera-tools"><button class="quiet" disabled="{{!ready || running || busy}}" bindtap="switchCamera">{{position === 'back' ? '切到前置' : '切到后置'}}</button><button class="quiet" bindtap="rotate">校正 {{rotation}}°</button><button class="quiet" bindtap="toggleVoice">语音{{voice ? '开' : '关'}}</button></view>
-  <view class="card counts"><view class="row"><view><text class="muted">已完成</text><text class="stat">{{repetitions}}</text><text> 次</text></view><view><text class="name">{{phase}}</text><text class="muted">{{view || (ready ? '相机已就绪' : '等待相机')}}</text></view></view>
-    <text wx:if="{{cue || hint}}" class="status">{{cue || hint}}</text>
-  </view>
-  <view class="buttons" wx:if="{{camera || sid}}">
-    <button wx:if="{{running}}" class="quiet" bindtap="pause">暂停</button>
-    <button wx:else class="primary" loading="{{busy}}" disabled="{{!ready || busy || rest}}" bindtap="start">{{sid ? '继续' : '开始检测'}}</button>
-    <button wx:if="{{sid}}" class="{{running ? 'primary' : 'secondary'}}" disabled="{{busy}}" bindtap="finish">结束并复盘</button>
-  </view>
-  <text class="error" wx:if="{{error}}">{{error}}</text>
-  <button wx:if="{{error && !camera}}" class="quiet spaced" bindtap="settings">检查相机权限</button>
-</view>
-<privacy-sheet id="privacy" />
+<page-meta page-style="{{camera ? 'overflow:hidden;background:#171517;' : ''}}" />
+<block wx:if="{{!camera}}"><page-header title="计数与指引" /><view class="wrap with-nav" wx:if="{{item}}"><view class="live-ready paper"><view class="row"><text class="h1">{{item.name}}</text><button class="change-action" bindtap="changeExercise" disabled="{{!!sid || busy}}">切换 ›</button></view><movement-guide id="movement" exercise="{{item.id}}" /><text class="muted small">{{item.angle}}</text><button class="primary spaced" bindtap="enable">{{sid ? '重新打开相机' : '打开相机'}} ↗</button><button wx:if="{{sid}}" class="dark-button spaced" bindtap="finish" disabled="{{busy}}">结束这组并复盘</button></view><text class="error" wx:if="{{error}}">{{error}}</text><button wx:if="{{error}}" class="quiet spaced" bindtap="settings">相机权限设置</button></view><function-nav selected="{{2}}" locked="{{busy || !!sid}}" /></block>
+<view wx:if="{{camera}}" class="camera-stage">
+ <camera class="full-camera" data-generation="{{generation}}" device-position="{{position}}" flash="off" frame-size="small" resolution="medium" bindinitdone="cameraReady" binderror="cameraError" bindstop="cameraStop" />
+ <cover-view class="camera-top" style="top:{{top + 56}}px;"><cover-view class="camera-round" bindtap="leaveCamera">{{sid ? '结束' : '返回'}}</cover-view><cover-view class="camera-round camera-pause {{busy ? 'is-busy' : ''}}" bindtap="toggleRun">{{running ? 'Ⅱ' : '▷'}}</cover-view></cover-view>
+ <cover-view class="live-summary">
+  <cover-view class="summary-main"><cover-view class="summary-count">{{repetitions < 10 ? '0' + repetitions : repetitions}}</cover-view><cover-view class="summary-action"><cover-view class="summary-name">{{item.name}}</cover-view><cover-view class="summary-phase">{{phase}}</cover-view></cover-view></cover-view>
+  <cover-view wx:if="{{plan}}" class="summary-plan">第 {{plan.group}} / {{plan.sets}} 组 · 目标 {{plan.target}} 次</cover-view>
+  <cover-view wx:if="{{coachingCount}}" class="summary-form">记录完整往返 · 次数包含待复核动作</cover-view>
+  <cover-view class="summary-cue">{{form.pose_hint || cue || formText || hint || (running ? '让所需关节保持入镜' : ready ? '准备好后开始' : '相机准备中…')}}</cover-view>
+  <cover-view wx:if="{{form && !form.pose_hint && form.last_rep && form.last_rep.score !== null}}" class="summary-form">上一轮{{form.last_rep.view}}参考分 {{form.last_rep.score}} / 100</cover-view>
+  <cover-view wx:if="{{form}}" class="summary-form">{{form.spec_id === 'squat_front' ? '正面：膝内扣与左右对称' : '侧面：深度、躯干、站起与脚跟'}} · 规则尚待验收</cover-view>
+  <cover-view wx:if="{{error}}" class="summary-error">{{error}}</cover-view>
+  <cover-view wx:if="{{rest}}" class="summary-rest" bindtap="skipRest">休息 {{rest}} 秒 · 点此跳过</cover-view>
+  <cover-view wx:if="{{!running}}" class="summary-tools"><cover-view bindtap="switchCamera">{{position === 'back' ? '前置镜头' : '后置镜头'}}</cover-view><cover-view bindtap="rotate">校正 {{rotation}}°</cover-view><cover-view bindtap="toggleVoice">语音{{voice ? '开' : '关'}}</cover-view></cover-view>
+  <cover-view wx:if="{{!running}}" class="summary-start {{busy || !ready || rest ? 'is-busy' : ''}}" bindtap="start">{{busy ? '连接中…' : sid ? '继续训练' : '开始训练'}} ↗</cover-view>
+ </cover-view>
+</view><privacy-sheet id="privacy" />

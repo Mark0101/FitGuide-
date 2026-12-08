@@ -312,6 +312,10 @@ def main(argv=None):
         print("预检失败：%s" % e)
         return 1
 
+    if os.path.isfile(os.path.join(app, 'lib', 'onboarding.js')):
+        print('This project already uses integrated onboarding; the legacy hook must not overwrite it.')
+        return 1
+
     if not args.write:
         print("【预演模式】只显示将要做的事，不写任何文件。\n")
     elif not args.i_have_permission:

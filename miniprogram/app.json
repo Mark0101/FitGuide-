@@ -25,8 +25,7 @@
     "function-nav": "/components/navigation/navigation",
     "card-sheet": "/components/card-sheet/card-sheet",
     "exercise-deck": "/components/exercise-deck/exercise-deck",
-    "movement-guide": "/components/movement-guide/movement-guide",
-    "coaching-report": "/components/coaching-report/coaching-report"
+    "movement-guide": "/components/movement-guide/movement-guide"
   },
   "style": "v2",
   "permission": {
