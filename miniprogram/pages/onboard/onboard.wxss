@@ -1,0 +1,317 @@
+.page {
+  min-height: 100vh;
+  background: #faf8f3;
+  padding: 32rpx 28rpx 60rpx;
+  box-sizing: border-box;
+}
+
+.hero {
+  padding: 28rpx 8rpx 36rpx;
+}
+
+.hero-title {
+  font-size: 46rpx;
+  font-weight: 600;
+  color: #14252b;
+  letter-spacing: 1rpx;
+}
+
+.hero-sub {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #516067;
+  line-height: 1.6;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 8rpx 28rpx;
+  margin-bottom: 24rpx;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  height: 108rpx;
+}
+
+.label {
+  width: 120rpx;
+  font-size: 30rpx;
+  color: #2c3a41;
+}
+
+.input {
+  flex: 1;
+  font-size: 36rpx;
+  color: #14252b;
+  font-weight: 500;
+  text-align: right;
+  padding-right: 12rpx;
+}
+
+.ph {
+  color: #b3aea3;
+  font-weight: 400;
+}
+
+.unit {
+  width: 60rpx;
+  font-size: 26rpx;
+  color: #516067;
+  text-align: right;
+}
+
+.divider {
+  height: 1rpx;
+  background: #ece7dd;
+}
+
+.bmi-card {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+}
+
+.bmi-left {
+  display: flex;
+  align-items: baseline;
+  margin-right: 32rpx;
+}
+
+.bmi-value {
+  font-size: 64rpx;
+  font-weight: 600;
+  color: #14252b;
+  line-height: 1;
+}
+
+.bmi-name {
+  margin-left: 8rpx;
+  font-size: 24rpx;
+  color: #516067;
+}
+
+.bmi-right {
+  flex: 1;
+}
+
+.bmi-hint {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #516067;
+}
+
+.tag {
+  display: inline-block;
+  padding: 6rpx 20rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.tag-good {
+  background: #e8f6ec;
+  color: #1f7a3d;
+}
+
+.tag-warn {
+  background: #fff4e0;
+  color: #a86500;
+}
+
+.tag-alert {
+  background: #fdeaea;
+  color: #b3261e;
+}
+
+.btn {
+  margin-top: 16rpx;
+  height: 92rpx;
+  line-height: 92rpx;
+  text-align: center;
+  background: #6943a5;
+  color: #ffffff;
+  font-size: 32rpx;
+  font-weight: 500;
+  border-radius: 16rpx;
+}
+
+.btn-ghost {
+  margin-top: 20rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+  text-align: center;
+  color: #4a5a62;
+  font-size: 28rpx;
+}
+
+.foot {
+  margin-top: 24rpx;
+  font-size: 23rpx;
+  color: #8b938f;
+  line-height: 1.7;
+  text-align: center;
+  padding: 0 20rpx;
+}
+
+.err {
+  margin-bottom: 20rpx;
+  padding: 20rpx 24rpx;
+  background: #fdeaea;
+  color: #b3261e;
+  font-size: 26rpx;
+  border-radius: 12rpx;
+}
+
+.result-head {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 8rpx 28rpx;
+}
+
+.result-bmi {
+  margin-left: 16rpx;
+  font-size: 28rpx;
+  color: #2c3a41;
+}
+
+.result-target {
+  margin-left: auto;
+  font-size: 26rpx;
+  color: #6943a5;
+  font-weight: 500;
+}
+
+.stat-row {
+  display: flex;
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 32rpx 8rpx;
+  margin-bottom: 24rpx;
+}
+
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-size: 44rpx;
+  font-weight: 600;
+  color: #14252b;
+  line-height: 1.2;
+}
+
+.stat-label {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  color: #516067;
+}
+
+.card-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #14252b;
+  padding: 26rpx 0 18rpx;
+}
+
+.ex {
+  display: flex;
+  padding: 20rpx 0;
+  border-top: 1rpx solid #eee9df;
+}
+
+.ex-idx {
+  width: 44rpx;
+  height: 44rpx;
+  line-height: 44rpx;
+  text-align: center;
+  background: #ede8f7;
+  color: #6943a5;
+  font-size: 24rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.ex-body {
+  flex: 1;
+}
+
+.ex-name {
+  font-size: 30rpx;
+  color: #14252b;
+  font-weight: 500;
+}
+
+.ex-note {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #516067;
+  line-height: 1.6;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 22rpx 0 26rpx;
+  border-top: 1rpx solid #eee9df;
+}
+
+.meta text {
+  font-size: 23rpx;
+  color: #516067;
+  margin-right: 24rpx;
+}
+
+.note {
+  font-size: 27rpx;
+  color: #2c3a41;
+  line-height: 1.75;
+  padding-bottom: 14rpx;
+}
+
+.note:last-child {
+  padding-bottom: 26rpx;
+}
+
+.warn-card {
+  background: #fffaf2;
+}
+
+.warn-title {
+  color: #a86500;
+}
+
+.warn-note {
+  color: #8a5a00;
+}
+
+.calc {
+  padding-bottom: 12rpx;
+}
+
+.calc-line {
+  display: block;
+  font-size: 26rpx;
+  color: #2c3a41;
+  line-height: 1.9;
+}
+
+.calc-hint {
+  margin-top: 8rpx;
+  padding: 18rpx 20rpx;
+  background: #f5f1e9;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  color: #4a5a62;
+  line-height: 1.7;
+  margin-bottom: 26rpx;
+}
