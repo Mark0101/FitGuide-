@@ -9,6 +9,8 @@ from collections import Counter
 from contextlib import nullcontext
 from dataclasses import dataclass, field
 
+from .realtime_coach import RealtimeCoach
+
 import cv2
 import numpy as np
 
@@ -101,8 +103,16 @@ class Motion:
     rotation: int | None = None
     lock: threading.RLock = field(default_factory=threading.RLock, repr=False)
     ended: bool = False
+    coach: RealtimeCoach = field(init=False, repr=False)
+    view_axis: object = field(default=None, repr=False)
+    view_time: float | None = None
+    unstable_until: float = 0.
+
+    def __post_init__(self):
+        self.coach = RealtimeCoach(self.exercise, EXERCISES[self.exercise])
 
     def reset_partial(self):
+        self.coach.interrupt(self.last_input or 0.)
         self.stage, self.phase, self.hold_key = "waiting", "找到起始姿势", ""
         self.smooth = self.side = self.onset = self.asym_since = None
 
@@ -187,12 +197,14 @@ class Motion:
 
     def summary(self):
         with self.lock:
+            coaching = self.coach.summary()
             return dict(exercise=self.exercise, exercise_name=EXERCISES[self.exercise]["name"],
                         repetitions=self.repetitions, phase=self.phase,
                         valid_frames=self.visible, frames_analyzed=self.sampled,
                         pose_coverage=round(self.visible/max(1,self.sampled), 2),
                         average_rep_seconds=round(float(np.mean(self.durations)), 2) if self.durations else None,
-                        feedback_summary=[{"code": k, "text": TIPS[k], "count": v} for k,v in self.feedback.most_common()],
+                        feedback_summary=[{"code": f["code"], "text": f["advice"], "count": f["evidence_count"]} for f in coaching["findings"]],
+                        coaching=coaching,
                         duration_seconds=round(self.duration_override if self.duration_override is not None else self.last_input or 0, 1))
 
 
@@ -260,15 +272,37 @@ class PoseEngine:
             value, confidence, side, delta = (extract_measurement(world, visibility, EXERCISES[exercise]["joint"],
                                                                  motion.side if motion else None, frontal)
                                               if world is not None else (None, 0., None, None))
+            torso = None
+            if motion and world is not None and np.isfinite(world).all():
+                if min(visibility[i] for i in (11,12)) >= .65:
+                    axis = world[12]-world[11]
+                    norm = np.linalg.norm(axis)
+                    if norm > 1e-7:
+                        axis = axis/norm
+                        if motion.view_axis is not None and motion.view_time is not None and timestamp-motion.view_time < .5:
+                            change = np.degrees(np.arccos(np.clip(np.dot(axis,motion.view_axis),-1,1)))
+                            if change > 40:
+                                motion.reset_partial()
+                                motion.unstable_until = timestamp+.55
+                        motion.view_axis, motion.view_time = axis, timestamp
+                if min(visibility[i] for i in (11,12,23,24)) >= .75:
+                    vector = (world[11]+world[12]-world[23]-world[24])/2
+                    if .15 <= np.linalg.norm(vector) <= 1.2:
+                        torso = float(np.degrees(np.arctan2(np.linalg.norm(vector[[0,2]]),abs(vector[1]))))
             # A large discontinuity when the visible body side changes can look
             # like a completed movement. Re-arm at the starting pose instead.
             if (motion and side and motion.side and side != motion.side and
                     motion.smooth is not None and abs(value-motion.smooth) > 28):
                 motion.reset_partial()
+                motion.unstable_until = timestamp+.55
+            unstable = bool(motion and timestamp < motion.unstable_until)
+            if unstable:
+                value, confidence, side, delta = None, 0., None, None
             event = motion.step(value, timestamp, delta) if motion else None
+            form = motion.coach.update(value, timestamp, confidence, delta, torso, frontal) if motion else None
             if motion and side is not None:
                 motion.side = side
-            hint = ("关键关节未完整入镜，后退一点或转到斜侧面" if value is None
+            hint = ("镜头或身体朝向变化，稳定后回到起始姿势" if unstable else "关键关节未完整入镜，后退一点或转到斜侧面" if value is None
                     else "已识别姿态")
             return dict(detected=value is not None, exercise=exercise, exercise_name=EXERCISES[exercise]["name"],
                         confidence=round(confidence, 2), angle=round(value, 1) if value is not None else None,
@@ -276,4 +310,4 @@ class PoseEngine:
                         view=("侧向" if frontal < .5 else "斜向" if frontal < .83 else "正向") if frontal is not None else None,
                         phase=motion.phase if motion else "单帧姿态",
                         repetitions=motion.repetitions if motion else None, hint=hint,
-                        cue={"code":event,"text":TIPS[event]} if event else None)
+                        form=form, cue=form.get("cue") if form else None)

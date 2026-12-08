@@ -3,11 +3,11 @@ from __future__ import annotations
 import hashlib
 import io
 import json
-import math
 import os
 import tempfile
 import threading
 import time
+import uuid
 from pathlib import Path
 
 import cv2
@@ -21,6 +21,8 @@ from starlette.concurrency import run_in_threadpool
 from .pose_engine import EXERCISES, PoseEngine
 from .equipment import EquipmentDetector, EquipmentError
 from .auth import AuthService
+from .quality import QualityClassifier, EXERCISES as QUALITY_EXERCISES, TASKS as IMAGE_QUALITY_EXERCISES
+from .video_review import review_video
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("FITGUIDE_DATA_DIR", ROOT/"data"))
@@ -29,17 +31,31 @@ DEMOS = ROOT/"data"/"demo_videos.json"
 auth = AuthService()
 IMAGE_MAX = 10*1024*1024
 VIDEO_MAX = 40*1024*1024
-VIDEO_SECONDS = 90
 EQUIPMENT = ["杠铃", "深蹲架", "卧推凳", "哑铃", "单杠"]
 store_lock = threading.RLock()
 video_gate = threading.BoundedSemaphore(1)
 
-app = FastAPI(title="FitGuide", version="0.3.0",
+app = FastAPI(title="FitGuide", version="0.5.0",
               docs_url=None if auth.production else "/docs",
               redoc_url=None if auth.production else "/redoc",
               openapi_url=None if auth.production else "/openapi.json")
 engine = PoseEngine()
 equipment_detector = EquipmentDetector()
+quality_classifier = QualityClassifier()
+quality_sessions = {}
+
+
+def quality_session(summary, owner):
+    sid = uuid.uuid4().hex
+    with store_lock:
+        now = time.monotonic()
+        for key in list(quality_sessions):
+            if now-quality_sessions[key][2] > 1800:
+                quality_sessions.pop(key)
+        if len(quality_sessions) >= 256:
+            quality_sessions.pop(next(iter(quality_sessions)))
+        quality_sessions[sid] = (owner, summary, now)
+    return {**summary, "session_id": sid}
 
 
 def authenticate(request: Request):
@@ -124,12 +140,18 @@ def wechat_login(body: WechatLogin):
 @app.get("/health", dependencies=[Depends(authenticate)])
 def health():
     return {"ok": True, "pose_engine_available": engine.available, "version": app.version,
-            "equipment_model": equipment_detector.status()}
+            "realtime_coaching": {"available": engine.available, "provider": "local-pose-rules", "exercises": list(EXERCISES)},
+            "equipment_model": equipment_detector.status(), "quality_model": quality_classifier.status()}
 
 
 @app.get("/api/exercises", dependencies=[Depends(authenticate)])
 def exercises():
-    return [{"id": k, "name": v["name"], "equipment": v["equipment"]} for k,v in EXERCISES.items()]
+    catalog = {**EXERCISES, "barbell_row": {"name": "杠铃划船", "equipment": ["杠铃"]},
+               "overhead_press": {"name": "肩上推举", "equipment": ["杠铃"]}}
+    return [{"id": k, "name": v["name"], "equipment": v["equipment"],
+             "quality_supported": k in QUALITY_EXERCISES, "live_supported": k in EXERCISES,
+             "local_review_supported": k in EXERCISES, "realtime_coaching_supported": k in EXERCISES}
+            for k,v in catalog.items()]
 
 
 @app.get("/api/demo-videos", dependencies=[Depends(authenticate)])
@@ -197,16 +219,22 @@ def finish(sid: str, owner: str = Depends(authenticate)):
         for row in reversed(read("sessions.json", [], owner)):
             if row.get("session_id") == sid:
                 return row
+        pending = quality_sessions.get(sid)
+        if pending and pending[0] == owner and time.monotonic()-pending[2] <= 1800:
+            result = save_record(pending[1], sid, "video", owner)
+            quality_sessions.pop(sid, None)
+            return result
     motion = get_motion(sid, owner)
     with motion.lock:
         motion.ended = True
+        motion.coach.interrupt(motion.last_input or 0., "训练结束时本次动作尚未完整还原")
         return save_record(motion.summary(), sid, motion.source, owner)
 
 
 @app.post("/api/analyze/image", dependencies=[Depends(authenticate)])
 def analyze_image(image: UploadFile = File(...), exercise: str = Form(...)):
-    pose_required()
-    exercise_id(exercise)
+    if exercise not in IMAGE_QUALITY_EXERCISES:
+        raise HTTPException(400, "图片评价支持深蹲深度和划船姿态；肩上推举请上传短视频")
     data = image.file.read(IMAGE_MAX+1)
     if len(data)>IMAGE_MAX:
         raise HTTPException(413, "图片超过 10 MB")
@@ -218,24 +246,32 @@ def analyze_image(image: UploadFile = File(...), exercise: str = Form(...)):
         raise HTTPException(413, "图片超过 2000 万像素，请先缩小") from None
     except (UnidentifiedImageError, OSError, ValueError):
         raise HTTPException(400, "无法读取图片，请使用 JPG 或 PNG") from None
-    frame = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR) if data else None
-    if frame is None:
-        raise HTTPException(400, "无法读取图片，请使用 JPG 或 PNG")
-    return engine.analyze(frame, exercise)
+    if not video_gate.acquire(blocking=False):
+        raise HTTPException(429, "正在分析另一份媒体，请稍后再试")
+    try:
+        from .equipment import prepare_image
+        jpeg, _ = prepare_image(data)
+        return quality_classifier.result(exercise, [quality_classifier.classify(jpeg, 0, exercise)])
+    except EquipmentError as exc:
+        raise HTTPException(exc.status, str(exc)) from None
+    finally:
+        video_gate.release()
 
 
 @app.post("/api/analyze/video")
 def analyze_video(video: UploadFile = File(...), exercise: str = Form(...),
                   owner: str = Depends(authenticate)):
-    pose_required()
-    exercise_id(exercise)
+    if exercise not in QUALITY_EXERCISES:
+        raise HTTPException(400, "上传评价支持杠铃深蹲、杠铃划船和肩上推举")
+    try:
+        quality_classifier.require_configured(exercise, video=True)
+    except EquipmentError as exc:
+        raise HTTPException(exc.status, str(exc)) from None
     suffix = Path(video.filename or "").suffix.lower()
     if suffix not in (".mp4", ".mov", ".m4v"):
         suffix = ".mp4"
     if not video_gate.acquire(blocking=False):
         raise HTTPException(429, "正在分析另一个视频，请稍后再试")
-    sid = None
-    completed = False
     try:
         with tempfile.TemporaryDirectory(dir=DATA) as directory:
             path = Path(directory)/("clip"+suffix)
@@ -246,37 +282,12 @@ def analyze_video(video: UploadFile = File(...), exercise: str = Form(...),
                     if total>VIDEO_MAX:
                         raise HTTPException(413, "视频超过 40 MB，请先裁剪")
                     output.write(chunk)
-            cap = cv2.VideoCapture(str(path))
             try:
-                if not cap.isOpened():
-                    raise HTTPException(400, "无法读取视频，请尝试 MP4")
-                fps = cap.get(cv2.CAP_PROP_FPS)
-                fps = fps if math.isfinite(fps) and 1 <= fps <= 240 else 30.
-                if cap.get(cv2.CAP_PROP_FRAME_COUNT)/fps > VIDEO_SECONDS+.1:
-                    raise HTTPException(400, "视频最多 90 秒，请先裁剪")
-                sid = engine.new(exercise, "video", owner)
-                motion = engine.session(sid, owner)
-                stride = max(1, round(fps/9))
-                frame_no = 0
-                while frame_no/fps < VIDEO_SECONDS:
-                    ok, frame = cap.read()
-                    if not ok:
-                        break
-                    if frame_no % stride == 0:
-                        engine.analyze(frame, exercise, motion, frame_no/fps)
-                    frame_no += 1
-                if not frame_no:
-                    raise HTTPException(400, "视频中没有可读取的画面")
-                motion.duration_override = frame_no/fps
-                completed = bool(motion.visible)
-                return {**motion.summary(), "session_id": sid if completed else None,
-                        "detected": completed}
-            finally:
-                cap.release()
+                summary = quality_classifier.video(path, exercise)
+                return quality_session(summary, owner)
+            except EquipmentError as exc:
+                raise HTTPException(exc.status, str(exc)) from None
     finally:
-        if sid and not completed:
-            with engine.sessions_lock:
-                engine.sessions.pop(sid, None)
         video_gate.release()
 
 
@@ -301,3 +312,33 @@ def set_plan(plan: Plan, owner: str = Depends(authenticate)):
     with store_lock:
         write("plans.json", result, owner)
     return result
+
+
+@app.post("/api/analyze/video-review")
+def analyze_video_review(video: UploadFile = File(...), exercise: str = Form(...),
+                         rotation: int = Form(0), owner: str = Depends(authenticate)):
+    pose_required()
+    exercise_id(exercise)
+    if rotation not in (0,90,180,270):
+        raise HTTPException(400, "视频方向只支持 0、90、180、270 度")
+    if not video_gate.acquire(blocking=False):
+        raise HTTPException(429, "正在分析另一份媒体，请稍后再试；实时训练仍可继续")
+    try:
+        with tempfile.TemporaryDirectory(dir=DATA) as directory:
+            path = Path(directory)/"upload.mp4"
+            total = 0
+            with path.open("wb") as output:
+                while chunk := video.file.read(1024*1024):
+                    total += len(chunk)
+                    if total > VIDEO_MAX:
+                        raise HTTPException(413, "视频超过 40 MB，请先裁剪")
+                    output.write(chunk)
+            if not total:
+                raise HTTPException(400, "上传的视频为空")
+            try:
+                summary = review_video(path, exercise, engine, owner, rotation)
+                return quality_session(summary, owner) if summary["detected"] else {**summary, "session_id": None}
+            except EquipmentError as exc:
+                raise HTTPException(exc.status, str(exc)) from None
+    finally:
+        video_gate.release()
