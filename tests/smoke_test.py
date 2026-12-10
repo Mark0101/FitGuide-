@@ -42,12 +42,12 @@ def exercise_server(photo, folder):
             assert response.code == expected, (path, response.code, body)
             return body
 
-    def upload(kind, name, data, mime, expected=200):
+    def upload(kind, name, data, mime, expected=200, local=False):
         boundary = "fitguide-test-boundary"
         body = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"exercise\"\r\n\r\nsquat\r\n"
                 f"--{boundary}\r\nContent-Disposition: form-data; name=\"{kind}\"; filename=\"{name}\"\r\n"
                 f"Content-Type: {mime}\r\n\r\n").encode() + data + f"\r\n--{boundary}--\r\n".encode()
-        return request("/api/analyze/"+kind, "POST", body, "multipart/form-data; boundary="+boundary, expected)
+        return request("/api/analyze/"+("video-review" if local else kind), "POST", body, "multipart/form-data; boundary="+boundary, expected)
 
     log = folder/"service.log"
     with log.open("wb") as out:
@@ -64,6 +64,7 @@ def exercise_server(photo, folder):
                         raise
                     time.sleep(.2)
             assert health["pose_engine_available"], health
+            assert health['version']=='0.6.0',health
             request("/health", expected=401, auth=False)
             catalog = request("/api/exercises")
             ids = {x["id"] for x in catalog if x["live_supported"]}
@@ -95,6 +96,10 @@ def exercise_server(photo, folder):
             a = frame(src,100)
             b = frame(cv2.rotate(src,cv2.ROTATE_90_COUNTERCLOCKWISE),250,90)
             assert a["detected"] and b["detected"] and a["angle"] == b["angle"], (a,b)
+            assert 'form' in a and a['form']['calibrated'] is False
+            assert len(a['pose']['landmarks'])==33 and a['pose']['rotation']==0
+            assert b['pose']['rotation']==90 and b['pose']['width']==a['pose']['width']
+            assert a['tracking']['state']=='stable'
             frame(src,200,expected=409)
             frame(src,300,expected=400,truncated=True)
             live = request(f"/api/session/{sid}/finish","POST")
@@ -107,6 +112,22 @@ def exercise_server(photo, folder):
             assert request("/api/sessions") == [live]
             assert len(list((folder/"data").iterdir())) == 2
             print("Unconfigured quality API rejection, live review and history: OK")
+            clip=folder/'fixture.mp4'
+            writer=cv2.VideoWriter(str(clip),cv2.VideoWriter_fourcc(*'mp4v'),10,(src.shape[1],src.shape[0]))
+            assert writer.isOpened()
+            for _ in range(12):writer.write(src)
+            writer.release()
+            reviewed=upload('video','fixture.mp4',clip.read_bytes(),'video/mp4',local=True)
+            assert reviewed['detected'] and reviewed['coaching']['provider']=='local-pose-rules',reviewed
+            assert reviewed['coaching']['complete_attempts']==0 # Standing fixture is not a completed exercise.
+            assert reviewed['coaching']['next_focus']['code']=='visibility'
+            assert reviewed['quality']['status']=='uncertain'
+            saved=request('/api/session/'+reviewed['session_id']+'/finish','POST')
+            assert saved['coaching']==reviewed['coaching']
+            assert len(request('/api/sessions'))==2
+            assert not any(p.is_dir() for p in (folder/'data').iterdir())
+            upload('video','bad.mp4',b'invalid','video/mp4',400,local=True)
+            print('Real MP4 decode + MediaPipe + shared live rules, unknown result, save and temporary cleanup: OK')
         except BaseException:
             print(log.read_text(encoding="utf-8",errors="replace"), file=sys.stderr)
             raise

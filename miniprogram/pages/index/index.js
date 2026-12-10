@@ -54,7 +54,7 @@ Page({
   complete(){this.settled=true;if(!this.destroyed)this.setData({lifting:true,copyShown:true,artShown:true,actionShown:true,finished:true})},
   toggleSound(){const muted=!this.data.muted;this.setData({muted});if(this.audio)this.audio.volume=muted?0:1},
   stop(){clearTimeout(this.soundFallback);clearTimeout(this.loadTimeout);clearTimeout(this.animation);if(this.audio)this.audio.stop();this.sheets={};this.loading={}},
-  start(){this.stop();wx.redirectTo({url:require('../../lib/onboarding').entry()})},
+  start(){this.stop();wx.redirectTo({url:'/pages/equipment/equipment'})},
   onShow(){this.hidden=false},
   onHide(){this.hidden=true;this.stop();this.complete()},
   onUnload(){this.destroyed=true;this.stop();if(this.audio)this.audio.destroy()}

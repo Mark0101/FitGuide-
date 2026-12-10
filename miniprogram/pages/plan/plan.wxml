@@ -1,6 +1,4 @@
 <view class="wrap"><text class="eyebrow">MY ROUTINE</text><text class="h1">训练计划</text><text class="intro">先确认手边的器械，再选择这次要练的动作。</text>
-<button class="quiet spaced" bindtap="profile" disabled="{{busy}}">更新活动资料</button>
-<view wx:if="{{draftApplied}}" class="card"><text class="muted">已载入本机建议草稿，仅列出当前支持的同名动作。请核对可用器械和动作，再点击保存；此操作尚未修改服务端计划。</text></view>
 <view class="card"><text class="name">手边的器械</text><view class="chip-list"><button wx:for="{{equipment}}" wx:key="id" class="chip {{item.active ? 'on' : ''}}" data-id="{{item.id}}" bindtap="toggleEq" disabled="{{busy}}">{{item.name}}</button></view>
 <button class="primary spaced" bindtap="recognize" disabled="{{busy}}">拍照识别器材</button>
 <view class="buttons spaced"><button class="quiet" bindtap="scan" disabled="{{busy}}">扫码添加器械</button><button class="secondary" bindtap="suggest" disabled="{{busy || !equipmentSelected.length}}">推荐可练动作</button></view>
@@ -13,7 +11,10 @@
 <text wx:if="{{error}}" class="error">{{error}}</text>
 <text wx:if="{{saved}}" class="muted ok spaced">已保存训练计划。</text></view>
 <button class="primary" bindtap="save" loading="{{busy}}" disabled="{{busy}}">保存计划</button>
+<view wx:if="{{saved && !active}}" class="card readiness"><text class="name">今天想怎么练？</text><text class="muted spaced">根据今天的状态调整本次组数，已保存的计划保持原样。</text>
+<view class="chip-list"><button wx:for="{{readinessChoices}}" wx:key="id" class="chip {{readiness === item.id ? 'on' : ''}}" data-id="{{item.id}}" bindtap="chooseReadiness" disabled="{{busy}}">{{item.label}}</button></view>
+<text class="muted spaced">{{sessionNote}}</text></view>
 <button class="secondary spaced" wx:if="{{active}}" bindtap="resume">继续未完成的计划</button>
 <button class="quiet spaced" wx:if="{{active}}" bindtap="end">结束当前计划</button>
-<button class="quiet spaced" wx:if="{{saved && !active}}" bindtap="train">按计划开始训练</button>
+<button class="primary spaced" wx:if="{{saved && !active}}" bindtap="train">开始本次训练 ↗</button>
 </view><privacy-sheet id="privacy" />

@@ -3,13 +3,14 @@ const {call}=require('../../lib/api')
 const {privacy}=require('../../lib/camera')
 const routine=require('../../lib/routine')
 const handoff=require('../../lib/equipment')
-const onboarding=require('../../lib/onboarding')
+const readiness=require('../../lib/readiness')
 const labels={barbell:'杠铃',rack:'深蹲架',bench:'卧推凳',dumbbell:'哑铃',pullup:'单杠'}
 const list=['杠铃','深蹲架','卧推凳','哑铃','单杠']
 function decorate(list,selected){return list.map(x=>typeof x==='string'?{id:x,name:x,active:selected.includes(x)}:Object.assign({},x,{active:selected.includes(x.id)}))}
 Page({
   data:{equipment:decorate(list,[]),equipmentSelected:[],filtered:false,items:decorate(items,[]),selected:[],
-    name:'我的训练计划',target_repetitions:8,sets:3,rest_seconds:60,busy:false,error:'',saved:false,active:null},
+    name:'我的训练计划',target_repetitions:8,sets:3,rest_seconds:60,busy:false,error:'',saved:false,active:null,
+    readiness:'normal',readinessChoices:readiness.choices,sessionNote:''},
   onShow(){
     this.setData({active:routine.step(routine.get())})
     const incoming=handoff.takeSelection()
@@ -20,13 +21,6 @@ Page({
       this.suggest()
     }
   },
-  applyDraft(){
-    const p=onboarding.draft()
-    if(!p)return
-    this.setData({...p,selected:p.exercises,items:decorate(items,p.exercises),saved:false,draftApplied:true,error:''})
-    onboarding.consumed()
-  },
-  profile(){if(!this.data.busy)wx.navigateTo({url:'/pages/onboard/onboard'})},
   async onLoad(){
     this.setData({busy:true})
     try {
@@ -34,7 +28,7 @@ Page({
       this.setData({name:p.name,...(this.equipmentApplied ? {} : {selected,items:decorate(items,selected),saved:!!selected.length}),
         target_repetitions:p.target_repetitions,sets:p.sets,rest_seconds:p.rest_seconds})
     }catch(e){this.setData({error:e.message})}
-    finally{this.setData({busy:false});this.applyDraft()}
+    finally{this.setData({busy:false});this.previewSession()}
   },
   toggleEq(e){
     const id=e.currentTarget.dataset.id, selected=this.data.equipmentSelected
@@ -61,13 +55,23 @@ Page({
     const candidates=matches(this.data.equipmentSelected)
     const selected=candidates.map(x=>x.id)
     this.setData({selected,items:decorate(items,selected),filtered:true,saved:false,error:''})
+    this.previewSession()
   },
   toggle(e){
     const id=e.currentTarget.dataset.id, selected=this.data.selected
     const next=selected.includes(id)?selected.filter(x=>x!==id):selected.concat(id)
     this.setData({selected:next,items:decorate(items,next),filtered:false,saved:false})
+    this.previewSession()
   },
-  edit(e){this.setData({[e.currentTarget.dataset.key]:e.detail.value,saved:false})},
+  edit(e){this.setData({[e.currentTarget.dataset.key]:e.detail.value,saved:false});this.previewSession()},
+  chooseReadiness(e){
+    const level=e.currentTarget.dataset.id
+    if(!this.data.busy && readiness.choices.some(x=>x.id===level)){this.setData({readiness:level});this.previewSession()}
+  },
+  previewSession(){
+    const p=readiness.derive({sets:Number(this.data.sets),exercises:this.data.selected},this.data.readiness)
+    this.setData({sessionNote:p?p.sessionNote:'选择动作并保存计划后，可预览本次安排。'})
+  },
   async save(){
     const d=this.data
     if(d.busy)return
@@ -83,8 +87,8 @@ Page({
   train(){
     const d=this.data
     if(!d.saved || !d.selected.length)return
-    const s=routine.begin({exercises:d.selected,sets:Number(d.sets),target_repetitions:Number(d.target_repetitions),rest_seconds:Number(d.rest_seconds)})
-    wx.navigateTo({url:routine.url(s)})
+    const s=routine.begin({exercises:d.selected,sets:Number(d.sets),target_repetitions:Number(d.target_repetitions),rest_seconds:Number(d.rest_seconds)},d.readiness)
+    if(s)wx.navigateTo({url:routine.url(s)})
   },
   resume(){const s=routine.step(routine.get());if(s)wx.navigateTo({url:routine.url(s)})},
   end(){wx.showModal({title:'结束当前计划？',content:'已保存的训练记录会保留。',confirmText:'结束',

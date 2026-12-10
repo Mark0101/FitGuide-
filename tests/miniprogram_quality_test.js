@@ -31,8 +31,11 @@ upload.data.file={type:'video',path:'unused.mp4',duration:11}
 upload.analyze()
 assert.ok(upload.data.error.includes('10 秒'))
 upload.onLoad({id:'deadlift'})
-assert.ok(upload.data.error.includes('暂未支持'))
-assert.equal(upload.data.index,0)
+assert.equal(upload.data.mode,'local')
+assert.equal(upload.data.exercise.id,'deadlift')
+assert.equal(upload.data.exercise.maxVideoSeconds,90)
+assert.equal(upload.data.error,'')
+assert.equal(upload.data.items.length,5)
 const summary={exercise:'barbell_row',exercise_name:'杠铃划船',repetitions:null,
   quality:{findings:[{code:'Lumbar',status:'uncertain'}]}}
 storage.set('fitguide.lastReview',summary)
@@ -44,4 +47,4 @@ assert.equal(route,'/pages/upload/upload?id=barbell_row')
 for(const file of ['pages/upload/upload.wxml','pages/review/review.wxml']) {
   assert.ok(fs.readFileSync(path.join(root,file),'utf8').includes('quality.findings'))
 }
-console.log('Three quality actions, video-only OHP, duration guards, saved review and retry: OK')
+console.log('Three cloud actions preserved; five local actions, OHP duration guards, save and retry: OK')

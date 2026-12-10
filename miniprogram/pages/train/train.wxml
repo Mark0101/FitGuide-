@@ -1,18 +1,18 @@
 <page-meta page-style="{{detail || selectionOpen ? 'overflow:hidden;' : ''}}" />
-<view class="stack-surrounding {{selectionOpen ? 'is-pushed' : ''}}"><page-header title="计数与指引" /></view>
+<view class="stack-surrounding {{selectionOpen ? 'is-pushed' : ''}}"><page-header title="实时纠正" /></view>
 <view class="wrap with-nav">
   <view class="stack-surrounding {{selectionOpen ? 'is-pushed' : ''}}"><view class="row"><text class="section">选择训练动作</text><text class="small">{{items.length}} 个动作</text></view></view>
   <exercise-deck id="training-picker" items="{{items}}" current="{{index}}" bindexpandchange="pickerState" bindselect="chooseAction" />
   <view class="stack-surrounding {{selectionOpen ? 'is-pushed' : ''}}">
 
     <view class="card paper"><text class="name">{{exercise.name}}</text><button class="dark-button spaced" bindtap="open">动作示意 ↗</button></view>
-    <button class="primary" bindtap="start">练习{{exercise.name}} ↗</button><button class="quiet spaced" bindtap="plan">训练计划</button>
+    <button class="primary" bindtap="start">实时纠正{{exercise.name}} ↗</button><button class="quiet spaced" bindtap="plan">训练计划</button>
   </view>
 </view>
 <function-nav selected="{{2}}" pushed="{{selectionOpen}}" />
 <card-sheet id="action-sheet" open="{{!!detail}}" bindclose="close"><view class="sheet-body" wx:if="{{detail}}">
   <text class="h1">{{detail.name}}</text><text class="muted">{{detail.equipmentText}}</text>
   <movement-guide id="movement" exercise="{{detail.id}}" />
-  <button class="primary" bindtap="start">开始训练 ↗</button>
+  <button class="primary" bindtap="start">开始实时纠正 ↗</button>
   <text class="muted small spaced">拍摄：{{detail.angle}}</text><button class="quiet" bindtap="copy">教学视频来源 · {{detail.source}}</button>
 </view></card-sheet>

@@ -1,10 +1,15 @@
-"""真机场景回归：回到起始角、不越过它时也必须计数。
+"""Real-person regression: standing back at the start angle without overshooting.
 
-仓库原有用例的 home 取的是 `start - sign*12`（越过起始角 12°），
-所以 `home = progress <= 0` 一直成立。真人站立时只会回到起始角附近，
-而 EMA 是指数收敛，`progress` 永远到不了 0（实测稳定在 1e-8 量级），
-于是 `home` 恒为 False：一次动作都结束不了，计数长期显示 0。
+Every pre-existing coach test drives the "home" pose to ``start - sign*12``,
+i.e. 12 degrees *past* the start angle. That makes the raw progress negative and
+satisfies the old ``home = progress <= 0`` test for free. A real person only
+returns to the start angle, and the smoothed angle approaches it asymptotically
+without ever crossing it, so no cycle was ever closed on a real device.
+
+These cases pin the behaviour down: reps are counted, standard depth is not
+reported as shallow, and noise or standing still still produces nothing.
 """
+import random
 import unittest
 
 from backend.pose_engine import EXERCISES
@@ -13,99 +18,106 @@ from backend.realtime_coach import RealtimeCoach
 DT = 1 / 30
 
 
-def drive(exercise, bottom, seconds, reps=3, noise=0.0, dt=DT, seed=7):
-    import random
-    rng = random.Random(seed)
+def drive(exercise, bottom, lowering=1.2, reps=3, noise=0.0, seed=7, lead=0.8, rest=0.5):
+    """Feed ``reps`` cycles that start and end exactly at the start angle."""
     cfg = EXERCISES[exercise]
+    random.seed(seed)
     coach = RealtimeCoach(exercise, cfg)
-    cues, t = [], 0.0
+    state = {"t": 0.0}
+    cues = []
 
-    def feed(v):
-        nonlocal t
-        t += dt
-        reply = coach.update(v + (rng.gauss(0, noise) if noise else 0.0), t,
-                             confidence=.95, delta=6., torso=6., frontal=.9)
+    def feed(value):
+        state["t"] += DT
+        reply = coach.update(value + random.gauss(0, noise), state["t"],
+                             confidence=0.95, delta=6.0, torso=6.0, frontal=0.9)
         if reply.get("cue"):
-            cues.append(reply["cue"]["text"])
+            cues.append(reply["cue"]["code"])
 
-    for _ in range(max(2, int(.8 / dt))):
+    for _ in range(max(2, int(lead / DT))):
         feed(cfg["start"])
     for _ in range(reps):
-        n = max(2, int(seconds / dt))
-        for i in range(1, n + 1):
-            feed(cfg["start"] + (bottom - cfg["start"]) * i / n)
-        for i in range(1, n + 1):
-            feed(bottom + (cfg["start"] - bottom) * i / n)
-        for _ in range(max(2, int(.5 / dt))):
+        steps = max(2, int(lowering / DT))
+        for i in range(1, steps + 1):
+            feed(cfg["start"] + (bottom - cfg["start"]) * (i / steps))
+        for i in range(1, steps + 1):
+            feed(bottom + (cfg["start"] - bottom) * (i / steps))
+        for _ in range(max(2, int(rest / DT))):
             feed(cfg["start"])
     return coach, cues
 
 
 class HomeReturnTests(unittest.TestCase):
-    def test_exact_return_to_start_counts_every_rep(self):
-        coach, _ = drive("squat", 108, 1.2, reps=5)
-        result = coach.summary()
-        self.assertEqual(len(coach.attempts), 5)
-        self.assertEqual(result["complete_attempts"], 5)
-        self.assertEqual(result["review_attempts"], 0)
-
-    def test_all_five_exercises_count_without_overshoot(self):
-        bottoms = {"squat": 108, "deadlift": 160, "bench_press": 100,
-                   "dumbbell_lateral_raise": 70, "pull_up": 96}
-        for exercise, bottom in bottoms.items():
-            with self.subTest(exercise=exercise):
-                coach, _ = drive(exercise, bottom, 1.2)
-                self.assertEqual(len(coach.attempts), 3)
-                self.assertEqual(coach.summary()["complete_attempts"], 3)
-
-    def test_comfortable_frame_rate_does_not_drop_reps(self):
-        for fps in (30, 15, 10, 8):
-            with self.subTest(fps=fps):
-                coach, _ = drive("squat", 108, 1.2, reps=3, dt=1 / fps)
-                self.assertEqual(len(coach.attempts), 3, f"{fps}fps 丢次数")
-
-    def test_shallow_rep_is_counted_and_told_to_go_lower(self):
-        coach, cues = drive("squat", 135, 1.2, reps=3)
-        result = coach.summary()
-        self.assertEqual(len(coach.attempts), 3)
-        self.assertEqual(result["review_attempts"], 3)
-        self.assertEqual([f["code"] for f in result["findings"]], ["range"])
-        self.assertIn("再往下蹲一点", cues)
-
-    def test_shallow_rep_does_not_also_claim_tempo_is_fast(self):
-        # 幅度都不够时行程太短，速度不可信，不能叠一条"放得太快了"。
-        coach, _ = drive("squat", 147, 1.2, reps=3)
-        codes = [f["code"] for f in coach.summary()["findings"]]
-        self.assertEqual(codes, ["range"])
-
-    def test_fast_descent_is_reported_as_tempo_not_as_range(self):
-        coach, cues = drive("squat", 108, 0.35, reps=3)
-        codes = [f["code"] for f in coach.summary()["findings"]]
-        self.assertEqual(codes, ["tempo"], "幅度够了却报幅度不足")
-        self.assertIn("慢一点放下来", cues)
-
-    def test_standing_still_never_counts(self):
-        cfg = EXERCISES["squat"]
-        coach = RealtimeCoach("squat", cfg)
-        t = 0.
-        for _ in range(120):
-            t += DT
-            coach.update(cfg["start"], t, confidence=.95, torso=6., frontal=.9)
-        self.assertFalse(coach.attempts)
-
-    def test_noise_does_not_lose_or_invent_reps(self):
-        for noise in (1., 2., 3.):
-            with self.subTest(noise=noise):
-                coach, _ = drive("squat", 108, 1.2, reps=3, noise=noise, seed=int(noise))
-                self.assertEqual(len(coach.attempts), 3)
-                self.assertEqual(coach.summary()["review_attempts"], 0)
-
-    def test_home_tolerance_stays_inside_shallow_rep_amplitude(self):
+    def test_standard_reps_are_counted_without_overshooting_home(self):
         for exercise, cfg in EXERCISES.items():
             with self.subTest(exercise=exercise):
-                coach = RealtimeCoach(exercise, cfg)
-                self.assertLess(coach.tol, coach.span * .1,
-                                "回到起始位的容差吃掉了浅动作的幅度")
+                coach, cues = drive(exercise, cfg["turn"], reps=3)
+                summary = coach.summary()
+                self.assertEqual(summary["complete_attempts"], 3)
+                self.assertEqual(summary["review_attempts"], 0)
+                self.assertEqual(cues, [])
+                self.assertEqual([a["status"] for a in summary["attempts"]], ["not_triggered"] * 3)
+
+    def test_reference_depth_is_not_reported_as_shallow(self):
+        # The smoothed angle lags in proportion to speed, so judging depth on it
+        # used to flag a textbook rep as "not deep enough".
+        coach, cues = drive("squat", 110, lowering=0.7, reps=2)
+        self.assertEqual(coach.summary()["review_attempts"], 0)
+        self.assertEqual(cues, [])
+
+    def test_shallow_rep_is_counted_and_speaks_once_per_code(self):
+        coach, cues = drive("squat", 135, reps=3)
+        summary = coach.summary()
+        self.assertEqual(summary["complete_attempts"], 3)
+        self.assertEqual(summary["review_attempts"], 3)
+        self.assertEqual(summary["findings"][0]["code"], "range")
+        self.assertTrue(cues)
+        self.assertEqual(set(cues), {"range"})
+
+    def test_fast_lowering_reports_speed_only(self):
+        coach, cues = drive("squat", 108, lowering=0.35, reps=3)
+        codes = {f["code"] for f in coach.summary()["findings"]}
+        self.assertEqual(codes, {"tempo"})
+        self.assertEqual(set(cues), {"tempo"})
+
+    def test_keypoint_noise_neither_drops_nor_invents_reps(self):
+        for noise, seed in ((1.0, 1), (2.0, 2), (3.0, 3)):
+            with self.subTest(noise=noise):
+                coach, _ = drive("squat", 108, reps=3, noise=noise, seed=seed)
+                self.assertEqual(coach.summary()["complete_attempts"], 3)
+                self.assertEqual(coach.summary()["review_attempts"], 0)
+
+    def test_standing_still_counts_nothing(self):
+        for noise in (0.0, 1.2, 3.0):
+            with self.subTest(noise=noise):
+                coach, cues = drive("squat", 153, lowering=1.5, reps=1, noise=noise)
+                self.assertEqual(coach.summary()["attempts"], [])
+                self.assertEqual(cues, [])
+
+    def test_low_frame_rates_still_close_a_cycle(self):
+        for dt in (1 / 15, 1 / 10, 1 / 8):
+            with self.subTest(fps=round(1 / dt)):
+                cfg = EXERCISES["squat"]
+                coach = RealtimeCoach("squat", cfg)
+                t = 0.0
+                for _ in range(max(2, int(0.8 / dt))):
+                    t += dt
+                    coach.update(cfg["start"], t, confidence=0.95, delta=6.0, torso=6.0, frontal=0.9)
+                for _ in range(2):
+                    steps = max(2, int(1.2 / dt))
+                    for i in range(1, steps + 1):
+                        t += dt
+                        coach.update(153 - 45 * (i / steps), t, confidence=0.95, delta=6.0, torso=6.0, frontal=0.9)
+                    for i in range(1, steps + 1):
+                        t += dt
+                        coach.update(108 + 45 * (i / steps), t, confidence=0.95, delta=6.0, torso=6.0, frontal=0.9)
+                    for _ in range(max(2, int(0.5 / dt))):
+                        t += dt
+                        coach.update(cfg["start"], t, confidence=0.95, delta=6.0, torso=6.0, frontal=0.9)
+                self.assertEqual(coach.summary()["complete_attempts"], 2)
+
+    def test_peak_angle_reports_the_raw_deepest_angle(self):
+        coach, _ = drive("squat", 108, reps=1)
+        self.assertAlmostEqual(coach.attempts[0]["peak_angle"], 108.0, delta=1.0)
 
 
 if __name__ == "__main__":

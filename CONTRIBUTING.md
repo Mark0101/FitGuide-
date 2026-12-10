@@ -1,8 +1,8 @@
 # FitGuide 团队协作与首次上传
 
-## 2026-12-08 当前版本供同学使用
+## 2026-12-05 当前版本供同学使用
 
-仓库地址：`https://github.com/Mark0101/FitGuide-.git`。新版界面、四处修复及原功能分支已整合到 `main`。同学在 GitHub Desktop 中 Fetch，切换到 `main` 后 Pull；网页下载 ZIP 时确认当前分支为 `main`。有未提交修改时先在自己的任务分支提交或保存，不用旧目录覆盖新代码。合并与回退见[本次说明](docs/main同步与回退_2026-12-08.md)。
+仓库地址：`https://github.com/Mark0101/FitGuide-.git`。当前更新在`feature/easydl-quality-api`分支，对应[PR #1](https://github.com/Mark0101/FitGuide-/pull/1)。先在GitHub Desktop中Fetch最新提交，切换到该分支后Pull；评审合并后再统一使用`main`。不要用旧的本地文件覆盖新代码。有未提交改动时先自行提交或保存，再同步。
 
 小程序默认配置为`https://api.myfitguide.cn`和微信登录模式。使用真实接口需要有此小程序的开发／体验权限；在微信公众平台加入对应成员后，用自己的微信账号登录。AppID、模型ID和接口URL可以随源码共享，AppSecret、百度Key及登录令牌不在仓库中。
 
@@ -79,7 +79,6 @@ node tests/miniprogram_ui_test.js
 node tests/miniprogram_motion_test.js
 node tests/miniprogram_sheet_motion_test.js
 node tests/miniprogram_release_ui_test.js
-node tests/onboard_integration_test.js
 ```
 
 训练基础检查（另安装 `training/requirements.txt`）：

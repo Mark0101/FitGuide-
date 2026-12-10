@@ -27,6 +27,19 @@
       "voice": "knees",
       "cooldown": 4.0
     },
+    "depth": {
+      "metric": "depth_ratio",
+      "at": "bottom",
+      "dir": "gte",
+      "good": 0.02,
+      "fail": -0.12,
+      "weight": 0.28,
+      "severity": "warn",
+      "priority": 1,
+      "text": "再蹲低一点，髋要低于膝",
+      "voice": "range",
+      "cooldown": 5.0
+    },
     "symmetry": {
       "metric": "asymmetry",
       "at": "any",
@@ -43,6 +56,22 @@
       "text": "两侧发力不均，注意对称下蹲",
       "voice": "arms",
       "cooldown": 6.0
+    },
+    "heel": {
+      "metric": "heel_lift",
+      "at": "any",
+      "dir": "lte",
+      "good": 0.04,
+      "fail": 0.12,
+      "window": 8,
+      "min_hits": 5,
+      "min_phase": 0.2,
+      "weight": 0.16,
+      "severity": "warn",
+      "priority": 2,
+      "text": "脚跟别离地，重心压住全脚掌",
+      "voice": "heel",
+      "cooldown": 5.0
     }
   }
 }

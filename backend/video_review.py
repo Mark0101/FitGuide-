@@ -8,7 +8,6 @@ import cv2
 
 from .equipment import EquipmentError
 from .pose_engine import EXERCISES, Motion
-from .realtime_coach import RealtimeCoach
 
 
 def review_video(path, exercise, engine, owner="local", rotation=0):
@@ -27,7 +26,6 @@ def review_video(path, exercise, engine, owner="local", rotation=0):
         if count/fps > 90.1:
             raise EquipmentError(400, "本地视频评价最多 90 秒，请先裁剪")
         motion = Motion(exercise, "video", owner)
-        motion.realtime = RealtimeCoach(exercise, EXERCISES[exercise])
         next_sample = 0.
         frame_no = 0
         started = time.monotonic()
@@ -49,7 +47,7 @@ def review_video(path, exercise, engine, owner="local", rotation=0):
             raise EquipmentError(400, "视频中没有可读取画面")
         duration = frame_no/fps
         motion.duration_override = duration
-        motion.realtime.interrupt(duration, "视频在本次动作完成前结束")
+        motion.coach.interrupt(duration, "视频在本次动作完成前结束")
         summary = motion.summary()
         quality = summary["coaching"]
         if not quality["findings"]:
@@ -57,7 +55,7 @@ def review_video(path, exercise, engine, owner="local", rotation=0):
                 "本段未观察到完整动作" if not quality["complete_attempts"] else "已检查项目未触发提示，请结合逐次记录复核",
                 "advice": "请确认所选动作正确，并从起始姿势录到还原。" if not quality["complete_attempts"] else "", "timestamps": []}]
         quality["status"] = "complete" if quality["complete_attempts"] and not quality["uncertain_attempts"] else "uncertain"
-        return {**summary, "quality": quality, "detected": motion.realtime.visible > 0,
+        return {**summary, "quality": quality, "detected": motion.coach.visible > 0,
                 "frames_analyzed": motion.sampled, "analysis_mode": "local"}
     finally:
         cap.release()

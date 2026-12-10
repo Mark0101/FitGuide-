@@ -33,7 +33,7 @@ Page({
     if(!record)return
     wx.setStorageSync('fitguide.lastReview',record)
     this.close()
-    if(record.quality)navigate('upload',record.exercise)
+    if(record.quality)wx.navigateTo({url:'/pages/upload/upload?id='+record.exercise+(record.analysis_mode==='local'?'&mode=local':'')})
     else navigate('live',record.exercise)
   },
   train(){navigate('train')},

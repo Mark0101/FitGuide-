@@ -1,7 +1,7 @@
 const tabs = [
   {page:'equipment',text:'识别器械',icon:'scan'},
   {page:'upload',text:'动作评价',icon:'dumbbell-nav'},
-  {page:'train',text:'计数与指引',icon:'bolt'},
+  {page:'train',text:'实时纠正',icon:'bolt'},
   {page:'logs',text:'健身历史',icon:'clock'}
 ]
 function recordView(record) {

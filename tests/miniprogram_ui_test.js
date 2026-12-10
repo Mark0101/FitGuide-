@@ -38,7 +38,7 @@ function mount(file){
 const event=value=>({currentTarget:{dataset:value}})
 async function test(){
   const nav=mount('components/navigation/navigation')
-  assert.deepEqual(nav.data.tabs.map(x=>x.text),['识别器械','动作评价','计数与指引','健身历史'])
+  assert.deepEqual(nav.data.tabs.map(x=>x.text),['识别器械','动作评价','实时纠正','健身历史'])
   nav.setData({selected:2,locked:true})
   nav.switchPage(event({index:1}));assert.equal(toasts,1);assert.equal(lastRoute,'')
   nav.switchPage(event({index:2}));assert.equal(toasts,1)
@@ -49,9 +49,6 @@ async function test(){
   definition.lifetimes.attached.call(header)
   assert.equal(header.data.top,24);assert.ok(header.data.barHeight>=44)
   const welcome=mount('pages/index/index');welcome.onLoad();welcome.start()
-  assert.equal(lastRoute,'/pages/onboard/onboard')
-  storage.set('fitguide.profile.v1',{version:1,age:20})
-  welcome.start()
   assert.equal(lastRoute,'/pages/equipment/equipment')
   const train=mount('pages/train/train');train.onLoad({id:'bench_press'})
   assert.equal(train.data.exercise.id,'bench_press')

@@ -1,0 +1,88 @@
+[
+  {
+    "repository": "https://github.com/harunm1/FitnessCoach",
+    "commit": "683b44a8b889d6a93a136aeaa35c6e50a0519b5c",
+    "inspected_at": "2026-12-08",
+    "license_metadata": null,
+    "license_files": [],
+    "tree_truncated": false,
+    "files_read": [
+      {
+        "path": "docs/ARCHITECTURE.md",
+        "sha256": "8c0094277a52dbb71c89dc24b1c3d4c7391936cf3cc1b6c6615b6ad25272d70a"
+      },
+      {
+        "path": "README.md",
+        "sha256": "d49cbf4fcf66d4163d0ffad6f6dafe9d80031def11b3ff118c44bc0fff05c514"
+      },
+      {
+        "path": "src/lib/workout/activeTime.ts",
+        "sha256": "4bbcacbac31cc396b03f2d4f5dfa954574b696fe5729420afffa65410baa4bf8"
+      },
+      {
+        "path": "src/lib/workout/progression.ts",
+        "sha256": "37aea442a3395f936c5a8cd5738fa342c5b77782fc530e002424456ef29e5aae"
+      },
+      {
+        "path": "src/lib/workout/readiness.ts",
+        "sha256": "6497172d5047ea62af4bcec29647e51342b8e544dbf5c2b60d16a4ed92679d28"
+      }
+    ],
+    "integration": "Independent implementation of workflow and design ideas; no external source/assets/weights copied into release."
+  },
+  {
+    "repository": "https://github.com/huangzhen9527007/kinecue",
+    "commit": "71654a2e7e68e8754b1bf452dc27e4f7f23e2a0b",
+    "inspected_at": "2026-12-08",
+    "license_metadata": null,
+    "license_files": [],
+    "tree_truncated": false,
+    "files_read": [
+      {
+        "path": "docs/engineering/architecture.md",
+        "sha256": "2fd8c3b3483eba98ee29dd0e2a776ee30d831e5ba5d2e118dc520b9a2f412450"
+      },
+      {
+        "path": "docs/state/current-status.md",
+        "sha256": "9488de9cdba3c4cf1956f1f2f5166b782dea408a3e4ed4511a6a1fca2c708cc4"
+      },
+      {
+        "path": "lib/core/constants/pose_thresholds.dart",
+        "sha256": "6ad02b17a7b28ceb9fd70179aac2c13a516d612aa870857aebfabad0117af2d0"
+      },
+      {
+        "path": "lib/core/models/set_summary.dart",
+        "sha256": "9d4a1702b021b10eb351acd4dfff50ce896e684a52b60fe7afe3f2b5b16fccf1"
+      },
+      {
+        "path": "lib/features/bicep_curl_coach/domain/curl_form_checker.dart",
+        "sha256": "719ba76360d7d8cf9173e5679b249e3db2392a0ea8829212fce75d1fb1315aa8"
+      },
+      {
+        "path": "lib/features/squat_coach/domain/squat_angle_model.dart",
+        "sha256": "1d4a46715b9e94e69bf3d17766f68b4069703d671e9a5a09ec34b99361894e43"
+      },
+      {
+        "path": "lib/features/squat_coach/domain/squat_form_checker.dart",
+        "sha256": "76cb4b5a647fcad08c5f9a6485730ad2910035ec20990a32d31a5d5bfaaf1315"
+      },
+      {
+        "path": "lib/features/squat_coach/domain/squat_phase_detector.dart",
+        "sha256": "585f387c26fd51391240af72009d0d93139a7e96736cbfd571cba93fe48246ad"
+      },
+      {
+        "path": "lib/shared/mixins/camera_coach_mixin.dart",
+        "sha256": "05b6dd33c46f523617edf1cae817ca56f1b18f65a2705f058fa704fd41382531"
+      },
+      {
+        "path": "lib/shared/widgets/pose_painter.dart",
+        "sha256": "f862bd5936b1659fac58d5c7108779bf9334f917c93e7c1924fd84772b3e474d"
+      },
+      {
+        "path": "README.md",
+        "sha256": "688d3ac6ac0c8c7cd36698f39805b801308b0460a8c353a9fb71e936c2d6870f"
+      }
+    ],
+    "integration": "Independent implementation of workflow and design ideas; no external source/assets/weights copied into release."
+  }
+]

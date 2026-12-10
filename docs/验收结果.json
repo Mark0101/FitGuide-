@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-08",
+  "version": "0.6.0",
+  "python": {
+    "total": 79,
+    "passed": 77,
+    "skipped": 2,
+    "failures": 0,
+    "scope": [
+      "reference_integration",
+      "realtime_coach",
+      "local_video_routes",
+      "pose",
+      "form_engine",
+      "auth",
+      "equipment",
+      "quality_api",
+      "video_quality",
+      "server_configuration",
+      "wechat_configuration"
+    ]
+  },
+  "node": {
+    "suites": 9,
+    "passed": 9,
+    "scope": "miniprogram*test.js"
+  },
+  "real_http_smoke": {
+    "result": "passed",
+    "inference": "MediaPipe 0.10.21",
+    "checks": [
+      "health_0.6.0",
+      "auth",
+      "RGBA",
+      "pose_projection_33",
+      "rotation_90",
+      "stale_frame",
+      "cloud_unconfigured_503",
+      "real_MP4",
+      "unknown_static_clip",
+      "shared_rules",
+      "save_history",
+      "temporary_cleanup"
+    ]
+  },
+  "physical_wechat_phone_test": false,
+  "production_deployed": false,
+  "coach_labeled_accuracy_evaluation": false,
+  "incremental_final_regression": {
+    "python_coach_and_reference_cases": 22,
+    "result": "passed",
+    "details": "Visibility invalidation, phase labels, finite projected visibility; complete mini-program suites also rerun."
+  }
+}

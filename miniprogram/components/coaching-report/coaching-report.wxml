@@ -1,0 +1,17 @@
+<view wx:if="{{view}}" class="report">
+ <view class="heading">逐次动作复盘</view>
+ <view wx:if="{{view.next_focus}}" class="next-focus"><text class="focus-caption">下一组 · 先关注这一点</text><text class="focus-title">{{view.next_focus.title}}</text><text class="body">{{view.next_focus.text}}</text><text wx:if="{{view.next_focus.evidence_count}}" class="body">本组有 {{view.next_focus.evidence_count}} 段相关记录，可在下方回看。</text></view>
+ <view class="stats"><view><text class="number">{{view.complete_attempts}}</text><text>完整往返</text></view><view><text class="number">{{view.review_attempts}}</text><text>需要复核</text></view><view><text class="number">{{view.uncertain_attempts}}</text><text>无法完整评价</text></view></view>
+ <text wx:if="{{!view.attempts.length}}" class="body">未观察到完整往返。请确认动作选择，并从起始姿势开始。</text>
+ <view wx:for="{{view.attempts}}" wx:key="index" wx:for-item="attempt" class="attempt {{attempt.status}}">
+  <view class="row"><text class="title">第 {{attempt.index}} 段动作</text><text class="time">{{attempt.time}}</text></view>
+  <text class="label">{{attempt.label}}</text>
+  <text wx:if="{{attempt.reason}}" class="body">{{attempt.reason}}</text>
+  <text class="body">本段关节角度极值 {{attempt.peak_angle}}° · {{attempt.duration_seconds}} 秒</text>
+  <text wx:if="{{attempt.tempoText}}" class="body">{{attempt.tempoText}}</text>
+  <view wx:for="{{attempt.issues}}" wx:key="code" class="issue"><text class="title">{{item.time}} · {{item.title}}</text><text class="body">{{item.text}}</text></view>
+  <text wx:if="{{attempt.unknownChecks}}" class="body">其中 {{attempt.unknownChecks}} 个检查项证据不足，未作正确判断。</text>
+  <button wx:if="{{replay}}" class="play" data-start="{{attempt.start_seconds}}" data-end="{{attempt.end_seconds}}" bindtap="play">回看这一段 ↗</button>
+ </view>
+ <text class="notice">{{view.notice}}</text>
+</view>

@@ -21,8 +21,8 @@ from starlette.concurrency import run_in_threadpool
 from .pose_engine import EXERCISES, PoseEngine
 from .equipment import EquipmentDetector, EquipmentError
 from .auth import AuthService
-from .video_review import review_video
 from .quality import QualityClassifier, EXERCISES as QUALITY_EXERCISES, TASKS as IMAGE_QUALITY_EXERCISES
+from .video_review import review_video
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("FITGUIDE_DATA_DIR", ROOT/"data"))
@@ -35,7 +35,7 @@ EQUIPMENT = ["杠铃", "深蹲架", "卧推凳", "哑铃", "单杠"]
 store_lock = threading.RLock()
 video_gate = threading.BoundedSemaphore(1)
 
-app = FastAPI(title="FitGuide", version="0.3.0",
+app = FastAPI(title="FitGuide", version="0.6.0",
               docs_url=None if auth.production else "/docs",
               redoc_url=None if auth.production else "/redoc",
               openapi_url=None if auth.production else "/openapi.json")
@@ -140,6 +140,7 @@ def wechat_login(body: WechatLogin):
 @app.get("/health", dependencies=[Depends(authenticate)])
 def health():
     return {"ok": True, "pose_engine_available": engine.available, "version": app.version,
+            "realtime_coaching": {"available": engine.available, "provider": "local-pose-rules", "exercises": list(EXERCISES)},
             "equipment_model": equipment_detector.status(), "quality_model": quality_classifier.status()}
 
 
@@ -148,7 +149,8 @@ def exercises():
     catalog = {**EXERCISES, "barbell_row": {"name": "杠铃划船", "equipment": ["杠铃"]},
                "overhead_press": {"name": "肩上推举", "equipment": ["杠铃"]}}
     return [{"id": k, "name": v["name"], "equipment": v["equipment"],
-             "quality_supported": k in QUALITY_EXERCISES, "live_supported": k in EXERCISES}
+             "quality_supported": k in QUALITY_EXERCISES, "live_supported": k in EXERCISES,
+             "local_review_supported": k in EXERCISES, "realtime_coaching_supported": k in EXERCISES}
             for k,v in catalog.items()]
 
 
@@ -224,9 +226,8 @@ def finish(sid: str, owner: str = Depends(authenticate)):
             return result
     motion = get_motion(sid, owner)
     with motion.lock:
-        if motion.realtime:
-            motion.realtime.interrupt(motion.last_input or 0., '本组结束，未完成的动作不计入完整往返')
         motion.ended = True
+        motion.coach.interrupt(motion.last_input or 0., "训练结束时本次动作尚未完整还原")
         return save_record(motion.summary(), sid, motion.source, owner)
 
 

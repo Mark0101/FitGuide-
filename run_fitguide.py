@@ -4,6 +4,11 @@ import getpass
 import os
 import secrets
 import socket
+import sys
+from pathlib import Path
+
+# Embedded Python must resolve this release, rather than another FitGuide copy.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 
 def lan_ip():
@@ -19,10 +24,17 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--lan", action="store_true", help="allow devices on the local network")
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--local-miniapp", action="store_true", help="configure this copy of the Mini Program to connect to this computer")
     parser.add_argument("--configure-equipment", action="store_true", help="enter the EasyDL API URL and application credentials for this run")
     parser.add_argument("--configure-quality", action="store_true", help="enter action-quality API configuration for this run")
     parser.add_argument("--configure-video-quality", action="store_true", help="enter four video-quality APIs and credentials for this run")
     args = parser.parse_args()
+    if args.local_miniapp:
+        import json
+        configuration = {"BASE_URL": f"http://{lan_ip() if args.lan else '127.0.0.1'}:{args.port}", "AUTH_MODE": "local"}
+        (Path(__file__).resolve().parent/"miniprogram"/"config.js").write_text(
+            "module.exports = "+json.dumps(configuration,ensure_ascii=False)+"\n",encoding="utf-8")
+        print("当前副本的小程序已切换为本机调试模式，请重新编译；手机连接密钥仍需在设置页填写。",flush=True)
     if args.configure_video_quality:
         from backend.equipment import valid_service_url
         key = getpass.getpass('四个视频服务所属应用的 API Key（输入隐藏）: ').strip()
@@ -74,7 +86,8 @@ def main():
         print("动作评价: 已填写 EasyDL 配置，实际可用性在首次调用时验证；版本标识: " +
               os.environ.get("EASYDL_QUALITY_MODEL_VERSION", "unversioned"), flush=True)
     else:
-        print("动作评价: 未配置；配置时加 --configure-quality", flush=True)
+        print("云端专项评价: 未配置；原接口可按需使用 --configure-quality 配置", flush=True)
+    print("实时动作纠正 / 上传视频本地逐次评价: 使用本地 MediaPipe + 时序规则，无需 EasyDL 密钥", flush=True)
     from backend.video_quality import VideoQualityModel, ADVICE
     for task in ADVICE:
         state = VideoQualityModel(task).status()
