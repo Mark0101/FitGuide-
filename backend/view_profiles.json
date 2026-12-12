@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "note": "机位契约。facing 定义：0° = 肩膀与镜头平行（正对镜头），90° = 肩膀指向镜头（完全侧身）。每个指标声明自己能用的角度带；带外一律不判，只提示怎么站。",
+  "bands": {
+    "front": [0, 30],
+    "oblique": [30, 62],
+    "side": [62, 90]
+  },
+  "band_names": {
+    "front": "正向",
+    "oblique": "斜向",
+    "side": "侧向"
+  },
+  "exercises": {
+    "squat": {
+      "target_facing": [62, 85],
+      "why": "深蹲的主要错误在矢状面（髋低于膝、膝前移、躯干前倾），要侧身；留 5° 余量而不是纯 90°，是为了仍能看到两条腿的间距。",
+      "metrics": {
+        "range": {"bands": ["front", "oblique", "side"]},
+        "tempo": {"bands": ["front", "oblique", "side"]},
+        "arms": {"bands": ["front", "oblique"]},
+        "torso": {"bands": ["oblique", "side"]},
+        "knee_travel": {"bands": ["side"]},
+        "depth_ratio": {"bands": ["front", "oblique", "side"]},
+        "heel_lift": {"bands": ["oblique", "side"]},
+        "knee_in": {"bands": ["front"], "tier": "research"}
+      }
+    },
+    "deadlift": {
+      "target_facing": [65, 88],
+      "why": "髋主导的铰链动作，杠铃路径与髋角只有侧面看得全。",
+      "metrics": {
+        "range": {"bands": ["front", "oblique", "side"]},
+        "tempo": {"bands": ["front", "oblique", "side"]},
+        "torso": {"bands": ["oblique", "side"]},
+        "bar_path": {"bands": ["side"]}
+      }
+    },
+    "bench_press": {
+      "target_facing": [60, 88],
+      "why": "卧推要侧看肘的下降路径与触胸位置；正对镜头会被杠铃挡胸。",
+      "metrics": {
+        "range": {"bands": ["front", "oblique", "side"]},
+        "tempo": {"bands": ["front", "oblique", "side"]},
+        "elbow_path": {"bands": ["side"]}
+      }
+    },
+    "dumbbell_lateral_raise": {
+      "target_facing": [0, 28],
+      "why": "侧平举的错误是左右不对称和耸肩，必须正对镜头才看得见两侧。",
+      "metrics": {
+        "range": {"bands": ["front", "oblique"]},
+        "tempo": {"bands": ["front", "oblique", "side"]},
+        "arms": {"bands": ["front"]},
+        "shrug": {"bands": ["front"]}
+      }
+    },
+    "pull_up": {
+      "target_facing": [0, 30],
+      "why": "引体看两侧发力是否对称、下巴是否过杠，正对镜头最直观。",
+      "metrics": {
+        "range": {"bands": ["front", "oblique", "side"]},
+        "tempo": {"bands": ["front", "oblique", "side"]},
+        "arms": {"bands": ["front"]}
+      }
+    }
+  }
+}
