@@ -1,0 +1,71 @@
+{
+ "clips_total": 1739,
+ "clips_ok": 1739,
+ "clips_failed": [],
+ "frames_total": 203277,
+ "detect_ratio": {
+  "overall": 0.8655,
+  "p10": 0.556,
+  "p50": 0.973,
+  "p90": 1.0,
+  "below_50pct": 143
+ },
+ "duration": {
+  "p50": 3.47,
+  "p90": 5.83
+ },
+ "view_band": {
+  "oblique": {
+   "n": 1032,
+   "pct": 59.3
+  },
+  "front": {
+   "n": 402,
+   "pct": 23.1
+  },
+  "side": {
+   "n": 299,
+   "pct": 17.2
+  },
+  "over": {
+   "n": 4,
+   "pct": 0.2
+  },
+  "unknown": {
+   "n": 2,
+   "pct": 0.1
+  }
+ },
+ "unviewable": 2,
+ "by_split": {
+  "train": {
+   "clips": 1136,
+   "detect_p50": 0.975,
+   "view_band": {
+    "oblique": 59.4,
+    "front": 22.2,
+    "side": 17.9,
+    "over": 0.4,
+    "unknown": 0.2
+   }
+  },
+  "val": {
+   "clips": 243,
+   "detect_p50": 0.952,
+   "view_band": {
+    "oblique": 59.3,
+    "front": 23.5,
+    "side": 17.3
+   }
+  },
+  "test": {
+   "clips": 244,
+   "detect_p50": 0.978,
+   "view_band": {
+    "oblique": 63.1,
+    "front": 23.4,
+    "side": 13.5
+   }
+  }
+ }
+}
