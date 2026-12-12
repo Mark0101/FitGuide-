@@ -8,7 +8,10 @@
     "top": 170,
     "bottom": 95,
     "bottom_phase": 0.82,
-    "lockout_phase": 0.08
+    "lockout_phase": 0.08,
+    "finalize_phase": 0.25,
+    "finalize_dwell": 0.35,
+    "max_rep_seconds": 8
   },
   "checks": {
     "depth": {

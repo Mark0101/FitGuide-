@@ -190,7 +190,14 @@ class Motion:
         payload["spec"] = name
         payload["spec_version"] = self.form_coach.spec.get("version")
         if payload.get("rep"):
-            self.form_reps.append(payload["rep"])
+            rep = payload["rep"]
+            # The two judges settle a rep at different moments, so the counter's
+            # number can repeat or skip. Keep it for reference, but number the
+            # scored reps on their own so the review list never collides.
+            rep["counter_index"] = rep.get("index")
+            rep["index"] = len(self.form_reps) + 1
+            rep["spec"] = name
+            self.form_reps.append(rep)
         return payload
 
     def form_summary(self):
@@ -199,9 +206,12 @@ class Motion:
             return None
         scored = [r["score"] for r in self.form_reps if r.get("score") is not None]
         counts = Counter(code for r in self.form_reps for code in r.get("issues", []))
-        return {"spec": self.form_spec_name, "reps": self.form_reps.copy(),
+        return {"spec": self.form_spec_name,
+                # A session that changed camera view is judged by two specs.
+                "specs": sorted({r.get("spec") for r in self.form_reps if r.get("spec")}),
+                "reps": self.form_reps.copy(),
                 "reps_scored": len(scored),
-                "average_score": round(float(np.mean(scored)), 1) if scored else None,
+                "average_score": round(sum(scored)/len(scored), 1) if scored else None,
                 "lowest_score": min(scored) if scored else None,
                 "issue_counts": dict(counts)}
 

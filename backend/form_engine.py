@@ -102,6 +102,14 @@ class FormCoach:
         self.bottom_angle = float(spec["primary"]["bottom"])
         self.bottom_phase = float(spec["primary"].get("bottom_phase", 0.9))
         self.lockout_phase = float(spec["primary"].get("lockout_phase", 0.08))
+        # Someone who never fully straightens the knees (a very common standing
+        # posture) would otherwise hold the rep open forever and score nothing,
+        # while the rep counter has already counted it. Settle for a dwell
+        # below ``finalize_phase`` instead of waiting for a perfect lockout.
+        self.finalize_phase = float(spec["primary"].get("finalize_phase", 0.25))
+        self.finalize_dwell = float(spec["primary"].get("finalize_dwell", 0.35))
+        self.max_rep_seconds = float(spec["primary"].get("max_rep_seconds", 8.0))
+        self.finalize_angle = self.top_angle - self.finalize_phase * (self.top_angle - self.bottom_angle)
         self._reset_state()
 
     def _reset_state(self):
@@ -116,6 +124,8 @@ class FormCoach:
         self.rep_started = None
         self.bottom_at = None
         self.bottom_done = False
+        self.settle_angle = None
+        self.settle_at = None
         self.rep_index = 0
         self.last_rep = None
         self.finished = False
@@ -278,12 +288,33 @@ class FormCoach:
         if not self.bottom_done and (deep or reversal):
             self.bottom_done = True
             self.bottom_at = t
+            self.settle_angle = self.settle_at = None
             out += self._eval("bottom", metrics)
 
-        if (self.bottom_done and self.phase <= self.lockout_phase
-                and t - (self.bottom_at or t) > 0.15):
+        if not self.bottom_done:
+            return out
+
+        since_bottom = t - (self.bottom_at or t)
+        if self.phase <= self.lockout_phase and since_bottom > 0.15:
             out += self._eval("lockout", metrics)
             self._finalize(t)
+        elif since_bottom > self.max_rep_seconds:
+            # The person stalled, walked out or turned away. Score what was
+            # observed instead of dropping the rep on the floor.
+            self._finalize(t)
+        elif metrics["primary"] >= self.finalize_angle:
+            # Stood up without locking out. The settle test runs on the raw
+            # angle: the smoothed phase keeps creeping for half a second after
+            # the body has already stopped, which would postpone the verdict
+            # past the pause the person actually takes between reps.
+            raw = metrics["primary"]
+            if self.settle_angle is None or raw > self.settle_angle + 1.0:
+                self.settle_angle, self.settle_at = raw, t
+            elif t - self.settle_at >= self.finalize_dwell:
+                out += self._eval("lockout", metrics)
+                self._finalize(t)
+        else:
+            self.settle_angle = self.settle_at = None
         return out
 
     def _eval(self, stage, metrics):
@@ -305,15 +336,22 @@ class FormCoach:
         for code, chk in self.checks.items():
             if chk.get("at") != "any":
                 continue
+            window = self.windows[code]
+            # A check that cannot be evaluated right now (wrong camera view, or
+            # the phase where it does not apply) must not keep the verdicts it
+            # collected earlier, or turning back to the camera re-fires an
+            # issue on the very first frame.
             if chk.get("view") == "front" and (frontal is None or frontal < 0.62):
+                window.clear()
                 continue
             if chk.get("view") == "side" and frontal is not None and frontal >= 0.72:
+                window.clear()
                 continue
             if chk.get("min_phase") is not None and self.phase < chk["min_phase"]:
+                window.clear()
                 continue
             s = self._score(chk, metrics.get(chk["metric"]))
             bad = s is not None and s < 0.6
-            window = self.windows[code]
             window.append(bad)
             if bad:
                 self.rep_bad[code] = self.rep_bad.get(code, 0) + 1
@@ -407,6 +445,8 @@ class FormCoach:
         self.rep_started = None
         self.bottom_at = None
         self.bottom_done = False
+        self.settle_angle = None
+        self.settle_at = None
         self.peak_phase = 0.0
         self.voiced.clear()
         self.fired_at.clear()
