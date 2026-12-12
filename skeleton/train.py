@@ -236,11 +236,12 @@ def run(task, epochs=30, balance=False):
 
     # 正例少时给正样本更高的权重，否则模型退化成"全判无错"
     pw = torch.tensor([float((1 - ytr.mean()) / max(ytr.mean(), 1e-6))])
-    results = {}
+    results, val_preds = {}, {}
 
     # 规则基线
     rule = RuleBaseline().fit(Xtr, ytr)
     results["规则阈值"] = rule.proba(Xte)
+    val_preds["规则阈值"] = rule.proba(Xva)
 
     # 手工特征 MLP
     Htr, Hva, Hte = handcrafted(Xtr), handcrafted(Xva), handcrafted(Xte)
@@ -255,6 +256,7 @@ def run(task, epochs=30, balance=False):
     mlp.eval()
     with torch.no_grad():
         results["手工特征 MLP"] = torch.sigmoid(mlp(Tte)).numpy()
+        val_preds["手工特征 MLP"] = torch.sigmoid(mlp(Tva)).numpy()
 
     # TCN
     Ctr, Cva, Cte = to_tcn(Xtr, ftr), to_tcn(Xva, fva), to_tcn(Xte, fte)
@@ -265,6 +267,7 @@ def run(task, epochs=30, balance=False):
     tcn.eval()
     with torch.no_grad():
         results["TCN"] = torch.sigmoid(tcn(Cte)).numpy()
+        val_preds["TCN"] = torch.sigmoid(tcn(Cva)).numpy()
 
     # 评估
     bands, deg = band_of(fte)
@@ -302,6 +305,8 @@ def run(task, epochs=30, balance=False):
     # 存下 test 预测，供审计做"同片段内比较"
     np.savez_compressed(DATA / f"pred_{task}.npz", clip=cte, y=yte,
                         **{f"p_{k}": v for k, v in results.items()})
+    np.savez_compressed(DATA / f"valpred_{task}.npz", clip=cva, y=yva,
+                        **{f"p_{k}": v for k, v in val_preds.items()})
 
     out = DATA / f"result_{task}.json"
     out.write_text(json.dumps(table, ensure_ascii=False, indent=1), encoding="utf-8")
