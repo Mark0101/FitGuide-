@@ -1,0 +1,101 @@
+{
+  "version": "1",
+  "updated": "2026-12-12",
+  "note": "指标分级策略。只有 tier.surface 为 true 的指标才允许生成面向用户的结论、得分或语音；research 级只写日志、不进 UI。改这里就能升降级，不需要改代码。",
+  "tiers": {
+    "live": {
+      "surface": true,
+      "scored": true,
+      "voice": true,
+      "label": "实时可提示"
+    },
+    "review": {
+      "surface": true,
+      "scored": false,
+      "voice": false,
+      "label": "仅作复核建议"
+    },
+    "research": {
+      "surface": false,
+      "scored": false,
+      "voice": false,
+      "label": "仅内部研究"
+    }
+  },
+  "codes": {
+    "KIE": {
+      "name": "膝部内移（膝内扣）",
+      "tier": "research",
+      "source": "easydl_video",
+      "exercises": ["squat"],
+      "changed_in": "0.6.2",
+      "evidence": {
+        "rule_replay": {"tp": 14, "fp": 12, "fn": 6, "tn": 8, "precision": 0.538, "recall": 0.7, "auc": 0.5, "base_rate": 0.5, "n": 40},
+        "summary": "Fitness-AQA 4 分片复现：规则版膝内扣精确率 0.538，与随机基线 0.50 无统计差异（AUC 0.500）；EasyDL 版无法本地复现，缺少可验证正例。"
+      },
+      "downgrade": {
+        "title": "膝部内移：本版不给出结论",
+        "advice": ""
+      }
+    },
+    "KFE": {
+      "name": "膝部前移",
+      "tier": "review",
+      "source": "easydl_video",
+      "exercises": ["squat"],
+      "evidence": {
+        "shadow_replay": {"tp": 3, "fp": 0, "fn": 9, "tn": 9, "precision": 1.0, "recall": 0.25, "n": 21},
+        "summary": "影子模型在侧面机位召回 0.25，漏报多但不误报；只适合当复核线索，不足以让用户改动作。"
+      }
+    },
+    "SS": {
+      "name": "下蹲深度",
+      "tier": "review",
+      "source": "easydl_image",
+      "exercises": ["squat"]
+    },
+    "TorsoAngle": {
+      "name": "躯干角度",
+      "tier": "review",
+      "source": "easydl_image",
+      "exercises": ["barbell_row"]
+    },
+    "Lumbar": {
+      "name": "下背姿态",
+      "tier": "review",
+      "source": "easydl_image",
+      "exercises": ["barbell_row"]
+    },
+    "Elbow": {
+      "name": "推举肘部位置",
+      "tier": "review",
+      "source": "easydl_video",
+      "exercises": ["overhead_press"]
+    },
+    "Knees": {
+      "name": "推举膝部借力",
+      "tier": "review",
+      "source": "easydl_video",
+      "exercises": ["overhead_press"]
+    },
+    "knee_in": {
+      "name": "膝内扣（影子模型）",
+      "tier": "research",
+      "source": "shadow",
+      "exercises": ["squat"],
+      "evidence": {"summary": "训练集正例不足，权重未达到可上线门槛；代码保留但不在 SHADOW_TASKS 中。"}
+    },
+    "knee_ahead_of_toe": {
+      "name": "膝前移（影子模型）",
+      "tier": "research",
+      "source": "shadow",
+      "exercises": ["squat"]
+    },
+    "shallow_at_bottom": {
+      "name": "底部过浅（影子模型）",
+      "tier": "research",
+      "source": "shadow",
+      "exercises": ["squat"]
+    }
+  }
+}

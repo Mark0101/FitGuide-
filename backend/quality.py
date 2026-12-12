@@ -9,6 +9,7 @@ import time
 import cv2
 import numpy as np
 
+from . import metric_tiers as tiers
 from .equipment import EquipmentDetector, EquipmentError, number, prepare_image, valid_service_url
 from .video_quality import VIDEO_TASKS, MAX_VIDEO_SECONDS, VideoLabelMismatch, VideoQualityModel, prepare_video
 
@@ -107,8 +108,7 @@ class QualityClassifier(EquipmentDetector):
         quality = summarize(exercise, observations, self.model, self.threshold, video)
         return {"exercise": exercise, "exercise_name": EXERCISES[exercise], "detected": bool(observations),
             "repetitions": None, "duration_seconds": round(duration, 2), "quality": quality,
-            "feedback_summary": [{"code": f["code"], "text": f["title"]+"。"+f["advice"]}
-                                 for f in quality["findings"] if f["status"] == "error_detected"]}
+            "feedback_summary": tiers.feedback(quality["findings"])}
 
     def video(self, path, exercise):
         self.require_configured(exercise, video=True)
@@ -131,6 +131,7 @@ class QualityClassifier(EquipmentDetector):
             started = time.monotonic()
             codes = VIDEO_TASKS.get(exercise, ())
             active = [c for c in codes if self.video_models[c].status()['configured']]
+            research = []
             image_issue = False
             if exercise in TASKS:
                 try:
@@ -178,16 +179,21 @@ class QualityClassifier(EquipmentDetector):
                     except EquipmentError as exc:
                         finding = model.uncertain('此项视频服务暂时不可用，请稍后重试')
                         finding['provider_status'] = exc.status
-                quality['findings'].append(finding)
+                # A downgraded metric still runs, but its verdict is research
+                # data instead of a finding: it must not reach the user.
+                (quality['findings'] if tiers.surface(code) else research).append(tiers.downgrade(finding))
             if not completed:
                 raise EquipmentError(503, "动作模型暂时不可用，请稍后重试")
+            notice = '测试版：仅检查所选动作中已接入的错误类型，模型和阈值尚未完成效果验收；未检出错误不代表整套动作正确。'
+            if research:
+                quality['research_findings'] = research
+                notice += ' 本版暂不判断：' + '、'.join(tiers.name(f['code']) for f in research) + '。'
             quality.update(status='complete' if all(f['status'] != 'uncertain' for f in quality['findings']) else 'uncertain',
                            model_version=' / '.join(code+':'+version for code,version in versions.items()),
                            model_versions=versions, clips_analyzed=1 if active else 0, image_service_issue=image_issue,
-                           notice='测试版：仅检查所选动作中已接入的错误类型，模型和阈值尚未完成效果验收；未检出错误不代表整套动作正确。')
+                           notice=notice)
             result['detected'] = True
-            result['feedback_summary'] = [{'code': f['code'], 'text': f['title']+'。'+f['advice']}
-                                          for f in quality['findings'] if f['status']=='error_detected']
+            result['feedback_summary'] = tiers.feedback(quality['findings'])
             return result
         finally:
             cap.release()

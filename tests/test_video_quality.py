@@ -211,12 +211,20 @@ class VideoQualityTests(unittest.TestCase):
             with patch('backend.quality.prepare_video', return_value=b'clip'), \
                  patch('backend.quality.time.sleep'), \
                  patch.object(classifier,'classify',return_value={'label':'SS_error','confidence':.95,'timestamp':0}), \
-                 patch.object(classifier.video_models['KIE'],'_predict',return_value=predictions('KIE')), \
+                 patch.object(classifier.video_models['KIE'],'_predict',return_value=predictions('KIE')) as kie, \
                  patch.object(classifier.video_models['KFE'],'_predict',return_value=predictions('KFE',False)), \
                  patch.object(classifier.video_models['Elbow'],'_predict') as elbow:
                 result=classifier.video(source,'squat')
+        # 膝内扣降级为研究项：仍然调用、仍然留痕，但不进用户可见的 findings。
+        kie.assert_called_once()
         self.assertEqual({f['code']:f['status'] for f in result['quality']['findings']},
-                         {'SS':'error_detected','KIE':'error_detected','KFE':'no_error_detected'})
+                         {'SS':'error_detected','KFE':'no_error_detected'})
+        research={f['code']:f for f in result['quality']['research_findings']}
+        self.assertEqual(research['KIE']['status'],'research_only')
+        self.assertEqual(research['KIE']['title'],'膝部内移：本版不给出结论')
+        self.assertEqual(research['KIE']['advice'],'')
+        self.assertEqual([f['code'] for f in result['feedback_summary']],['SS'])
+        self.assertIn('本版暂不判断：膝部内移', result['quality']['notice'])
         elbow.assert_not_called()
 
     def test_long_video_and_oversized_payload_never_reach_provider(self):
