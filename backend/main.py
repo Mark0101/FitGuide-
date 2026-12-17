@@ -19,6 +19,7 @@ from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
 from .pose_engine import EXERCISES, PoseEngine
+from . import learned_coach_manager as learned_coach
 from .equipment import EquipmentDetector, EquipmentError
 from .auth import AuthService
 from .quality import QualityClassifier, EXERCISES as QUALITY_EXERCISES, TASKS as IMAGE_QUALITY_EXERCISES
@@ -210,7 +211,19 @@ async def live_frame(sid: str, request: Request, width: int, height: int, ms: in
         raise HTTPException(400, "摄像头帧不完整")
     frame = cv2.cvtColor(np.frombuffer(data, np.uint8).reshape(height,width,4), cv2.COLOR_RGBA2BGR)
     result = await run_in_threadpool(engine.analyze, frame, motion.exercise, motion, ms/1000, rotation, reset)
-    return result if result is not None else JSONResponse({"detail":"训练已结束或该帧已过期"}, status_code=409)
+    if result is None:
+        return JSONResponse({"detail":"训练已结束或该帧已过期"}, status_code=409)
+    # Optional learned 3D coach (FITGUIDE_LEARNED_COACH=1). Additive only:
+    # the rule coach still owns "form"; the mini-program needs no UI change.
+    if reset:
+        learned_coach.reset(sid)
+    pose = result.get("pose") or {}
+    if pose.get("landmarks"):
+        extra = learned_coach.update(sid, motion.exercise, pose["landmarks"], None, ms/1000,
+                                     view=result.get("view"))
+        if extra:
+            result["form_learned"] = extra
+    return result
 
 
 @app.post("/api/session/{sid}/finish")
