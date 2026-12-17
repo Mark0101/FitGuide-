@@ -1,0 +1,38 @@
+{
+ "control_auc": 0.629,
+ "model_mean": 0.859,
+ "model_std": 0.008,
+ "delta_auc": 0.23,
+ "seeds": [
+  11,
+  22,
+  33
+ ],
+ "runs": [
+  {
+   "window_auc": 0.857,
+   "pr_auc": 0.711,
+   "auc_oblique": 0.904,
+   "n_oblique": 221,
+   "auc_side": 0.811,
+   "n_side": 250
+  },
+  {
+   "window_auc": 0.851,
+   "pr_auc": 0.636,
+   "auc_oblique": 0.991,
+   "n_oblique": 221,
+   "auc_side": 0.742,
+   "n_side": 250
+  },
+  {
+   "window_auc": 0.87,
+   "pr_auc": 0.734,
+   "auc_oblique": 0.933,
+   "n_oblique": 221,
+   "auc_side": 0.805,
+   "n_side": 250
+  }
+ ],
+ "view_note": "剔除front(<30°); 浅蹲仅side/oblique可测"
+}

@@ -1,0 +1,434 @@
+{
+ "subject_001_squat_bad_front": [],
+ "subject_001_squat_bad_side": [],
+ "subject_001_squat_good_front": [],
+ "subject_001_squat_good_side": [],
+ "subject_002_squat_bad_diagonal": [],
+ "subject_002_squat_bad_front": [],
+ "subject_002_squat_bad_side": [],
+ "subject_002_squat_good_diagonal": [],
+ "subject_002_squat_good_front": [],
+ "subject_002_squat_good_side": [],
+ "subject_003_squat_bad_front": [],
+ "subject_003_squat_bad_side": [],
+ "subject_003_squat_good_front": [],
+ "subject_003_squat_good_side": [],
+ "subject_004_squat_bad_diagonal": [],
+ "subject_004_squat_bad_front": [],
+ "subject_004_squat_bad_side": [],
+ "subject_004_squat_good_diagonal": [],
+ "subject_004_squat_good_front": [],
+ "subject_004_squat_good_side": [],
+ "subject_005_squat_bad_diagonal": [],
+ "subject_005_squat_bad_front": [],
+ "subject_005_squat_good_diagonal": [],
+ "subject_005_squat_good_front": [],
+ "subject_006_squat_bad_diagonal": [],
+ "subject_006_squat_bad_front": [],
+ "subject_006_squat_good_diagonal": [],
+ "subject_006_squat_good_front": [],
+ "subject_007_squat_bad_diagonal": [
+  [
+   1.8,
+   3.33
+  ],
+  [
+   3.87,
+   5.4
+  ],
+  [
+   5.87,
+   7.33
+  ],
+  [
+   7.87,
+   9.4
+  ],
+  [
+   9.93,
+   11.47
+  ],
+  [
+   12.07,
+   13.53
+  ],
+  [
+   14.13,
+   15.67
+  ],
+  [
+   16.27,
+   17.73
+  ],
+  [
+   18.47,
+   19.87
+  ],
+  [
+   20.47,
+   22.07
+  ],
+  [
+   22.53,
+   23.93
+  ],
+  [
+   24.47,
+   25.93
+  ],
+  [
+   26.47,
+   27.87
+  ],
+  [
+   28.6,
+   29.87
+  ]
+ ],
+ "subject_007_squat_bad_front": [],
+ "subject_007_squat_good_diagonal": [],
+ "subject_007_squat_good_front": [],
+ "subject_007_squat_good_side": [],
+ "subject_008_squat_bad_diagonal": [],
+ "subject_008_squat_bad_front": [],
+ "subject_008_squat_bad_side": [],
+ "subject_008_squat_good_diagonal": [],
+ "subject_008_squat_good_front": [],
+ "subject_008_squat_good_side": [],
+ "subject_009_squat_bad_diagonal": [],
+ "subject_009_squat_bad_front": [],
+ "subject_009_squat_bad_side": [],
+ "subject_009_squat_good_diagonal": [],
+ "subject_009_squat_good_front": [],
+ "subject_009_squat_good_side": [],
+ "subject_010_squat_bad_diagonal": [
+  [
+   7.47,
+   8.67
+  ],
+  [
+   9.4,
+   10.67
+  ],
+  [
+   11.53,
+   12.8
+  ],
+  [
+   13.4,
+   14.8
+  ],
+  [
+   15.53,
+   16.8
+  ],
+  [
+   17.6,
+   19.0
+  ],
+  [
+   19.8,
+   21.07
+  ],
+  [
+   21.8,
+   23.2
+  ],
+  [
+   23.93,
+   25.27
+  ],
+  [
+   26.07,
+   27.4
+  ],
+  [
+   28.0,
+   29.53
+  ],
+  [
+   30.0,
+   31.4
+  ]
+ ],
+ "subject_010_squat_bad_front": [],
+ "subject_010_squat_bad_side": [
+  [
+   6.8,
+   8.0
+  ],
+  [
+   8.67,
+   10.07
+  ],
+  [
+   10.73,
+   12.07
+  ],
+  [
+   12.8,
+   14.13
+  ],
+  [
+   14.87,
+   16.13
+  ],
+  [
+   16.87,
+   18.2
+  ],
+  [
+   19.07,
+   20.33
+  ],
+  [
+   21.07,
+   22.47
+  ],
+  [
+   23.27,
+   24.53
+  ],
+  [
+   25.33,
+   26.67
+  ],
+  [
+   27.33,
+   28.73
+  ],
+  [
+   29.4,
+   30.67
+  ]
+ ],
+ "subject_010_squat_good_diagonal": [],
+ "subject_010_squat_good_front": [],
+ "subject_010_squat_good_side": [],
+ "subject_011_squat_bad_diagonal": [],
+ "subject_011_squat_bad_front": [],
+ "subject_011_squat_bad_side": [],
+ "subject_011_squat_good_diagonal": [],
+ "subject_011_squat_good_front": [],
+ "subject_011_squat_good_side": [],
+ "subject_012_squat_bad_diagonal": [],
+ "subject_012_squat_bad_front": [],
+ "subject_012_squat_bad_side": [],
+ "subject_012_squat_good_diagonal": [],
+ "subject_012_squat_good_front": [],
+ "subject_012_squat_good_side": [],
+ "subject_013_squat_bad_diagonal": [],
+ "subject_013_squat_bad_front": [],
+ "subject_013_squat_bad_side": [],
+ "subject_013_squat_good_diagonal": [],
+ "subject_013_squat_good_front": [],
+ "subject_013_squat_good_side": [],
+ "subject_014_squat_bad_diagonal": [],
+ "subject_014_squat_bad_front": [],
+ "subject_014_squat_bad_side": [],
+ "subject_014_squat_good_diagonal": [],
+ "subject_014_squat_good_front": [],
+ "subject_014_squat_good_side": [],
+ "subject_015_squat_bad_diagonal": [
+  [
+   6.4,
+   7.93
+  ],
+  [
+   9.0,
+   10.93
+  ],
+  [
+   11.53,
+   13.0
+  ]
+ ],
+ "subject_015_squat_bad_front": [],
+ "subject_015_squat_bad_side": [],
+ "subject_015_squat_good_diagonal": [],
+ "subject_015_squat_good_front": [],
+ "subject_016_squat_bad_diagonal": [],
+ "subject_016_squat_bad_front": [],
+ "subject_016_squat_bad_side": [],
+ "subject_016_squat_good_diagonal": [],
+ "subject_016_squat_good_front": [],
+ "subject_016_squat_good_side": [],
+ "subject_017_squat_bad_diagonal": [],
+ "subject_017_squat_bad_front": [],
+ "subject_017_squat_bad_side": [],
+ "subject_017_squat_good_diagonal": [],
+ "subject_017_squat_good_front": [],
+ "subject_017_squat_good_side": [],
+ "subject_018_squat_bad_diagonal": [],
+ "subject_018_squat_bad_front": [],
+ "subject_018_squat_bad_side": [],
+ "subject_018_squat_good_diagonal": [],
+ "subject_018_squat_good_front": [],
+ "subject_018_squat_good_side": [],
+ "subject_019_squat_bad_diagonal": [
+  [
+   3.4,
+   4.67
+  ]
+ ],
+ "subject_019_squat_bad_front": [],
+ "subject_019_squat_bad_side": [
+  [
+   7.13,
+   8.6
+  ],
+  [
+   12.47,
+   13.73
+  ]
+ ],
+ "subject_019_squat_good_diagonal": [],
+ "subject_019_squat_good_front": [],
+ "subject_019_squat_good_side": [],
+ "subject_020_squat_bad_diagonal": [],
+ "subject_020_squat_bad_front": [],
+ "subject_020_squat_bad_side": [],
+ "subject_020_squat_good_diagonal": [],
+ "subject_020_squat_good_front": [],
+ "subject_020_squat_good_side": [],
+ "subject_021_squat_bad_diagonal": [],
+ "subject_021_squat_bad_front": [],
+ "subject_021_squat_bad_side": [],
+ "subject_021_squat_good_diagonal": [],
+ "subject_021_squat_good_front": [],
+ "subject_021_squat_good_side": [],
+ "subject_022_squat_bad_diagonal": [],
+ "subject_022_squat_bad_side": [],
+ "subject_022_squat_good_diagonal": [],
+ "subject_022_squat_good_front": [],
+ "subject_022_squat_good_side": [],
+ "subject_023_squat_bad_diagonal": [],
+ "subject_023_squat_bad_front": [],
+ "subject_023_squat_good_diagonal": [],
+ "subject_023_squat_good_front": [],
+ "subject_024_squat_bad_diagonal": [
+  [
+   1.07,
+   2.4
+  ],
+  [
+   3.27,
+   4.6
+  ],
+  [
+   5.33,
+   6.67
+  ],
+  [
+   7.4,
+   8.73
+  ],
+  [
+   9.47,
+   10.8
+  ],
+  [
+   11.53,
+   12.93
+  ],
+  [
+   13.73,
+   15.0
+  ],
+  [
+   15.8,
+   17.2
+  ],
+  [
+   18.07,
+   19.33
+  ],
+  [
+   20.13,
+   21.67
+  ],
+  [
+   22.53,
+   23.93
+  ],
+  [
+   24.87,
+   26.27
+  ],
+  [
+   27.2,
+   28.6
+  ]
+ ],
+ "subject_024_squat_bad_front": [],
+ "subject_024_squat_bad_side": [],
+ "subject_024_squat_good_diagonal": [],
+ "subject_024_squat_good_front": [],
+ "subject_024_squat_good_side": [],
+ "subject_026_squat_bad_diagonal": [
+  [
+   0.0,
+   1.0
+  ],
+  [
+   1.73,
+   3.13
+  ],
+  [
+   3.8,
+   5.07
+  ],
+  [
+   5.67,
+   7.13
+  ],
+  [
+   7.87,
+   9.33
+  ],
+  [
+   10.07,
+   11.53
+  ],
+  [
+   12.27,
+   13.8
+  ],
+  [
+   14.67,
+   16.07
+  ],
+  [
+   16.67,
+   18.13
+  ],
+  [
+   18.87,
+   20.33
+  ],
+  [
+   21.07,
+   22.53
+  ],
+  [
+   23.2,
+   24.73
+  ],
+  [
+   25.4,
+   26.73
+  ],
+  [
+   27.47,
+   28.87
+  ],
+  [
+   29.47,
+   30.73
+  ]
+ ],
+ "subject_026_squat_bad_front": [],
+ "subject_026_squat_good_diagonal": [],
+ "subject_026_squat_good_front": [],
+ "subject_026_squat_good_side": []
+}

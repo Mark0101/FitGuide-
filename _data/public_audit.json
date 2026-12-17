@@ -1,0 +1,72 @@
+{
+ "task": "shallow_squat",
+ "seeds": [
+  11,
+  22,
+  33
+ ],
+ "split_overlap": {
+  "sizes": {
+   "train": 86,
+   "val": 20,
+   "test": 30
+  },
+  "train_val": 0,
+  "train_test": 0,
+  "val_test": 0
+ },
+ "control_metadata": {
+  "window_auc": 0.747,
+  "auc_front": 0.987,
+  "auc_oblique": 0.611,
+  "auc_side": 0.686
+ },
+ "model_mean_std": {
+  "window_auc": [
+   0.891,
+   0.009
+  ],
+  "pr_auc": [
+   0.664,
+   0.023
+  ],
+  "f1": [
+   0.659,
+   0.006
+  ],
+  "precision": [
+   0.608,
+   0.022
+  ],
+  "recall": [
+   0.72,
+   0.018
+  ],
+  "clip_auc": [
+   0.928,
+   0.011
+  ],
+  "auc_front": [
+   0.91,
+   0.05
+  ],
+  "n_front": 324,
+  "auc_oblique": [
+   0.957,
+   0.05
+  ],
+  "n_oblique": 221,
+  "auc_side": [
+   0.705,
+   0.045
+  ],
+  "n_side": 250
+ },
+ "delta_auc": 0.144,
+ "pass": {
+  "split_zero": true,
+  "std_le_0.02": true,
+  "delta_ge_0.10": true
+ },
+ "shuffled_label_auc": 0.561
+}

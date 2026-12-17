@@ -49,3 +49,12 @@ pose-fixture.jpg
 *.sqlite
 *.sqlite3
 *.db
+# Public calibration dataset: large raw assets stay local, labels/results are committed.
+/_data_calib/videos_squat/
+/_data_calib/skeleton_public/
+/_data_calib/*.zip
+/_data_calib/exercise_quality.zip
+/_data_calib/*.log
+/_data_calib/mpl/
+/_data_calib/motioniq/
+/_data/*.npz
