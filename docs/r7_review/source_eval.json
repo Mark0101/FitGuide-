@@ -1,0 +1,386 @@
+{
+ "val": {
+  "r6": {
+   "shallow_depth": {
+    "all": [
+     29,
+     7,
+     19,
+     0.69
+    ],
+    "user_only": [
+     29,
+     3,
+     19,
+     0.725
+    ],
+    "dataset_rows": 105,
+    "dataset_fp": 4,
+    "user_rows": 87,
+    "user_pos": 48
+   },
+   "forward_lean": {
+    "all": [
+     10,
+     2,
+     5,
+     0.741
+    ],
+    "user_only": [
+     10,
+     0,
+     5,
+     0.8
+    ],
+    "dataset_rows": 105,
+    "dataset_fp": 2,
+    "user_rows": 87,
+    "user_pos": 15
+   }
+  },
+  "safe12": {
+   "shallow_depth": {
+    "all": [
+     29,
+     7,
+     19,
+     0.69
+    ],
+    "user_only": [
+     29,
+     3,
+     19,
+     0.725
+    ],
+    "dataset_rows": 105,
+    "dataset_fp": 4,
+    "user_rows": 87,
+    "user_pos": 48
+   },
+   "forward_lean": {
+    "all": [
+     11,
+     5,
+     4,
+     0.71
+    ],
+    "user_only": [
+     11,
+     0,
+     4,
+     0.846
+    ],
+    "dataset_rows": 105,
+    "dataset_fp": 5,
+    "user_rows": 87,
+    "user_pos": 15
+   }
+  },
+  "carry12": {
+   "shallow_depth": {
+    "all": [
+     29,
+     7,
+     19,
+     0.69
+    ],
+    "user_only": [
+     29,
+     3,
+     19,
+     0.725
+    ],
+    "dataset_rows": 105,
+    "dataset_fp": 4,
+    "user_rows": 87,
+    "user_pos": 48
+   },
+   "forward_lean": {
+    "all": [
+     12,
+     7,
+     3,
+     0.706
+    ],
+    "user_only": [
+     12,
+     0,
+     3,
+     0.889
+    ],
+    "dataset_rows": 105,
+    "dataset_fp": 7,
+    "user_rows": 87,
+    "user_pos": 15
+   }
+  },
+  "file12": {
+   "shallow_depth": {
+    "all": [
+     29,
+     9,
+     19,
+     0.674
+    ],
+    "user_only": [
+     29,
+     3,
+     19,
+     0.725
+    ],
+    "dataset_rows": 105,
+    "dataset_fp": 6,
+    "user_rows": 87,
+    "user_pos": 48
+   },
+   "forward_lean": {
+    "all": [
+     13,
+     9,
+     2,
+     0.703
+    ],
+    "user_only": [
+     13,
+     0,
+     2,
+     0.929
+    ],
+    "dataset_rows": 105,
+    "dataset_fp": 9,
+    "user_rows": 87,
+    "user_pos": 15
+   }
+  },
+  "file15": {
+   "shallow_depth": {
+    "all": [
+     29,
+     11,
+     19,
+     0.659
+    ],
+    "user_only": [
+     29,
+     4,
+     19,
+     0.716
+    ],
+    "dataset_rows": 105,
+    "dataset_fp": 7,
+    "user_rows": 87,
+    "user_pos": 48
+   },
+   "forward_lean": {
+    "all": [
+     12,
+     9,
+     3,
+     0.667
+    ],
+    "user_only": [
+     12,
+     0,
+     3,
+     0.889
+    ],
+    "dataset_rows": 105,
+    "dataset_fp": 9,
+    "user_rows": 87,
+    "user_pos": 15
+   }
+  }
+ },
+ "test": {
+  "r6": {
+   "shallow_depth": {
+    "all": [
+     64,
+     7,
+     30,
+     0.776
+    ],
+    "user_only": [
+     64,
+     0,
+     30,
+     0.81
+    ],
+    "dataset_rows": 104,
+    "dataset_fp": 7,
+    "user_rows": 137,
+    "user_pos": 94
+   },
+   "forward_lean": {
+    "all": [
+     6,
+     1,
+     31,
+     0.273
+    ],
+    "user_only": [
+     6,
+     0,
+     31,
+     0.279
+    ],
+    "dataset_rows": 104,
+    "dataset_fp": 1,
+    "user_rows": 137,
+    "user_pos": 37
+   }
+  },
+  "safe12": {
+   "shallow_depth": {
+    "all": [
+     66,
+     8,
+     28,
+     0.786
+    ],
+    "user_only": [
+     66,
+     0,
+     28,
+     0.825
+    ],
+    "dataset_rows": 104,
+    "dataset_fp": 8,
+    "user_rows": 137,
+    "user_pos": 94
+   },
+   "forward_lean": {
+    "all": [
+     15,
+     3,
+     22,
+     0.545
+    ],
+    "user_only": [
+     15,
+     1,
+     22,
+     0.566
+    ],
+    "dataset_rows": 104,
+    "dataset_fp": 2,
+    "user_rows": 137,
+    "user_pos": 37
+   }
+  },
+  "carry12": {
+   "shallow_depth": {
+    "all": [
+     68,
+     10,
+     26,
+     0.791
+    ],
+    "user_only": [
+     68,
+     0,
+     26,
+     0.84
+    ],
+    "dataset_rows": 104,
+    "dataset_fp": 10,
+    "user_rows": 137,
+    "user_pos": 94
+   },
+   "forward_lean": {
+    "all": [
+     18,
+     2,
+     19,
+     0.632
+    ],
+    "user_only": [
+     18,
+     1,
+     19,
+     0.643
+    ],
+    "dataset_rows": 104,
+    "dataset_fp": 1,
+    "user_rows": 137,
+    "user_pos": 37
+   }
+  },
+  "file12": {
+   "shallow_depth": {
+    "all": [
+     68,
+     9,
+     26,
+     0.795
+    ],
+    "user_only": [
+     68,
+     0,
+     26,
+     0.84
+    ],
+    "dataset_rows": 104,
+    "dataset_fp": 9,
+    "user_rows": 137,
+    "user_pos": 94
+   },
+   "forward_lean": {
+    "all": [
+     26,
+     3,
+     11,
+     0.788
+    ],
+    "user_only": [
+     26,
+     2,
+     11,
+     0.8
+    ],
+    "dataset_rows": 104,
+    "dataset_fp": 1,
+    "user_rows": 137,
+    "user_pos": 37
+   }
+  },
+  "file15": {
+   "shallow_depth": {
+    "all": [
+     70,
+     10,
+     24,
+     0.805
+    ],
+    "user_only": [
+     70,
+     0,
+     24,
+     0.854
+    ],
+    "dataset_rows": 104,
+    "dataset_fp": 10,
+    "user_rows": 137,
+    "user_pos": 94
+   },
+   "forward_lean": {
+    "all": [
+     27,
+     2,
+     10,
+     0.818
+    ],
+    "user_only": [
+     27,
+     1,
+     10,
+     0.831
+    ],
+    "dataset_rows": 104,
+    "dataset_fp": 1,
+    "user_rows": 137,
+    "user_pos": 37
+   }
+  }
+ }
+}
