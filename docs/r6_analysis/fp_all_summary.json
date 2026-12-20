@@ -1,0 +1,429 @@
+{
+ "single_val": {
+  "cats": {
+   "tn_both": 169,
+   "tp_both": 10,
+   "gained_tp": 2,
+   "pos_miss_both": 3,
+   "fp_persist": 2,
+   "new_fp": 6
+  },
+  "extras": {
+   "base": 0,
+   "group": 0
+  },
+  "wrong": {
+   "base": 0,
+   "group": 0
+  },
+  "group_tp_low": 8,
+  "group_tp_suppl": 5,
+  "group_fp_low": 7,
+  "group_fp_suppl": 7,
+  "fp": [
+   [
+    "subject_026_squat_good_diagonal",
+    "0",
+    "fp_persist",
+    0.8257207862923361,
+    0.8257207862923361,
+    "中",
+    "direct",
+    false
+   ],
+   [
+    "subject_026_squat_good_diagonal",
+    "10",
+    "new_fp",
+    0.4631967576507152,
+    0.737590559048963,
+    "低",
+    "direct",
+    true
+   ],
+   [
+    "subject_026_squat_good_diagonal",
+    "11",
+    "fp_persist",
+    0.8789406235089656,
+    0.8188554257394235,
+    "低",
+    "direct",
+    true
+   ],
+   [
+    "subject_026_squat_good_diagonal",
+    "3",
+    "new_fp",
+    null,
+    0.9065030601514334,
+    "低",
+    "weak",
+    true
+   ],
+   [
+    "subject_026_squat_good_diagonal",
+    "4",
+    "new_fp",
+    0.3244553226007266,
+    0.9623145942251429,
+    "低",
+    "weak",
+    true
+   ],
+   [
+    "subject_026_squat_good_diagonal",
+    "6",
+    "new_fp",
+    null,
+    0.7626569660913672,
+    "低",
+    "weak",
+    true
+   ],
+   [
+    "subject_026_squat_good_diagonal",
+    "7",
+    "new_fp",
+    0.49305831842215,
+    0.7671523438846309,
+    "低",
+    "direct",
+    true
+   ],
+   [
+    "subject_026_squat_good_diagonal",
+    "8",
+    "new_fp",
+    0.6341293672330259,
+    0.7055735368709312,
+    "低",
+    "direct",
+    true
+   ]
+  ],
+  "tp_gain": [
+   [
+    "subject_026_squat_bad_diagonal",
+    "11",
+    0.3343250187939905,
+    0.7333759909542701,
+    "低",
+    "direct",
+    true
+   ],
+   [
+    "subject_026_squat_bad_diagonal",
+    "6",
+    null,
+    0.8455476370033389,
+    "低",
+    "weak",
+    true
+   ]
+  ]
+ },
+ "single_test": {
+  "cats": {
+   "tn_both": 202,
+   "new_fp": 1,
+   "tp_both": 6,
+   "gained_tp": 13,
+   "pos_miss_both": 18,
+   "resolved_fp": 1
+  },
+  "extras": {
+   "base": 0,
+   "group": 0
+  },
+  "wrong": {
+   "base": 0,
+   "group": 0
+  },
+  "group_tp_low": 18,
+  "group_tp_suppl": 18,
+  "group_fp_low": 1,
+  "group_fp_suppl": 1,
+  "fp": [
+   [
+    "subject_009_squat_good_diagonal",
+    "3",
+    "new_fp",
+    null,
+    0.811462741298176,
+    "低",
+    "direct",
+    true
+   ],
+   [
+    "subject_024_squat_good_diagonal",
+    "6",
+    "resolved_fp",
+    0.6932265577978266,
+    0.6103397665818034,
+    "低",
+    "direct",
+    true
+   ]
+  ],
+  "tp_gain": [
+   [
+    "subject_010_squat_bad_diagonal",
+    "12",
+    null,
+    0.9721266135791682,
+    "低",
+    "weak",
+    true
+   ],
+   [
+    "subject_010_squat_bad_diagonal",
+    "3",
+    0.6703277455760968,
+    0.7300445712125173,
+    "低",
+    "weak",
+    true
+   ],
+   [
+    "subject_010_squat_bad_diagonal",
+    "4",
+    null,
+    0.9320750567131244,
+    "低",
+    "weak",
+    true
+   ],
+   [
+    "subject_010_squat_bad_diagonal",
+    "7",
+    0.633813824983869,
+    0.9211101882577435,
+    "低",
+    "weak",
+    true
+   ],
+   [
+    "subject_010_squat_bad_diagonal",
+    "8",
+    null,
+    0.9611869151048736,
+    "低",
+    "direct",
+    true
+   ],
+   [
+    "subject_010_squat_bad_diagonal",
+    "9",
+    null,
+    0.8797783295891881,
+    "低",
+    "weak",
+    true
+   ],
+   [
+    "subject_024_squat_bad_diagonal",
+    "10",
+    null,
+    0.9512713326644036,
+    "低",
+    "weak",
+    true
+   ],
+   [
+    "subject_024_squat_bad_diagonal",
+    "3",
+    null,
+    0.9561906239821266,
+    "低",
+    "direct",
+    true
+   ],
+   [
+    "subject_024_squat_bad_diagonal",
+    "4",
+    null,
+    0.9369359358135894,
+    "低",
+    "weak",
+    true
+   ],
+   [
+    "subject_024_squat_bad_diagonal",
+    "5",
+    0.3636279501040429,
+    0.9498480476592523,
+    "低",
+    "weak",
+    true
+   ],
+   [
+    "subject_024_squat_bad_diagonal",
+    "7",
+    null,
+    0.8748046944499798,
+    "低",
+    "weak",
+    true
+   ],
+   [
+    "subject_024_squat_bad_diagonal",
+    "8",
+    null,
+    0.9465973948417354,
+    "低",
+    "weak",
+    true
+   ],
+   [
+    "subject_024_squat_bad_diagonal",
+    "9",
+    null,
+    0.9762781849665279,
+    "低",
+    "weak",
+    true
+   ]
+  ]
+ },
+ "mix_val": {
+  "cats": {
+   "tn_both": 67,
+   "tp_both": 9,
+   "gained_tp": 1,
+   "lost_tp": 1,
+   "pos_miss_both": 2
+  },
+  "extras": {
+   "base": 0,
+   "group": 0
+  },
+  "wrong": {
+   "base": 0,
+   "group": 0
+  },
+  "group_tp_low": 7,
+  "group_tp_suppl": 6,
+  "group_fp_low": 0,
+  "group_fp_suppl": 0,
+  "fp": [],
+  "tp_gain": [
+   [
+    "subject_026_squat_bad_diagonal",
+    "11",
+    null,
+    0.8221944609334719,
+    "低",
+    "weak",
+    true
+   ]
+  ]
+ },
+ "mix_test": {
+  "cats": {
+   "tn_both": 95,
+   "fp_persist": 1,
+   "tp_both": 6,
+   "gained_tp": 8,
+   "pos_miss_both": 12
+  },
+  "extras": {
+   "base": 0,
+   "group": 1
+  },
+  "wrong": {
+   "base": 0,
+   "group": 0
+  },
+  "group_tp_low": 13,
+  "group_tp_suppl": 13,
+  "group_fp_low": 1,
+  "group_fp_suppl": 0,
+  "fp": [
+   [
+    "subject_009_squat_bad_diagonal",
+    "17",
+    "fp_persist",
+    0.7010892919988947,
+    0.7010892919988947,
+    "低",
+    "direct",
+    false
+   ]
+  ],
+  "tp_gain": [
+   [
+    "subject_010_squat_bad_diagonal",
+    "12",
+    null,
+    0.9704120819567895,
+    "低",
+    "weak",
+    true
+   ],
+   [
+    "subject_010_squat_bad_diagonal",
+    "4",
+    null,
+    0.93598491485666,
+    "低",
+    "weak",
+    true
+   ],
+   [
+    "subject_010_squat_bad_diagonal",
+    "7",
+    0.6558406305439393,
+    0.8564734354820908,
+    "低",
+    "weak",
+    true
+   ],
+   [
+    "subject_024_squat_bad_diagonal",
+    "10",
+    null,
+    0.9477454337933994,
+    "低",
+    "weak",
+    true
+   ],
+   [
+    "subject_024_squat_bad_diagonal",
+    "11",
+    null,
+    0.9484991904782699,
+    "低",
+    "weak",
+    true
+   ],
+   [
+    "subject_024_squat_bad_diagonal",
+    "3",
+    null,
+    0.954893089827037,
+    "低",
+    "weak",
+    true
+   ],
+   [
+    "subject_024_squat_bad_diagonal",
+    "4",
+    null,
+    0.9312379976475608,
+    "低",
+    "weak",
+    true
+   ],
+   [
+    "subject_024_squat_bad_diagonal",
+    "7",
+    null,
+    0.8774105993148805,
+    "低",
+    "weak",
+    true
+   ]
+  ]
+ }
+}
