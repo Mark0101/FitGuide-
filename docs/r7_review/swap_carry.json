@@ -1,0 +1,224 @@
+{
+ "episodes": 19,
+ "box_height_frac": {
+  "min": 0.33268383145332336,
+  "median": 0.5988739132881165,
+  "max": 0.8932509422302246
+ },
+ "box_height_frac_ge_0.22": 437,
+ "frames": 437,
+ "splits": {
+  "val": {
+   "clips": 7,
+   "pairs": 26,
+   "arms": {
+    "strong_target_safe": {
+     "frames": 390,
+     "acc": 390,
+     "pairs": 26,
+     "any": 26,
+     "provisional": 0,
+     "first_acc_frame": 0,
+     "last_acc_frame": 14,
+     "state_locked": 390,
+     "acc_rate": 1.0,
+     "pairs_any_rate": 1.0
+    },
+    "strong_target_carry": {
+     "frames": 390,
+     "acc": 390,
+     "pairs": 26,
+     "any": 26,
+     "provisional": 0,
+     "first_acc_frame": 0,
+     "last_acc_frame": 14,
+     "state_locked": 390,
+     "acc_rate": 1.0,
+     "pairs_any_rate": 1.0
+    },
+    "strong_donor_safe": {
+     "frames": 390,
+     "acc": 81,
+     "pairs": 26,
+     "any": 7,
+     "provisional": 0,
+     "state_uncertain": 302,
+     "first_acc_frame": 4,
+     "last_acc_frame": 14,
+     "state_confirming": 7,
+     "state_locked": 81,
+     "acc_rate": 0.2077,
+     "pairs_any_rate": 0.2692
+    },
+    "strong_donor_carry": {
+     "frames": 390,
+     "acc": 81,
+     "pairs": 26,
+     "any": 7,
+     "provisional": 0,
+     "state_uncertain": 302,
+     "first_acc_frame": 4,
+     "last_acc_frame": 14,
+     "state_confirming": 7,
+     "state_locked": 81,
+     "acc_rate": 0.2077,
+     "pairs_any_rate": 0.2692
+    },
+    "weak_target_safe": {
+     "frames": 390,
+     "acc": 0,
+     "pairs": 26,
+     "any": 0,
+     "provisional": 0,
+     "state_missing": 390,
+     "acc_rate": 0.0,
+     "pairs_any_rate": 0.0
+    },
+    "weak_target_carry": {
+     "frames": 390,
+     "acc": 156,
+     "pairs": 26,
+     "any": 26,
+     "provisional": 156,
+     "first_acc_frame": 0,
+     "last_acc_frame": 5,
+     "state_locked": 156,
+     "state_missing": 234,
+     "acc_rate": 0.4,
+     "pairs_any_rate": 1.0
+    },
+    "weak_donor_safe": {
+     "frames": 390,
+     "acc": 0,
+     "pairs": 26,
+     "any": 0,
+     "provisional": 0,
+     "state_missing": 390,
+     "acc_rate": 0.0,
+     "pairs_any_rate": 0.0
+    },
+    "weak_donor_carry": {
+     "frames": 390,
+     "acc": 7,
+     "pairs": 26,
+     "any": 2,
+     "provisional": 7,
+     "state_missing": 383,
+     "first_acc_frame": 0,
+     "last_acc_frame": 3,
+     "state_locked": 7,
+     "acc_rate": 0.0179,
+     "pairs_any_rate": 0.0769
+    }
+   }
+  },
+  "test": {
+   "clips": 12,
+   "pairs": 56,
+   "arms": {
+    "strong_target_safe": {
+     "frames": 840,
+     "acc": 835,
+     "pairs": 56,
+     "any": 56,
+     "provisional": 0,
+     "first_acc_frame": 0,
+     "last_acc_frame": 14,
+     "state_locked": 835,
+     "state_missing": 5,
+     "acc_rate": 0.994,
+     "pairs_any_rate": 1.0
+    },
+    "strong_target_carry": {
+     "frames": 840,
+     "acc": 835,
+     "pairs": 56,
+     "any": 56,
+     "provisional": 0,
+     "first_acc_frame": 0,
+     "last_acc_frame": 14,
+     "state_locked": 835,
+     "state_missing": 5,
+     "acc_rate": 0.994,
+     "pairs_any_rate": 1.0
+    },
+    "strong_donor_safe": {
+     "frames": 840,
+     "acc": 116,
+     "pairs": 56,
+     "any": 11,
+     "provisional": 0,
+     "state_uncertain": 687,
+     "first_acc_frame": 8,
+     "last_acc_frame": 14,
+     "state_locked": 116,
+     "state_confirming": 13,
+     "state_missing": 24,
+     "acc_rate": 0.1381,
+     "pairs_any_rate": 0.1964
+    },
+    "strong_donor_carry": {
+     "frames": 840,
+     "acc": 116,
+     "pairs": 56,
+     "any": 11,
+     "provisional": 0,
+     "state_uncertain": 687,
+     "first_acc_frame": 8,
+     "last_acc_frame": 14,
+     "state_locked": 116,
+     "state_confirming": 13,
+     "state_missing": 24,
+     "acc_rate": 0.1381,
+     "pairs_any_rate": 0.1964
+    },
+    "weak_target_safe": {
+     "frames": 840,
+     "acc": 0,
+     "pairs": 56,
+     "any": 0,
+     "provisional": 0,
+     "state_missing": 840,
+     "acc_rate": 0.0,
+     "pairs_any_rate": 0.0
+    },
+    "weak_target_carry": {
+     "frames": 840,
+     "acc": 331,
+     "pairs": 56,
+     "any": 56,
+     "provisional": 331,
+     "first_acc_frame": 0,
+     "last_acc_frame": 5,
+     "state_locked": 331,
+     "state_missing": 509,
+     "acc_rate": 0.394,
+     "pairs_any_rate": 1.0
+    },
+    "weak_donor_safe": {
+     "frames": 840,
+     "acc": 0,
+     "pairs": 56,
+     "any": 0,
+     "provisional": 0,
+     "state_missing": 840,
+     "acc_rate": 0.0,
+     "pairs_any_rate": 0.0
+    },
+    "weak_donor_carry": {
+     "frames": 840,
+     "acc": 22,
+     "pairs": 56,
+     "any": 5,
+     "provisional": 22,
+     "state_missing": 818,
+     "first_acc_frame": 1,
+     "last_acc_frame": 1,
+     "state_locked": 22,
+     "acc_rate": 0.0262,
+     "pairs_any_rate": 0.0893
+    }
+   }
+  }
+ }
+}
