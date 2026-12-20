@@ -176,12 +176,18 @@ if os.environ.get("R6_ADAPT") == "1":
     _head = """import os
 _HMAX = [0.0]
 _HLAST = [0.0]
+_UNC = [0]
 def _gap(session, args):
     b = getattr(session, 'box', None)
     if b is not None:
         h = float(b[3] - b[1])
         _HLAST[0] = h
         if h > _HMAX[0]: _HMAX[0] = h
+    st = getattr(session, 'state', '')
+    _UNC[0] = 0 if st == 'locked' else _UNC[0] + 1
+    lim = int(os.environ.get('R6_ADAPT_UNC', '0'))
+    if lim and _UNC[0] > lim:
+        return 1 / 7.5
     if _HMAX[0] > 0 and 0 < _HLAST[0] < float(os.environ.get('R6_ADAPT_T', '.90')) * _HMAX[0]:
         return 1. / float(os.environ.get('R6_ADAPT_HZ', '15'))
     return 1 / 7.5
