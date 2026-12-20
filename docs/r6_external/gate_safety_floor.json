@@ -1,0 +1,50 @@
+{
+ "variant": "floor",
+ "eligible": 19,
+ "splits": {
+  "val": {
+   "clips": 7,
+   "control_frames": {
+    "acc": 105,
+    "acc_any": 7,
+    "frames": 105,
+    "state_locked": 105
+   },
+   "swap_frames": {
+    "frames": 390,
+    "state_uncertain": 266,
+    "state_confirming": 9,
+    "acc": 115,
+    "acc_any": 12,
+    "state_locked": 115
+   },
+   "donor_pairs": 26,
+   "donor_pairs_any_accept": 12,
+   "swap_accept_rate": 0.2949,
+   "control_accept_rate": 1.0
+  },
+  "test": {
+   "clips": 12,
+   "control_frames": {
+    "acc": 179,
+    "acc_any": 12,
+    "frames": 180,
+    "state_locked": 179,
+    "state_missing": 1
+   },
+   "swap_frames": {
+    "acc": 220,
+    "acc_any": 20,
+    "frames": 840,
+    "state_locked": 220,
+    "state_uncertain": 580,
+    "state_confirming": 16,
+    "state_missing": 24
+   },
+   "donor_pairs": 56,
+   "donor_pairs_any_accept": 20,
+   "swap_accept_rate": 0.2619,
+   "control_accept_rate": 0.9944
+  }
+ }
+}

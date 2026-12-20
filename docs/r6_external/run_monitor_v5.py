@@ -1,0 +1,259 @@
+# -*- coding: utf-8 -*-
+"""v5 = v4 (dedupe + seed rescue + optional sim floor + optional fps) + lock-state cause diagnostics when R6_DIAG=1."""
+import sys, runpy, os, types
+
+LIB = "C:/Users/L/Documents/Codex/2026-12-16/new-chat/work/libs"
+LAB = "C:/Users/L/WorkBuddy/2026-12-20-16-00-00/FitGuide-Squat-R6-Lab"
+sys.path.insert(0, LIB)
+sys.path.insert(0, LAB + "/focus")
+sys.path.insert(0, LAB + "/lock")
+
+import numpy as np
+import detector as _det
+import target as _tgt
+
+
+def _iou(a, b):
+    ix1 = max(a[0], b[0]); iy1 = max(a[1], b[1]); ix2 = min(a[2], b[2]); iy2 = min(a[3], b[3])
+    inter = max(0.0, ix2 - ix1) * max(0.0, iy2 - iy1)
+    ua = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter
+    return inter / ua if ua > 0 else 0.0
+
+
+def _containment(a, b):
+    ix1 = max(a[0], b[0]); iy1 = max(a[1], b[1]); ix2 = min(a[2], b[2]); iy2 = min(a[3], b[3])
+    inter = max(0.0, ix2 - ix1) * max(0.0, iy2 - iy1)
+    sa = max(1e-6, (a[2] - a[0]) * (a[3] - a[1])); sb = max(1e-6, (b[2] - b[0]) * (b[3] - b[1]))
+    return inter / min(sa, sb)
+
+
+def _same_person(a, b):
+    return _iou(a, b) > 0.5 or _containment(a, b) > 0.6
+
+
+def split2(det, h):
+    if len(det) == 0:
+        return np.empty((0, 4), "f"), np.empty((0, 5), "f")
+    order = np.argsort(-det[:, 4])
+    kept = []
+    for i in order:
+        s = float(det[i, 4]); box = det[i, :4]
+        if s > 0.40 and (box[3] - box[1]) > 0.22 * h:
+            if any(_same_person(box, k) for k in kept):
+                continue
+            kept.append(box)
+    if not kept:
+        for i in order:
+            s = float(det[i, 4]); box = det[i, :4]
+            if s >= 0.28 and (box[3] - box[1]) > 0.22 * h:
+                kept.append(box)
+                break
+    strong = np.asarray(kept, dtype="f").reshape(-1, 4)
+    weak = np.asarray([det[i] for i in order if float(det[i, 4]) <= 0.40], dtype="f").reshape(-1, 5)
+    return strong, weak
+
+
+def point_seed2(boxes, point):
+    p = np.asarray(point, dtype=float)
+    if p.shape != (2,) or not np.isfinite(p).all() or len(boxes) == 0:
+        return None
+    keep = [i for i in range(len(boxes)) if (boxes[i][0] <= p[0] <= boxes[i][2]) and (boxes[i][1] <= p[1] <= boxes[i][3])]
+    if not keep:
+        return None
+    clusters = []
+    for idx in keep:
+        placed = False
+        for cl in clusters:
+            if any(_same_person(boxes[idx], boxes[j]) for j in cl):
+                cl.append(idx); placed = True; break
+        if not placed:
+            clusters.append([idx])
+    if len(clusters) != 1:
+        return None
+    cl = clusters[0]
+    return int(max(cl, key=lambda j: (boxes[j][2] - boxes[j][0]) * (boxes[j][3] - boxes[j][1])))
+
+
+_det.split = split2
+_tgt.point_seed = point_seed2
+
+if os.environ.get("R6_GATE") == "1":
+    # posture-tolerant appearance gate: judge by the 30-frame trusted set, keep anchor as hard cap
+    import station as _st_mod
+    _gsrc = open(LAB + "/lock/station.py", encoding="utf-8").read()
+    _old = "        if min(look,short)>(.43 if lost else .62) or look>.74:return self.pause('uncertain')"
+    assert _old in _gsrc
+    _new = ("        gate=self.similarity(c[j]) if hasattr(self,'trusted') else 1.-look\n"
+            "        if gate<(.57 if lost else .66) or look>.74:return self.pause('uncertain')")
+    _gsrc = _gsrc.replace(_old, _new)
+    _ns = {"__file__": LAB + "/lock/station.py", "__name__": "station_patched"}
+    exec(compile(_gsrc, LAB + "/lock/station.py", "exec"), _ns)
+    _st_mod.Station.step = _ns["Station"].step
+    sys.stderr.write("[gate] Station.step patched=%s\n" % ("gate=self.similarity" in _gsrc))
+
+
+def _knee_angle(pose):
+    def ang(a, b, c):
+        ar = 848. / 478.
+        v1 = np.array([(a[0] - b[0]) * ar, a[1] - b[1]]); v2 = np.array([(c[0] - b[0]) * ar, c[1] - b[1]])
+        n = np.linalg.norm(v1) * np.linalg.norm(v2)
+        if n < 1e-6: return None
+        return float(np.degrees(np.arccos(np.clip(v1 @ v2 / n, -1, 1))))
+    ks = []
+    for h, k, a in ((11, 13, 15), (12, 14, 16)):
+        if pose[h, 2] >= .25 and pose[k, 2] >= .25 and pose[a, 2] >= .25:
+            v = ang(pose[h], pose[k], pose[a])
+            if v is not None: ks.append(v)
+    return min(ks) if ks else None
+
+if os.environ.get("R6_GATE") in ("2", "3"):
+    # v6 candidate: trusted-set appearance gate + squat-context tolerance (no global floor relaxation)
+    import station as _st_mod
+    import verified as _ver_mod
+    _gsrc = open(LAB + "/lock/station.py", encoding="utf-8").read()
+    _old = "        if min(look,short)>(.43 if lost else .62) or look>.74:return self.pause('uncertain')"
+    assert _old in _gsrc
+    _gsrc = _gsrc.replace(_old, "        if look>.80:return self.pause('uncertain')")
+    _ns = {"__file__": LAB + "/lock/station.py", "__name__": "station_patched"}
+    exec(compile(_gsrc, LAB + "/lock/station.py", "exec"), _ns)
+    _st_mod.Station.step = _ns["Station"].step
+    _feet = _st_mod.feet
+    _dbg = os.environ.get("R6_DBG") == "1"
+
+    def _ctx_step(self, t, b, c, valid, poses):
+        if self.quarantine and self.state not in ('expired','unselected','confirming'):
+            self.state = 'uncertain'
+        mismatch = False
+        hmax = max(getattr(self, '_h_max', 0.0), self.height)
+        self._h_max = hmax
+
+        def allowed(j):
+            nonlocal mismatch
+            if not valid(j):
+                return False
+            sim = self.similarity(c[j])
+            if sim >= 0.66:
+                mismatch = False; return True
+            h = float(b[j][3] - b[j][1])
+            knee = _knee_angle(poses[j])
+            in_squat = (knee is not None and knee < 132.) if os.environ.get("R6_GATE") == "3" else (h < .82 * hmax)
+            if in_squat and sim >= 0.40 and len(b) == 1:
+                foot = _feet(poses[j])
+                if foot is not None and float(np.linalg.norm(foot - self.position)) / self.height < .06:
+                    mismatch = False; return True
+            if _dbg:
+                sys.stderr.write("[allowed-reject] t=%.2f sim=%.3f h=%.0f hmax=%.0f nb=%d\n" % (t, sim, h, hmax, len(b)))
+            mismatch = True; return False
+
+        j = _st_mod.Station.step(self, t, b, c, allowed, poses)
+        if self.state == 'expired':
+            self.trusted.clear()
+        elif j >= 0:
+            self.trusted.append(c[j].copy())
+            self.quarantine = False
+            self._h_max = max(float(b[j][3] - b[j][1]), getattr(self, '_h_max', 0.0))
+        elif mismatch or self.state in ('ambiguous','uncertain'):
+            self.quarantine = True
+            self.pause('uncertain' if mismatch else self.state)
+        return j
+
+    _ver_mod.VerifiedStation.step = _ctx_step
+
+_FLOOR = os.environ.get("R6_SIM_FLOOR")
+if _FLOOR:
+    import verified as _ver
+    _floor = float(_FLOOR)
+    _orig_sim = _ver.VerifiedStation.similarity
+
+    def _sim2(self, c):
+        return min(1.0, float(_orig_sim(self, c)) * (0.66 / _floor))
+
+    _ver.VerifiedStation.similarity = _sim2
+
+if os.environ.get("R6_ADAPT") == "1":
+    # adaptive densification: sample at 15 Hz only while the target is locked and crouching (box much shorter than standing)
+    _src = open(LAB + "/lock/live.py", encoding="utf-8").read()
+    _head = """import os
+_HMAX = [0.0]
+_HLAST = [0.0]
+def _gap(session, args):
+    b = getattr(session, 'box', None)
+    if b is not None:
+        h = float(b[3] - b[1])
+        _HLAST[0] = h
+        if h > _HMAX[0]: _HMAX[0] = h
+    if _HMAX[0] > 0 and 0 < _HLAST[0] < float(os.environ.get('R6_ADAPT_T', '.90')) * _HMAX[0]:
+        return 1 / 15.
+    return 1 / 7.5
+"""
+    _src = _src.replace('from runtime import TargetSession,load,cv2,np,ROOT', 'from runtime import TargetSession,load,cv2,np,ROOT\n' + _head)
+    _src = _src.replace("if point is not None:target=t+1/7.5", "if point is not None:target=t+_gap(session,args)")
+    _src = _src.replace("elif live and t>=target+1/7.5:target=t+1/7.5", "elif live and t>=target+_gap(session,args):target=t+_gap(session,args)")
+    _src = _src.replace("else:target+=1/7.5", "else:target+=_gap(session,args)")
+    assert "_gap(session,args)" in _src and _src.count("_gap(session,args)") >= 4
+    _mod = types.ModuleType("live")
+    _mod.__file__ = LAB + "/lock/live.py"
+    exec(compile(_src, _mod.__file__, "exec"), _mod.__dict__)
+    sys.modules["live"] = _mod
+
+_FPS = os.environ.get("R6_FPS")
+if _FPS and float(_FPS) != 7.5:
+    _src = open(LAB + "/lock/live.py", encoding="utf-8").read()
+    _src = _src.replace("1/7.5", "1/" + str(float(_FPS)))
+    _mod = types.ModuleType("live")
+    _mod.__file__ = LAB + "/lock/live.py"
+    exec(compile(_src, _mod.__file__, "exec"), _mod.__dict__)
+    sys.modules["live"] = _mod
+
+if os.environ.get("R6_DIAG") == "1":
+    import station as _st
+    import verified as _ver
+    _DIAG = open(os.environ.get("R6_DIAG_OUT", LAB + "/../diag_lock.jsonl"), "w", encoding="utf-8")
+
+    _diag_orig = _ver.VerifiedStation.step
+
+    def _diag_step(self, t, b, c, valid, poses):
+            if getattr(self, "trusted", None) is None:
+                return _diag_orig(self, t, b, c, valid, poses)
+            detail = {}
+            # ---- replicate Station.step decision points, recording the cause ----
+            if self.state in ('expired', 'unselected'):
+                return _diag_orig(self, t, b, c, valid, poses)
+            dt = t - self.time
+            h = self.height
+            dx = np.abs(_st.center(b)[:, 0] - self.position[0]) / h if len(b) else np.array([])
+            ref = self.initial_bottom if self.align_bottom else self.position[1]
+            dy = np.abs(b[:, 3] - ref) / h if len(b) else np.array([])
+            zone = np.flatnonzero((dx < .30) & (dy < .23)) if len(b) else np.array([])
+            detail.update(n_boxes=int(len(b)), n_zone=int(len(zone)), dt=round(float(dt), 3))
+            if len(b) and len(zone) != 1:
+                detail['boxes'] = [[round(float(x), 1) for x in bb] for bb in b]
+                detail['zone'] = [int(z) for z in zone]
+            if len(zone) == 1:
+                j = int(zone[0])
+                if valid(j):
+                    pose = poses[j]
+                    foot = _st.feet(pose)
+                    detail['foot_dist'] = None if foot is None else round(float(np.linalg.norm(foot - self.position) / h), 3)
+                    sim = self.similarity(c[j])
+                    detail['sim_eff'] = round(float(sim), 3)
+                    detail['sim_raw'] = round(float(np.max(np.asarray(self.trusted) @ c[j]) / 2.), 3)
+                    detail['look'] = round(1 - float(c[j] @ self.anchor) / 2, 3)
+                    detail['short'] = round(1 - float(c[j] @ self.memory) / 2, 3)
+                    detail['lost'] = bool(dt > .31 or _st.overlap(self.box, b)[j] < .18 or self.state in ('uncertain', 'ambiguous', 'confirming'))
+                else:
+                    detail['valid'] = False
+            j = _diag_orig(self, t, b, c, valid, poses)
+            if j < 0:
+                detail['t'] = round(float(t), 3)
+                detail['reason'] = self.state
+                detail['quarantine'] = bool(getattr(self, 'quarantine', False))
+                _DIAG.write(__import__('json').dumps(detail) + "\n")
+                _DIAG.flush()
+            return j
+
+    _ver.VerifiedStation.step = _diag_step
+
+video, view, px, py, report = sys.argv[1:6]
+sys.argv = ["monitor.py", "--video", video, "--view", view, "--point", px, py, "--report", report]
+runpy.run_path(LAB + "/focus/monitor.py", run_name="__main__")

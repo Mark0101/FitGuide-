@@ -1,0 +1,50 @@
+{
+ "variant": "gate+floor",
+ "eligible": 19,
+ "splits": {
+  "val": {
+   "clips": 7,
+   "control_frames": {
+    "acc": 105,
+    "acc_any": 7,
+    "frames": 105,
+    "state_locked": 105
+   },
+   "swap_frames": {
+    "frames": 390,
+    "state_uncertain": 204,
+    "state_confirming": 11,
+    "acc": 175,
+    "acc_any": 15,
+    "state_locked": 175
+   },
+   "donor_pairs": 26,
+   "donor_pairs_any_accept": 15,
+   "swap_accept_rate": 0.4487,
+   "control_accept_rate": 1.0
+  },
+  "test": {
+   "clips": 12,
+   "control_frames": {
+    "acc": 179,
+    "acc_any": 12,
+    "frames": 180,
+    "state_locked": 179,
+    "state_missing": 1
+   },
+   "swap_frames": {
+    "acc": 309,
+    "acc_any": 28,
+    "frames": 840,
+    "state_locked": 309,
+    "state_uncertain": 480,
+    "state_confirming": 27,
+    "state_missing": 24
+   },
+   "donor_pairs": 56,
+   "donor_pairs_any_accept": 28,
+   "swap_accept_rate": 0.3679,
+   "control_accept_rate": 0.9944
+  }
+ }
+}

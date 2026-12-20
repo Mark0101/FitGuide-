@@ -1,0 +1,50 @@
+{
+ "variant": "knee",
+ "eligible": 19,
+ "splits": {
+  "val": {
+   "clips": 7,
+   "control_frames": {
+    "acc": 105,
+    "acc_any": 7,
+    "frames": 105,
+    "state_locked": 105
+   },
+   "swap_frames": {
+    "acc": 314,
+    "acc_any": 24,
+    "frames": 390,
+    "state_locked": 314,
+    "state_uncertain": 66,
+    "state_confirming": 10
+   },
+   "donor_pairs": 26,
+   "donor_pairs_any_accept": 24,
+   "swap_accept_rate": 0.8051,
+   "control_accept_rate": 1.0
+  },
+  "test": {
+   "clips": 12,
+   "control_frames": {
+    "acc": 179,
+    "acc_any": 12,
+    "frames": 180,
+    "state_locked": 179,
+    "state_missing": 1
+   },
+   "swap_frames": {
+    "acc": 499,
+    "acc_any": 41,
+    "frames": 840,
+    "state_locked": 499,
+    "state_uncertain": 294,
+    "state_missing": 24,
+    "state_confirming": 23
+   },
+   "donor_pairs": 56,
+   "donor_pairs_any_accept": 41,
+   "swap_accept_rate": 0.594,
+   "control_accept_rate": 0.9944
+  }
+ }
+}

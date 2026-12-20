@@ -7,7 +7,10 @@ VIDDIR = "C:/Users/L/WorkBuddy/2026-11-27-22-20-46/_gitpush/_data_calib/videos_s
 CLIPS = {"subject_026_squat_good_diagonal": (0.49, 0.52), "subject_026_squat_bad_diagonal": (0.436, 0.696)}
 os.makedirs(HERE + "/ext/internal_reg", exist_ok=True)
 env3 = dict(os.environ); env3["R6_SIM_FLOOR"] = "0.55"
-for tag, runner, env in [("v0", "/run_monitor.py", None), ("v2", "/run_monitor_v2.py", None), ("v3", "/run_monitor_v2.py", env3)]:
+env8 = dict(os.environ); env8["R6_GATE"] = "1"; env8["R6_ADAPT"] = "1"
+ONLY = os.environ.get("R6_ONLY")
+for tag, runner, env in [("v0", "/run_monitor.py", None), ("v2", "/run_monitor_v2.py", None), ("v3", "/run_monitor_v2.py", env3), ("v8", "/run_monitor_v5.py", env8)]:
+    if ONLY and tag != ONLY: continue
     for clip, (px, py) in CLIPS.items():
         rep = HERE + "/ext/internal_reg/%s_%s.json" % (tag, clip)
         if os.path.exists(rep): os.remove(rep)

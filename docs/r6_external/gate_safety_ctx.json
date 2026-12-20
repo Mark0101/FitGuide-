@@ -1,0 +1,50 @@
+{
+ "variant": "ctx",
+ "eligible": 19,
+ "splits": {
+  "val": {
+   "clips": 7,
+   "control_frames": {
+    "acc": 105,
+    "acc_any": 7,
+    "frames": 105,
+    "state_locked": 105
+   },
+   "swap_frames": {
+    "acc": 270,
+    "acc_any": 22,
+    "frames": 390,
+    "state_locked": 270,
+    "state_uncertain": 106,
+    "state_confirming": 14
+   },
+   "donor_pairs": 26,
+   "donor_pairs_any_accept": 22,
+   "swap_accept_rate": 0.6923,
+   "control_accept_rate": 1.0
+  },
+  "test": {
+   "clips": 12,
+   "control_frames": {
+    "acc": 179,
+    "acc_any": 12,
+    "frames": 180,
+    "state_locked": 179,
+    "state_missing": 1
+   },
+   "swap_frames": {
+    "frames": 840,
+    "state_uncertain": 414,
+    "state_confirming": 24,
+    "acc": 378,
+    "acc_any": 34,
+    "state_locked": 378,
+    "state_missing": 24
+   },
+   "donor_pairs": 56,
+   "donor_pairs_any_accept": 34,
+   "swap_accept_rate": 0.45,
+   "control_accept_rate": 0.9944
+  }
+ }
+}
