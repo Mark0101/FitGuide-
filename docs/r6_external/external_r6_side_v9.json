@@ -1,0 +1,5876 @@
+{
+ "side_person1": {
+  "events": [
+   {
+    "bottom_s": 2.200146676445096,
+    "emitted_s": 2.6668444562970866,
+    "quality": 0.5291852367420992,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.8700258821599344,
+      "threshold": 0.75,
+      "hit": true,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999712694106956,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 2.200146676445096,
+    "emitted_s": 2.6668444562970866,
+    "quality": 0.5547851961519983,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.010928379029209016,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999712694106956,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 2.000133342222815,
+    "emitted_s": 3.6002400160010666,
+    "shadow_only": true,
+    "invalid_score": 0.6082276709230168,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "低",
+    "squat_support": 0.9999624191474521,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 5.800386692446163,
+    "emitted_s": 6.33375558370558,
+    "quality": 0.5104602140684923,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.22502259802460928,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "低",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9997097883002424,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 5.800386692446163,
+    "emitted_s": 6.33375558370558,
+    "quality": 0.5454555407166481,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.011538402768555807,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "低"
+     }
+    },
+    "squat_support": 0.9997097883002424,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 5.86705780385359,
+    "emitted_s": 7.467164477631842,
+    "shadow_only": true,
+    "invalid_score": 0.8292517804823648,
+    "threshold": 0.6644090193386708,
+    "flag": true,
+    "confidence": "中",
+    "squat_support": 0.9995762983005592,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.267284485632375,
+    "emitted_s": 10.000666711114073,
+    "quality": 0.6385638390978178,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.9256992949521154,
+      "threshold": 0.75,
+      "hit": true,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999234909028394,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.267284485632375,
+    "emitted_s": 10.000666711114073,
+    "quality": 0.5741909121473631,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.01894889433698869,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999234909028394,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.267284485632375,
+    "emitted_s": 10.867391159410626,
+    "shadow_only": true,
+    "invalid_score": 0.4761892804356402,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999234909028394,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 12.600840056003733,
+    "emitted_s": 13.267551170078004,
+    "quality": 0.5257679266896512,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.8931532502344812,
+      "threshold": 0.75,
+      "hit": true,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999196424335058,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 12.600840056003733,
+    "emitted_s": 13.267551170078004,
+    "quality": 0.5402078781690862,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.010875888363747234,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999196424335058,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 12.534168944596306,
+    "emitted_s": 14.134275618374557,
+    "shadow_only": true,
+    "invalid_score": 0.5561146080388459,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999287187896493,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 15.534368957930528,
+    "emitted_s": 16.2010800720048,
+    "quality": 0.6470105754170152,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.9303597044252905,
+      "threshold": 0.75,
+      "hit": true,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999586022749951,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 15.534368957930528,
+    "emitted_s": 16.2010800720048,
+    "quality": 0.5969727482232783,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.015043215281914891,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999586022749951,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 15.667711180745382,
+    "emitted_s": 17.267817854523635,
+    "shadow_only": true,
+    "invalid_score": 0.43770668054998696,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.999945805529469,
+    "accept_squat": true,
+    "source": "direct"
+   }
+  ],
+  "summary": {
+   "samples": 250,
+   "seconds": 11.810532300005434,
+   "processed_hz": 21.16754720698617,
+   "compute_ms_p50_p95": [
+    45.10344999289373,
+    50.040159998025025
+   ],
+   "manual_selections": 1,
+   "status_counts": {
+    "locked": 243,
+    "uncertain": 1,
+    "confirming": 2,
+    "missing": 4
+   },
+   "events": {
+    "shallow_depth_events": 5,
+    "shallow_depth_alerts": 4,
+    "forward_lean_events": 5,
+    "forward_lean_alerts": 0,
+    "whole_squat": 5
+   },
+   "short_only": false,
+   "station": true,
+   "stance": false,
+   "guard": "history",
+   "manual_return": false,
+   "review": {
+    "extra_flags": 1,
+    "additional_pose_calls": 4,
+    "accepted_supplements": 4,
+    "counts": {
+     "shallow_depth": 1
+    },
+    "live_alerts_from_review": 0
+   }
+  },
+  "rc": 0,
+  "wall_s": 12.9,
+  "stderr_tail": "[gate] Station.step patched=True\n"
+ },
+ "side_person2": {
+  "events": [
+   {
+    "bottom_s": 1.7333333333333334,
+    "emitted_s": 2.1333333333333333,
+    "quality": 0.6617555973120033,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.6721106589037172,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "低",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999533403826264,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 1.7333333333333334,
+    "emitted_s": 2.1333333333333333,
+    "quality": 0.6571500482968986,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.20086108787989446,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999533403826264,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 1.7333333333333334,
+    "emitted_s": 3.2666666666666666,
+    "shadow_only": true,
+    "invalid_score": 0.9493544645551624,
+    "threshold": 0.6644090193386708,
+    "flag": true,
+    "confidence": "中",
+    "squat_support": 0.9999533403826264,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 3.8666666666666667,
+    "emitted_s": 4.2,
+    "quality": 0.6107034263014793,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.591882734864191,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9997393165262894,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 3.8666666666666667,
+    "emitted_s": 4.2,
+    "quality": 0.6120575368404388,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.18495350741894978,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9997393165262894,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 3.8666666666666667,
+    "emitted_s": 5.2,
+    "shadow_only": true,
+    "invalid_score": 0.9451595220047807,
+    "threshold": 0.6644090193386708,
+    "flag": true,
+    "confidence": "中",
+    "squat_support": 0.9997393165262894,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 5.8,
+    "emitted_s": 6.266666666666667,
+    "quality": 0.5995621631542841,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.6532033903173375,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999008880566151,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 5.8,
+    "emitted_s": 6.266666666666667,
+    "quality": 0.5966546945273876,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.11565662719234325,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999008880566151,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 5.8,
+    "emitted_s": 7.2,
+    "shadow_only": true,
+    "invalid_score": 0.9667982606603654,
+    "threshold": 0.6644090193386708,
+    "flag": true,
+    "confidence": "中",
+    "squat_support": 0.9999008880566151,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.866666666666666,
+    "emitted_s": 8.133333333333333,
+    "quality": 0.5916086733341217,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.6692460315711668,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9996335978981764,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.866666666666666,
+    "emitted_s": 8.133333333333333,
+    "quality": 0.5892554215259023,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.20565865373507086,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9996335978981764,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.866666666666666,
+    "emitted_s": 9.133333333333333,
+    "shadow_only": true,
+    "invalid_score": 0.9686117192672864,
+    "threshold": 0.6644090193386708,
+    "flag": true,
+    "confidence": "中",
+    "squat_support": 0.9996335978981764,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.666666666666666,
+    "emitted_s": 10.0,
+    "quality": 0.6370555868579282,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.7257000789329883,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "低",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9997394560295495,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.666666666666666,
+    "emitted_s": 10.0,
+    "quality": 0.6055217554999722,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.2618033160434781,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9997394560295495,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.666666666666666,
+    "emitted_s": 10.866666666666667,
+    "shadow_only": true,
+    "invalid_score": 0.8887118670979891,
+    "threshold": 0.6644090193386708,
+    "flag": true,
+    "confidence": "中",
+    "squat_support": 0.9997394560295495,
+    "accept_squat": true,
+    "source": "direct"
+   }
+  ],
+  "summary": {
+   "samples": 114,
+   "seconds": 5.394282400011434,
+   "processed_hz": 21.133487560784424,
+   "compute_ms_p50_p95": [
+    45.16074999264674,
+    47.9732149913616
+   ],
+   "manual_selections": 1,
+   "status_counts": {
+    "locked": 114
+   },
+   "events": {
+    "shallow_depth_events": 5,
+    "shallow_depth_alerts": 0,
+    "forward_lean_events": 5,
+    "forward_lean_alerts": 0,
+    "whole_squat": 5
+   },
+   "short_only": false,
+   "station": true,
+   "stance": false,
+   "guard": "history",
+   "manual_return": false,
+   "review": {
+    "extra_flags": 0,
+    "additional_pose_calls": 0,
+    "accepted_supplements": 0,
+    "counts": {},
+    "live_alerts_from_review": 0
+   }
+  },
+  "rc": 0,
+  "wall_s": 6.1,
+  "stderr_tail": "[gate] Station.step patched=True\n"
+ },
+ "side_person3": {
+  "events": [
+   {
+    "bottom_s": 2.4,
+    "emitted_s": 2.7333333333333334,
+    "quality": 0.6910741950074831,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.8343692985505231,
+      "threshold": 0.75,
+      "hit": true,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9985717585421315,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 2.4,
+    "emitted_s": 2.7333333333333334,
+    "quality": 0.6912086978554726,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.254125088181065,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9985717585421315,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 2.4,
+    "emitted_s": 4.066666666666666,
+    "shadow_only": true,
+    "invalid_score": 0.6823255749459481,
+    "threshold": 0.6644090193386708,
+    "flag": true,
+    "confidence": "低",
+    "squat_support": 0.9985717585421315,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 5.0,
+    "emitted_s": 5.533333333333333,
+    "quality": 0.5948216156827079,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.8421458090812427,
+      "threshold": 0.75,
+      "hit": true,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9989545842808872,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 5.0,
+    "emitted_s": 5.533333333333333,
+    "quality": 0.6643920408354865,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.19123097782764442,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9989545842808872,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 5.066666666666666,
+    "emitted_s": 6.733333333333333,
+    "shadow_only": true,
+    "invalid_score": 0.7745502059352444,
+    "threshold": 0.6644090193386708,
+    "flag": true,
+    "confidence": "中",
+    "squat_support": 0.9980295470795737,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.866666666666666,
+    "emitted_s": 8.2,
+    "quality": 0.6187033901611964,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.6855803638508315,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "低",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9992164637550779,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.866666666666666,
+    "emitted_s": 8.2,
+    "quality": 0.6542471001545588,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.14338565413736007,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9992164637550779,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.866666666666666,
+    "emitted_s": 9.333333333333334,
+    "shadow_only": true,
+    "invalid_score": 0.6785718904620013,
+    "threshold": 0.6644090193386708,
+    "flag": true,
+    "confidence": "低",
+    "squat_support": 0.9992164637550779,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 10.266666666666667,
+    "emitted_s": 10.6,
+    "quality": 0.6184917191664377,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.6804638087983452,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "低",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9990386606589057,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 10.266666666666667,
+    "emitted_s": 10.6,
+    "quality": 0.6481385032335917,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.1504796799897146,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9990386606589057,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 10.266666666666667,
+    "emitted_s": 11.866666666666667,
+    "shadow_only": true,
+    "invalid_score": 0.46318155557223817,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9990386606589057,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 12.6,
+    "emitted_s": 13.0,
+    "quality": 0.654391603966554,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.7757542085253277,
+      "threshold": 0.75,
+      "hit": true,
+      "confidence": "低",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9992644646576236,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 12.6,
+    "emitted_s": 13.0,
+    "quality": 0.6521010225017866,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.19339906210577207,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9992644646576236,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 12.666666666666666,
+    "emitted_s": 13.733333333333333,
+    "shadow_only": true,
+    "invalid_score": 0.520360127671711,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9991628370212133,
+    "accept_squat": true,
+    "source": "direct"
+   }
+  ],
+  "summary": {
+   "samples": 171,
+   "seconds": 9.150400600003195,
+   "processed_hz": 18.687706415819683,
+   "compute_ms_p50_p95": [
+    49.281300001894124,
+    66.15735000377754
+   ],
+   "manual_selections": 1,
+   "status_counts": {
+    "locked": 171
+   },
+   "events": {
+    "shallow_depth_events": 5,
+    "shallow_depth_alerts": 3,
+    "forward_lean_events": 5,
+    "forward_lean_alerts": 0,
+    "whole_squat": 5
+   },
+   "short_only": false,
+   "station": true,
+   "stance": false,
+   "guard": "history",
+   "manual_return": false,
+   "review": {
+    "extra_flags": 0,
+    "additional_pose_calls": 0,
+    "accepted_supplements": 0,
+    "counts": {},
+    "live_alerts_from_review": 0
+   }
+  },
+  "rc": 0,
+  "wall_s": 10.2,
+  "stderr_tail": "[gate] Station.step patched=True\n"
+ },
+ "side_person4": {
+  "events": [
+   {
+    "bottom_s": 2.0,
+    "emitted_s": 2.3333333333333335,
+    "quality": 0.6740736116965612,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.34976380933792456,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999301219922166,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 2.0,
+    "emitted_s": 2.3333333333333335,
+    "quality": 0.6702871885564592,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.2803018742046989,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999301219922166,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 2.0,
+    "emitted_s": 3.6,
+    "shadow_only": true,
+    "invalid_score": 0.31123446080642697,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999301219922166,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.666666666666667,
+    "emitted_s": 5.0,
+    "quality": 0.6602257216970125,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.3968831565920282,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9998810857642003,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.666666666666667,
+    "emitted_s": 5.0,
+    "quality": 0.6723528661661677,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.32227396457807833,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9998810857642003,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.666666666666667,
+    "emitted_s": 6.133333333333334,
+    "shadow_only": true,
+    "invalid_score": 0.3958812297183197,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9998810857642003,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.0,
+    "emitted_s": 7.333333333333333,
+    "quality": 0.6574559869037734,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.37001272906218385,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9998346895033019,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.0,
+    "emitted_s": 7.333333333333333,
+    "quality": 0.6650559844242202,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.30898789625108264,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9998346895033019,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.0,
+    "emitted_s": 8.666666666666666,
+    "shadow_only": true,
+    "invalid_score": 0.4050992263666037,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9998346895033019,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.8,
+    "emitted_s": 10.2,
+    "quality": 0.6519517004489899,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.44231334773311065,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9997580091111317,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.8,
+    "emitted_s": 10.2,
+    "quality": 0.6579684966968166,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.3330717271379545,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9997580091111317,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.8,
+    "emitted_s": 11.4,
+    "shadow_only": true,
+    "invalid_score": 0.4952994729104717,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9997580091111317,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 12.666666666666666,
+    "emitted_s": 13.0,
+    "quality": 0.644227403137419,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.4291321046979936,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9998363016565284,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 12.666666666666666,
+    "emitted_s": 13.0,
+    "quality": 0.6600680384371016,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.3017660169709866,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9998363016565284,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 12.6,
+    "emitted_s": 14.2,
+    "shadow_only": true,
+    "invalid_score": 0.38516009936565554,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9998410040898272,
+    "accept_squat": true,
+    "source": "direct"
+   }
+  ],
+  "summary": {
+   "samples": 169,
+   "seconds": 9.361672300001374,
+   "processed_hz": 18.05233024445592,
+   "compute_ms_p50_p95": [
+    44.25959999207407,
+    79.60711999621708
+   ],
+   "manual_selections": 1,
+   "status_counts": {
+    "locked": 169
+   },
+   "events": {
+    "shallow_depth_events": 5,
+    "shallow_depth_alerts": 0,
+    "forward_lean_events": 5,
+    "forward_lean_alerts": 0,
+    "whole_squat": 5
+   },
+   "short_only": false,
+   "station": true,
+   "stance": false,
+   "guard": "history",
+   "manual_return": false,
+   "review": {
+    "extra_flags": 0,
+    "additional_pose_calls": 0,
+    "accepted_supplements": 0,
+    "counts": {},
+    "live_alerts_from_review": 0
+   }
+  },
+  "rc": 0,
+  "wall_s": 10.1,
+  "stderr_tail": "[gate] Station.step patched=True\n"
+ },
+ "side_person5": {
+  "events": [
+   {
+    "bottom_s": 2.533333333333333,
+    "emitted_s": 2.8666666666666667,
+    "quality": 0.5419389754533768,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.32782933836427947,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9998906060387286,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 2.533333333333333,
+    "emitted_s": 2.8666666666666667,
+    "quality": 0.5419244828323523,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.16901508133340704,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9998906060387286,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 2.466666666666667,
+    "emitted_s": 4.133333333333334,
+    "shadow_only": true,
+    "invalid_score": 0.6082647890454213,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "低",
+    "squat_support": 0.9999510187220836,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 5.466666666666667,
+    "emitted_s": 5.8,
+    "quality": 0.5427825426061949,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.2415889623135759,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999851822945511,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 5.466666666666667,
+    "emitted_s": 5.8,
+    "quality": 0.5403596154517598,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.09035221446022382,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999851822945511,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 5.466666666666667,
+    "emitted_s": 7.066666666666666,
+    "shadow_only": true,
+    "invalid_score": 0.3099473815999051,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999851822945511,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 8.466666666666667,
+    "emitted_s": 8.933333333333334,
+    "quality": 0.5383202162053851,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.19963493431535842,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999777212371181,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 8.466666666666667,
+    "emitted_s": 8.933333333333334,
+    "quality": 0.5426548164751794,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.0932757723853084,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999777212371181,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 8.466666666666667,
+    "emitted_s": 10.066666666666666,
+    "shadow_only": true,
+    "invalid_score": 0.3265733392643589,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999777212371181,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 11.333333333333334,
+    "emitted_s": 11.6,
+    "quality": 0.5501105810536279,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.17636968609699033,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9998828071253831,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 11.333333333333334,
+    "emitted_s": 11.6,
+    "quality": 0.5479996411336793,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.12965712494597123,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9998828071253831,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 11.266666666666667,
+    "emitted_s": 12.866666666666667,
+    "shadow_only": true,
+    "invalid_score": 0.43835514322205416,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9998646794283904,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 14.066666666666666,
+    "emitted_s": 14.466666666666667,
+    "quality": 0.5332905600468317,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.25209841468998967,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999555018022165,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 14.066666666666666,
+    "emitted_s": 14.466666666666667,
+    "quality": 0.5412261146638129,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.12038489876290316,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999555018022165,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 14.066666666666666,
+    "emitted_s": 15.133333333333333,
+    "shadow_only": true,
+    "invalid_score": 0.3911178003587174,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999555018022165,
+    "accept_squat": true,
+    "source": "direct"
+   }
+  ],
+  "summary": {
+   "samples": 210,
+   "seconds": 12.120717899990268,
+   "processed_hz": 17.32570642537342,
+   "compute_ms_p50_p95": [
+    44.218349998118356,
+    80.76945500433794
+   ],
+   "manual_selections": 1,
+   "status_counts": {
+    "locked": 210
+   },
+   "events": {
+    "shallow_depth_events": 5,
+    "shallow_depth_alerts": 0,
+    "forward_lean_events": 5,
+    "forward_lean_alerts": 0,
+    "whole_squat": 5
+   },
+   "short_only": false,
+   "station": true,
+   "stance": false,
+   "guard": "history",
+   "manual_return": false,
+   "review": {
+    "extra_flags": 0,
+    "additional_pose_calls": 0,
+    "accepted_supplements": 0,
+    "counts": {},
+    "live_alerts_from_review": 0
+   }
+  },
+  "rc": 0,
+  "wall_s": 13.2,
+  "stderr_tail": "[gate] Station.step patched=True\n"
+ },
+ "side_person6": {
+  "events": [
+   {
+    "bottom_s": 2.6,
+    "emitted_s": 3.2,
+    "quality": 0.6213399148980776,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.13634516594036822,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9998907124313307,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 2.6,
+    "emitted_s": 3.2,
+    "quality": 0.6263365770379702,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.3505948894539524,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9998907124313307,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 2.6666666666666665,
+    "emitted_s": 4.266666666666667,
+    "shadow_only": true,
+    "invalid_score": 0.8567338851046788,
+    "threshold": 0.6644090193386708,
+    "flag": true,
+    "confidence": "中",
+    "squat_support": 0.9999030683942864,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.533333333333333,
+    "emitted_s": 7.266666666666667,
+    "quality": 0.6302880284686884,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.6590483182971107,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.999915378294514,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.533333333333333,
+    "emitted_s": 7.266666666666667,
+    "quality": 0.6288962248298857,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.34753484713389077,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.999915378294514,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.533333333333333,
+    "emitted_s": 8.2,
+    "shadow_only": true,
+    "invalid_score": 0.699280221538536,
+    "threshold": 0.6644090193386708,
+    "flag": true,
+    "confidence": "低",
+    "squat_support": 0.999915378294514,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 10.866666666666667,
+    "emitted_s": 11.2,
+    "quality": 0.6126609469453493,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.1412830911488345,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9997087849599949,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 10.866666666666667,
+    "emitted_s": 11.2,
+    "quality": 0.6215504254731867,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.3684583718579883,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9997087849599949,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 10.8,
+    "emitted_s": 12.4,
+    "shadow_only": true,
+    "invalid_score": 0.8968489513745057,
+    "threshold": 0.6644090193386708,
+    "flag": true,
+    "confidence": "中",
+    "squat_support": 0.9996590981607305,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 14.866666666666667,
+    "emitted_s": 15.266666666666667,
+    "quality": 0.6186885709563891,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.14979609373630992,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999087957660109,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 14.866666666666667,
+    "emitted_s": 15.266666666666667,
+    "quality": 0.6194404256012704,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.24112864217536656,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999087957660109,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 14.866666666666667,
+    "emitted_s": 16.466666666666665,
+    "shadow_only": true,
+    "invalid_score": 0.5001978247884526,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999087957660109,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 19.0,
+    "emitted_s": 19.4,
+    "quality": 0.4997384200493495,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.05263000012553875,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999733615578363,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 19.0,
+    "emitted_s": 19.4,
+    "quality": 0.5661527903543578,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.1263584310514048,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999733615578363,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 18.733333333333334,
+    "emitted_s": 20.333333333333332,
+    "shadow_only": true,
+    "invalid_score": 0.47474986080370885,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999767753200055,
+    "accept_squat": true,
+    "source": "direct"
+   }
+  ],
+  "summary": {
+   "samples": 254,
+   "seconds": 13.53607670000929,
+   "processed_hz": 18.764669086119,
+   "compute_ms_p50_p95": [
+    42.77554999862332,
+    79.98604500535293
+   ],
+   "manual_selections": 1,
+   "status_counts": {
+    "locked": 252,
+    "uncertain": 1,
+    "confirming": 1
+   },
+   "events": {
+    "shallow_depth_events": 5,
+    "shallow_depth_alerts": 0,
+    "forward_lean_events": 5,
+    "forward_lean_alerts": 0,
+    "whole_squat": 5
+   },
+   "short_only": false,
+   "station": true,
+   "stance": false,
+   "guard": "history",
+   "manual_return": false,
+   "review": {
+    "extra_flags": 0,
+    "additional_pose_calls": 0,
+    "accepted_supplements": 0,
+    "counts": {},
+    "live_alerts_from_review": 0
+   }
+  },
+  "rc": 0,
+  "wall_s": 14.3,
+  "stderr_tail": "[gate] Station.step patched=True\n"
+ },
+ "side_person7": {
+  "events": [
+   {
+    "bottom_s": 2.8666666666666667,
+    "emitted_s": 3.4,
+    "quality": 0.548821701357762,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.11375449540621113,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999918619570459,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 2.8666666666666667,
+    "emitted_s": 3.4,
+    "quality": 0.5508484989404678,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.10785208522286607,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999918619570459,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 2.8,
+    "emitted_s": 4.466666666666667,
+    "shadow_only": true,
+    "invalid_score": 0.2807619631466917,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999951583515034,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.866666666666666,
+    "emitted_s": 7.466666666666667,
+    "quality": 0.5507614761590958,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.16532999920289868,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "低",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.999996428160196,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.866666666666666,
+    "emitted_s": 7.466666666666667,
+    "quality": 0.5520906419389777,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.07616581685451891,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "低"
+     }
+    },
+    "squat_support": 0.999996428160196,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.866666666666666,
+    "emitted_s": 8.533333333333333,
+    "shadow_only": true,
+    "invalid_score": 0.1409163467403158,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.999996428160196,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 11.066666666666666,
+    "emitted_s": 11.6,
+    "quality": 0.5458993042508761,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.14702766720852825,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999971771202535,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 11.066666666666666,
+    "emitted_s": 11.6,
+    "quality": 0.547735425333182,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.11430159180253255,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999971771202535,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 11.066666666666666,
+    "emitted_s": 12.733333333333333,
+    "shadow_only": true,
+    "invalid_score": 0.16574205802900066,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999971771202535,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 14.666666666666666,
+    "emitted_s": 15.333333333333334,
+    "quality": 0.5280756192902724,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.15407331192691057,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999985246496128,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 14.666666666666666,
+    "emitted_s": 15.333333333333334,
+    "quality": 0.5391836501657963,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.1874487059437711,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999985246496128,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 14.866666666666667,
+    "emitted_s": 16.533333333333335,
+    "shadow_only": true,
+    "invalid_score": 0.1374337117608506,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999981546081664,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 19.2,
+    "emitted_s": 19.8,
+    "quality": 0.540055992702643,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.04930550599209316,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999929734167783,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 19.2,
+    "emitted_s": 19.8,
+    "quality": 0.5326538404656781,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.1398951586674042,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999929734167783,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 19.2,
+    "emitted_s": 20.8,
+    "shadow_only": true,
+    "invalid_score": 0.2133117435829375,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999929734167783,
+    "accept_squat": true,
+    "source": "direct"
+   }
+  ],
+  "summary": {
+   "samples": 244,
+   "seconds": 12.151263699997799,
+   "processed_hz": 20.080216019017364,
+   "compute_ms_p50_p95": [
+    42.09705000539543,
+    79.50869499036344
+   ],
+   "manual_selections": 1,
+   "status_counts": {
+    "locked": 237,
+    "uncertain": 3,
+    "confirming": 3,
+    "missing": 1
+   },
+   "events": {
+    "shallow_depth_events": 5,
+    "shallow_depth_alerts": 0,
+    "forward_lean_events": 5,
+    "forward_lean_alerts": 0,
+    "whole_squat": 5
+   },
+   "short_only": false,
+   "station": true,
+   "stance": false,
+   "guard": "history",
+   "manual_return": false,
+   "review": {
+    "extra_flags": 0,
+    "additional_pose_calls": 1,
+    "accepted_supplements": 1,
+    "counts": {},
+    "live_alerts_from_review": 0
+   }
+  },
+  "rc": 0,
+  "wall_s": 13.4,
+  "stderr_tail": "[gate] Station.step patched=True\n"
+ },
+ "side_person8": {
+  "events": [
+   {
+    "bottom_s": 1.6667777851856789,
+    "emitted_s": 2.000133342222815,
+    "quality": 0.5309524635473887,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.5201834417564452,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9995590681728093,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 1.6667777851856789,
+    "emitted_s": 2.000133342222815,
+    "quality": 0.6049643792212009,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.04659890592550713,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9995590681728093,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 1.6667777851856789,
+    "emitted_s": 3.266884458963931,
+    "shadow_only": true,
+    "invalid_score": 0.5798693717095733,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "低",
+    "squat_support": 0.9995590681728093,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.200280018667911,
+    "emitted_s": 4.600306687112474,
+    "quality": 0.539669451614221,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.40010573669933613,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999393521477747,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.200280018667911,
+    "emitted_s": 4.600306687112474,
+    "quality": 0.5438340045511723,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.04004008929749853,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999393521477747,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.200280018667911,
+    "emitted_s": 5.800386692446163,
+    "shadow_only": true,
+    "invalid_score": 0.3447094708183598,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999393521477747,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.067137809187279,
+    "emitted_s": 7.400493366224414,
+    "quality": 0.5213380518058935,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.4074521634108974,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9998670510703416,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.067137809187279,
+    "emitted_s": 7.400493366224414,
+    "quality": 0.5275312264760336,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.030464985829375728,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9998670510703416,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.933795586372424,
+    "emitted_s": 8.533902260150676,
+    "shadow_only": true,
+    "invalid_score": 0.3902989730849217,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999136863529023,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.800653376891793,
+    "emitted_s": 10.134008933928929,
+    "quality": 0.5390661160151163,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.33971012186088534,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999195293089878,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.800653376891793,
+    "emitted_s": 10.134008933928929,
+    "quality": 0.5490874718460772,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.051127244992437246,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999195293089878,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.800653376891793,
+    "emitted_s": 11.400760050670044,
+    "shadow_only": true,
+    "invalid_score": 0.19455148104420902,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999195293089878,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 12.600840056003733,
+    "emitted_s": 12.934195613040869,
+    "quality": 0.5181894637644291,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.24832499918727372,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999317932268578,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 12.600840056003733,
+    "emitted_s": 12.934195613040869,
+    "quality": 0.54111658823159,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.03766830452224961,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999317932268578,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 12.534168944596306,
+    "emitted_s": 13.800920061337422,
+    "shadow_only": true,
+    "invalid_score": 0.16553086124565855,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999438082049708,
+    "accept_squat": true,
+    "source": "direct"
+   }
+  ],
+  "summary": {
+   "samples": 181,
+   "seconds": 9.603390999996918,
+   "processed_hz": 18.847509176712485,
+   "compute_ms_p50_p95": [
+    42.91979999106843,
+    80.0736999954097
+   ],
+   "manual_selections": 1,
+   "status_counts": {
+    "locked": 181
+   },
+   "events": {
+    "shallow_depth_events": 5,
+    "shallow_depth_alerts": 0,
+    "forward_lean_events": 5,
+    "forward_lean_alerts": 0,
+    "whole_squat": 5
+   },
+   "short_only": false,
+   "station": true,
+   "stance": false,
+   "guard": "history",
+   "manual_return": false,
+   "review": {
+    "extra_flags": 0,
+    "additional_pose_calls": 0,
+    "accepted_supplements": 0,
+    "counts": {},
+    "live_alerts_from_review": 0
+   }
+  },
+  "rc": 0,
+  "wall_s": 10.7,
+  "stderr_tail": "[gate] Station.step patched=True\n"
+ },
+ "side_person9": {
+  "events": [
+   {
+    "bottom_s": 1.8667911194079605,
+    "emitted_s": 2.200146676445096,
+    "quality": 0.5650524583955606,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.8806260780710532,
+      "threshold": 0.75,
+      "hit": true,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9992649728616319,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 1.8667911194079605,
+    "emitted_s": 2.200146676445096,
+    "quality": 0.5774865419500403,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.1597677797193114,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9992649728616319,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 1.8667911194079605,
+    "emitted_s": 3.466897793186212,
+    "shadow_only": true,
+    "invalid_score": 0.7950333352678287,
+    "threshold": 0.6644090193386708,
+    "flag": true,
+    "confidence": "中",
+    "squat_support": 0.9992649728616319,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.800320021334755,
+    "emitted_s": 5.200346689779319,
+    "quality": 0.6001785444219907,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.8532206075182976,
+      "threshold": 0.75,
+      "hit": true,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9991035327868308,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.800320021334755,
+    "emitted_s": 5.200346689779319,
+    "quality": 0.5980740090211233,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.09800280154665654,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9991035327868308,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.800320021334755,
+    "emitted_s": 6.4004266951130075,
+    "shadow_only": true,
+    "invalid_score": 0.7538336841747498,
+    "threshold": 0.6644090193386708,
+    "flag": true,
+    "confidence": "低",
+    "squat_support": 0.9991035327868308,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.800520034668978,
+    "emitted_s": 8.20054670311354,
+    "quality": 0.5525610869129499,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.7845819027874952,
+      "threshold": 0.75,
+      "hit": true,
+      "confidence": "低",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9997564484996422,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.800520034668978,
+    "emitted_s": 8.20054670311354,
+    "quality": 0.5693728783064418,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.11640368460093278,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9997564484996422,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.800520034668978,
+    "emitted_s": 9.467297819854657,
+    "shadow_only": true,
+    "invalid_score": 0.6239169288080165,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "低",
+    "squat_support": 0.9997564484996422,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 10.934062270818053,
+    "emitted_s": 11.26741782785519,
+    "quality": 0.4645512110243241,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.6329388190376517,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999023548284691,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 10.934062270818053,
+    "emitted_s": 11.26741782785519,
+    "quality": 0.522268743487075,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.07976536910538864,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999023548284691,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 10.934062270818053,
+    "emitted_s": 12.534168944596306,
+    "shadow_only": true,
+    "invalid_score": 0.5096083391461856,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999023548284691,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 13.734248949929995,
+    "emitted_s": 14.000933395559704,
+    "quality": 0.5841468316482172,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.8525875669196301,
+      "threshold": 0.75,
+      "hit": true,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9996944204975305,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 13.734248949929995,
+    "emitted_s": 14.000933395559704,
+    "quality": 0.5864845791624652,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.12065352519370612,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9996944204975305,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 13.734248949929995,
+    "emitted_s": 15.334355623708246,
+    "shadow_only": true,
+    "invalid_score": 0.7401082603025267,
+    "threshold": 0.6644090193386708,
+    "flag": true,
+    "confidence": "低",
+    "squat_support": 0.9996944204975305,
+    "accept_squat": true,
+    "source": "direct"
+   }
+  ],
+  "summary": {
+   "samples": 162,
+   "seconds": 8.459585299991886,
+   "processed_hz": 19.149874876272644,
+   "compute_ms_p50_p95": [
+    42.55819999525556,
+    79.07964999831165
+   ],
+   "manual_selections": 1,
+   "status_counts": {
+    "locked": 162
+   },
+   "events": {
+    "shallow_depth_events": 5,
+    "shallow_depth_alerts": 4,
+    "forward_lean_events": 5,
+    "forward_lean_alerts": 0,
+    "whole_squat": 5
+   },
+   "short_only": false,
+   "station": true,
+   "stance": false,
+   "guard": "history",
+   "manual_return": false,
+   "review": {
+    "extra_flags": 0,
+    "additional_pose_calls": 0,
+    "accepted_supplements": 0,
+    "counts": {},
+    "live_alerts_from_review": 0
+   }
+  },
+  "rc": 0,
+  "wall_s": 9.5,
+  "stderr_tail": "[gate] Station.step patched=True\n"
+ },
+ "side_person10": {
+  "events": [
+   {
+    "bottom_s": 2.3334888992599505,
+    "emitted_s": 2.6001733448896593,
+    "quality": 0.6643882957100868,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.04425230694992444,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "低",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999172607531448,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 2.3334888992599505,
+    "emitted_s": 2.6001733448896593,
+    "quality": 0.662276603281498,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.15750458802527234,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "低"
+     }
+    },
+    "squat_support": 0.9999172607531448,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 2.3334888992599505,
+    "emitted_s": 4.00026668444563,
+    "shadow_only": true,
+    "invalid_score": 0.619125701746259,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "低",
+    "squat_support": 0.9999172607531448,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.533768917927862,
+    "emitted_s": 6.80045336355757,
+    "quality": 0.6734395374854406,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.05864180589726277,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "低",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999565174438217,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.533768917927862,
+    "emitted_s": 6.80045336355757,
+    "quality": 0.6834418326616287,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.23672370653711106,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "低"
+     }
+    },
+    "squat_support": 0.9999565174438217,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.533768917927862,
+    "emitted_s": 8.133875591706113,
+    "shadow_only": true,
+    "invalid_score": 0.6734611067831439,
+    "threshold": 0.6644090193386708,
+    "flag": true,
+    "confidence": "低",
+    "squat_support": 0.9999565174438217,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 10.600706713780918,
+    "emitted_s": 10.8007200480032,
+    "quality": 0.6575867306441068,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.04833163087532258,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "低",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9997349270072394,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 10.600706713780918,
+    "emitted_s": 10.8007200480032,
+    "quality": 0.6722215134650469,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.392728034041776,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "低"
+     }
+    },
+    "squat_support": 0.9997349270072394,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 14.06760450696713,
+    "emitted_s": 14.33428895259684,
+    "quality": 0.6484763188362122,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.016533281968291746,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "低",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9998863543588067,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 14.06760450696713,
+    "emitted_s": 14.33428895259684,
+    "quality": 0.6332391142845154,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.3654985874837374,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "低"
+     }
+    },
+    "squat_support": 0.9998863543588067,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 17.801186745783053,
+    "emitted_s": 18.001200080005333,
+    "quality": 0.661639799674352,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.04592753078956401,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "低",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9997944841698306,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 17.801186745783053,
+    "emitted_s": 18.001200080005333,
+    "quality": 0.668971111997962,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.422262011623225,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "低"
+     }
+    },
+    "squat_support": 0.9997944841698306,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   }
+  ],
+  "summary": {
+   "samples": 266,
+   "seconds": 13.682067799993092,
+   "processed_hz": 19.441505764218935,
+   "compute_ms_p50_p95": [
+    42.776449998200405,
+    78.32119999511633
+   ],
+   "manual_selections": 1,
+   "status_counts": {
+    "locked": 193,
+    "uncertain": 48,
+    "confirming": 25
+   },
+   "events": {
+    "shallow_depth_events": 5,
+    "shallow_depth_alerts": 0,
+    "forward_lean_events": 5,
+    "forward_lean_alerts": 0,
+    "whole_squat": 2
+   },
+   "short_only": false,
+   "station": true,
+   "stance": false,
+   "guard": "history",
+   "manual_return": false,
+   "review": {
+    "extra_flags": 0,
+    "additional_pose_calls": 0,
+    "accepted_supplements": 0,
+    "counts": {},
+    "live_alerts_from_review": 0
+   }
+  },
+  "rc": 0,
+  "wall_s": 14.7,
+  "stderr_tail": "[gate] Station.step patched=True\n"
+ },
+ "side_person11": {
+  "events": [
+   {
+    "bottom_s": 1.4077730456011548,
+    "emitted_s": 1.675071725145678,
+    "quality": 0.5127618113160133,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.034439898035081226,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "低",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9997668943414426,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 1.4077730456011548,
+    "emitted_s": 1.675071725145678,
+    "quality": 0.5257259777614048,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.3602117478735335,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "低"
+     }
+    },
+    "squat_support": 0.9997668943414426,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 1.4077730456011548,
+    "emitted_s": 3.0115651228682934,
+    "shadow_only": true,
+    "invalid_score": 0.7330499956394716,
+    "threshold": 0.6644090193386708,
+    "flag": true,
+    "confidence": "低",
+    "squat_support": 0.9997668943414426,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.348058520590908,
+    "emitted_s": 4.615357200135431,
+    "quality": 0.6424067270093494,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.49479431483539044,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.998862021874888,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.348058520590908,
+    "emitted_s": 4.615357200135431,
+    "quality": 0.6203649722867541,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.2906284937701533,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.998862021874888,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.401518256499813,
+    "emitted_s": 6.005310333766952,
+    "shadow_only": true,
+    "invalid_score": 0.7118540814671188,
+    "threshold": 0.6644090193386708,
+    "flag": true,
+    "confidence": "低",
+    "squat_support": 0.9988906267167279,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.003225404066504,
+    "emitted_s": 7.270524083611027,
+    "quality": 0.5267329498297638,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.3830643813370135,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9983597474074604,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.003225404066504,
+    "emitted_s": 7.270524083611027,
+    "quality": 0.5722495346433587,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.327006284382533,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9983597474074604,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.003225404066504,
+    "emitted_s": 8.607017481333642,
+    "shadow_only": true,
+    "invalid_score": 0.7179793204452819,
+    "threshold": 0.6644090193386708,
+    "flag": true,
+    "confidence": "低",
+    "squat_support": 0.9983597474074604,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.480193167845751,
+    "emitted_s": 9.747491847390274,
+    "quality": 0.6313815680808491,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.47417852930680393,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9989900235460972,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.480193167845751,
+    "emitted_s": 9.747491847390274,
+    "quality": 0.626459553009934,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.3415890013933284,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9989900235460972,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.480193167845751,
+    "emitted_s": 11.08398524511289,
+    "shadow_only": true,
+    "invalid_score": 0.6440486047574538,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "低",
+    "squat_support": 0.9989900235460972,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 11.939341019655364,
+    "emitted_s": 12.206639699199886,
+    "quality": 0.627485332571798,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.502311707146131,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9989359459156495,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 11.939341019655364,
+    "emitted_s": 12.206639699199886,
+    "quality": 0.6435378686421447,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.30912191243995985,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9989359459156495,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 11.939341019655364,
+    "emitted_s": 13.543133096922501,
+    "shadow_only": true,
+    "invalid_score": 0.6645013045737401,
+    "threshold": 0.6644090193386708,
+    "flag": true,
+    "confidence": "低",
+    "squat_support": 0.9989359459156495,
+    "accept_squat": true,
+    "source": "direct"
+   }
+  ],
+  "summary": {
+   "samples": 172,
+   "seconds": 9.391184799998882,
+   "processed_hz": 18.315047958594157,
+   "compute_ms_p50_p95": [
+    42.79135000251699,
+    79.2260849950253
+   ],
+   "manual_selections": 1,
+   "status_counts": {
+    "locked": 168,
+    "uncertain": 3,
+    "confirming": 1
+   },
+   "events": {
+    "shallow_depth_events": 5,
+    "shallow_depth_alerts": 0,
+    "forward_lean_events": 5,
+    "forward_lean_alerts": 0,
+    "whole_squat": 5
+   },
+   "short_only": false,
+   "station": true,
+   "stance": false,
+   "guard": "history",
+   "manual_return": false,
+   "review": {
+    "extra_flags": 0,
+    "additional_pose_calls": 0,
+    "accepted_supplements": 0,
+    "counts": {},
+    "live_alerts_from_review": 0
+   }
+  },
+  "rc": 0,
+  "wall_s": 10.1,
+  "stderr_tail": "[gate] Station.step patched=True\n"
+ },
+ "side_person12": {
+  "events": [
+   {
+    "bottom_s": 1.9334622308153877,
+    "emitted_s": 2.2668177878525233,
+    "quality": 0.5112563532094161,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.06154409581608762,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999848170421489,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 1.9334622308153877,
+    "emitted_s": 2.2668177878525233,
+    "quality": 0.5137215840319792,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.04313309420811332,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999848170421489,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 1.9334622308153877,
+    "emitted_s": 3.5335689045936394,
+    "shadow_only": true,
+    "invalid_score": 0.029113790999047803,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999848170421489,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.600306687112474,
+    "emitted_s": 5.000333355557037,
+    "quality": 0.5077210962772369,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.04463557777380566,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999779620894451,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.600306687112474,
+    "emitted_s": 5.000333355557037,
+    "quality": 0.5116947119434675,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.0496131561218003,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999779620894451,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.600306687112474,
+    "emitted_s": 6.267084472298153,
+    "shadow_only": true,
+    "invalid_score": 0.01598742309472632,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999779620894451,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.800520034668978,
+    "emitted_s": 8.067204480298686,
+    "quality": 0.508263035532501,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.04857956104580693,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999791887472388,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.800520034668978,
+    "emitted_s": 8.067204480298686,
+    "quality": 0.5145117272105482,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.03125433636651532,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999791887472388,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.800520034668978,
+    "emitted_s": 9.400626708447229,
+    "shadow_only": true,
+    "invalid_score": 0.018490731562147672,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999791887472388,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 10.734048936595773,
+    "emitted_s": 11.067404493632909,
+    "quality": 0.494002824028333,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.05115191089548363,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999811319273085,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 10.734048936595773,
+    "emitted_s": 11.067404493632909,
+    "quality": 0.4943019578026401,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.0381697904937303,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999811319273085,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 10.734048936595773,
+    "emitted_s": 12.400826721781451,
+    "shadow_only": true,
+    "invalid_score": 0.02009119785598599,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999811319273085,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 13.667577838522568,
+    "emitted_s": 14.000933395559704,
+    "quality": 0.50299953766995,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.037733605775942126,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999850009914981,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 13.667577838522568,
+    "emitted_s": 14.000933395559704,
+    "quality": 0.5020420969360404,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.030339332129454884,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999850009914981,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 13.667577838522568,
+    "emitted_s": 15.00100006667111,
+    "shadow_only": true,
+    "invalid_score": 0.012428104662320189,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999850009914981,
+    "accept_squat": true,
+    "source": "direct"
+   }
+  ],
+  "summary": {
+   "samples": 201,
+   "seconds": 11.25724469999841,
+   "processed_hz": 17.855168414348174,
+   "compute_ms_p50_p95": [
+    43.560099991736934,
+    79.78309999452904
+   ],
+   "manual_selections": 1,
+   "status_counts": {
+    "locked": 201
+   },
+   "events": {
+    "shallow_depth_events": 5,
+    "shallow_depth_alerts": 0,
+    "forward_lean_events": 5,
+    "forward_lean_alerts": 0,
+    "whole_squat": 5
+   },
+   "short_only": false,
+   "station": true,
+   "stance": false,
+   "guard": "history",
+   "manual_return": false,
+   "review": {
+    "extra_flags": 0,
+    "additional_pose_calls": 0,
+    "accepted_supplements": 0,
+    "counts": {},
+    "live_alerts_from_review": 0
+   }
+  },
+  "rc": 0,
+  "wall_s": 12.5,
+  "stderr_tail": "[gate] Station.step patched=True\n"
+ },
+ "side_person13": {
+  "events": [
+   {
+    "bottom_s": 1.93581763262854,
+    "emitted_s": 2.269579293426564,
+    "quality": 0.4816642872616649,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.009848037272086892,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9998638693727069,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 1.93581763262854,
+    "emitted_s": 2.269579293426564,
+    "quality": 0.5029336931183934,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.07197884556961442,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9998638693727069,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 1.93581763262854,
+    "emitted_s": 3.5378736044590555,
+    "shadow_only": true,
+    "invalid_score": 0.16855544764372696,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9998638693727069,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.4724062546935235,
+    "emitted_s": 4.872920247651152,
+    "quality": 0.5864361921946207,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.07058010382390816,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.99999537734308,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.4724062546935235,
+    "emitted_s": 4.872920247651152,
+    "quality": 0.5648723666866621,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.1175757038693147,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.99999537734308,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.539158586853128,
+    "emitted_s": 6.207966890843249,
+    "shadow_only": true,
+    "invalid_score": 0.047636734802023246,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999952332635277,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.142499541077716,
+    "emitted_s": 7.543013534035345,
+    "quality": 0.5440545243521532,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.05587139774343316,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999919007224463,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.142499541077716,
+    "emitted_s": 7.543013534035345,
+    "quality": 0.5787265909214815,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.11350214207517423,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999919007224463,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.142499541077716,
+    "emitted_s": 8.811307845067837,
+    "shadow_only": true,
+    "invalid_score": 0.05250036312447916,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999919007224463,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.81259282746191,
+    "emitted_s": 10.213106820419538,
+    "quality": 0.5341165649394194,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.049230643366292307,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999903455777588,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.81259282746191,
+    "emitted_s": 10.213106820419538,
+    "quality": 0.5726939534975423,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.11026483930543537,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999903455777588,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.81259282746191,
+    "emitted_s": 11.48140113145203,
+    "shadow_only": true,
+    "invalid_score": 0.046699604377681406,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999903455777588,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 12.415933781686498,
+    "emitted_s": 12.749695442484521,
+    "quality": 0.6160874192913374,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.06404704745334387,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999935614963695,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 12.415933781686498,
+    "emitted_s": 12.749695442484521,
+    "quality": 0.6126730694539018,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.09549914232885143,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999935614963695,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 12.415933781686498,
+    "emitted_s": 13.667540009679088,
+    "shadow_only": true,
+    "invalid_score": 0.038755701598608853,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999935614963695,
+    "accept_squat": true,
+    "source": "direct"
+   }
+  ],
+  "summary": {
+   "samples": 166,
+   "seconds": 8.664029600011418,
+   "processed_hz": 19.15967600108167,
+   "compute_ms_p50_p95": [
+    42.189899999357294,
+    79.22514999154373
+   ],
+   "manual_selections": 1,
+   "status_counts": {
+    "locked": 155,
+    "uncertain": 7,
+    "missing": 2,
+    "confirming": 2
+   },
+   "events": {
+    "shallow_depth_events": 5,
+    "shallow_depth_alerts": 0,
+    "forward_lean_events": 5,
+    "forward_lean_alerts": 0,
+    "whole_squat": 5
+   },
+   "short_only": false,
+   "station": true,
+   "stance": false,
+   "guard": "history",
+   "manual_return": false,
+   "review": {
+    "extra_flags": 0,
+    "additional_pose_calls": 0,
+    "accepted_supplements": 0,
+    "counts": {},
+    "live_alerts_from_review": 0
+   }
+  },
+  "rc": 0,
+  "wall_s": 9.7,
+  "stderr_tail": "[gate] Station.step patched=True\n"
+ },
+ "side_person14": {
+  "events": [
+   {
+    "bottom_s": 1.9360437946458375,
+    "emitted_s": 2.2030843180452635,
+    "quality": 0.566847083469232,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.14497752679365458,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999917958657853,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 1.9360437946458375,
+    "emitted_s": 2.2030843180452635,
+    "quality": 0.5689861527644098,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.07880593598352775,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999917958657853,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.406168636090527,
+    "emitted_s": 4.673209159489953,
+    "quality": 0.4567110719159246,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.0010844027012646966,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "低",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.999989826073689,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.406168636090527,
+    "emitted_s": 4.673209159489953,
+    "quality": 0.5225928006693721,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.040630003998239836,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "低"
+     }
+    },
+    "squat_support": 0.999989826073689,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.406168636090527,
+    "emitted_s": 5.874891514787369,
+    "shadow_only": true,
+    "invalid_score": 0.006802306211923798,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.999989826073689,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.6092529541357905,
+    "emitted_s": 6.742773215835504,
+    "quality": 0.43885005921125414,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.04066120802832656,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "低",
+      "suppressed": true
+     }
+    },
+    "suppressed": true,
+    "squat_support": 0.9999715978658995,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.6092529541357905,
+    "emitted_s": 6.742773215835504,
+    "quality": 0.4541609585285187,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.009520266232953897,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "低"
+     }
+    },
+    "squat_support": 0.9999715978658995,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.6092529541357905,
+    "emitted_s": 8.011215701982776,
+    "shadow_only": true,
+    "invalid_score": 0.004854313563577314,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.99996284934844,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 8.87909740303091,
+    "emitted_s": 9.146137926430336,
+    "quality": 0.614155850470066,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.10548762880325596,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999945121337168,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 8.87909740303091,
+    "emitted_s": 9.146137926430336,
+    "quality": 0.5807026669383049,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.04732143559601312,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999945121337168,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 8.87909740303091,
+    "emitted_s": 10.481340543427466,
+    "shadow_only": true,
+    "invalid_score": 0.004526931258684413,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999945121337168,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 11.282462113625744,
+    "emitted_s": 11.683022898724882,
+    "quality": 0.4174867253253857,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.007507566619630388,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "低",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999758848048356,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 11.282462113625744,
+    "emitted_s": 11.683022898724882,
+    "quality": 0.42569548698763054,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.008283417208033368,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "低"
+     }
+    },
+    "squat_support": 0.9999758848048356,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 11.282462113625744,
+    "emitted_s": 12.60097469791041,
+    "shadow_only": true,
+    "invalid_score": 0.0024552548942891332,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "低",
+    "squat_support": 0.9999758848048356,
+    "accept_squat": true,
+    "source": "direct"
+   }
+  ],
+  "summary": {
+   "samples": 149,
+   "seconds": 8.66143780000857,
+   "processed_hz": 17.20268660243136,
+   "compute_ms_p50_p95": [
+    48.72079999768175,
+    79.60093999863602
+   ],
+   "manual_selections": 1,
+   "status_counts": {
+    "locked": 140,
+    "uncertain": 6,
+    "confirming": 3
+   },
+   "events": {
+    "shallow_depth_events": 5,
+    "shallow_depth_alerts": 0,
+    "forward_lean_events": 5,
+    "forward_lean_alerts": 0,
+    "whole_squat": 4
+   },
+   "short_only": false,
+   "station": true,
+   "stance": false,
+   "guard": "history",
+   "manual_return": false,
+   "review": {
+    "extra_flags": 0,
+    "additional_pose_calls": 0,
+    "accepted_supplements": 0,
+    "counts": {},
+    "live_alerts_from_review": 0
+   }
+  },
+  "rc": 0,
+  "wall_s": 9.7,
+  "stderr_tail": "[gate] Station.step patched=True\n"
+ },
+ "side_person15": {
+  "events": [
+   {
+    "bottom_s": 1.8666666666666667,
+    "emitted_s": 2.3333333333333335,
+    "quality": 0.5255159164468447,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.22667191129442887,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999602141373961,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 1.8666666666666667,
+    "emitted_s": 2.3333333333333335,
+    "quality": 0.5443383004102442,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.07436461224621056,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999602141373961,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 1.8666666666666667,
+    "emitted_s": 3.466666666666667,
+    "shadow_only": true,
+    "invalid_score": 0.6195387995332209,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "低",
+    "squat_support": 0.9999602141373961,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.333333333333333,
+    "emitted_s": 4.666666666666667,
+    "quality": 0.5441356586913267,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.24082805548105485,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999785371503097,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.333333333333333,
+    "emitted_s": 4.666666666666667,
+    "quality": 0.5547201116051939,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.08077998497127614,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999785371503097,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.333333333333333,
+    "emitted_s": 5.8,
+    "shadow_only": true,
+    "invalid_score": 0.5943996511797014,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "低",
+    "squat_support": 0.9999785371503097,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.533333333333333,
+    "emitted_s": 6.866666666666666,
+    "quality": 0.5359899327158928,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.22531320676160435,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999380343497016,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.533333333333333,
+    "emitted_s": 6.866666666666666,
+    "quality": 0.5419063348737028,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.1006250367406005,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999380343497016,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.533333333333333,
+    "emitted_s": 7.933333333333334,
+    "shadow_only": true,
+    "invalid_score": 0.3598603479434956,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999380343497016,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 8.866666666666667,
+    "emitted_s": 9.2,
+    "quality": 0.5146688508490721,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.12049916611367341,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999495182075833,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 8.866666666666667,
+    "emitted_s": 9.2,
+    "quality": 0.5195038417975107,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.06831743771809054,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999495182075833,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 8.866666666666667,
+    "emitted_s": 10.533333333333333,
+    "shadow_only": true,
+    "invalid_score": 0.19735496518517656,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999495182075833,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 11.333333333333334,
+    "emitted_s": 11.666666666666666,
+    "quality": 0.5845952580372492,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.24809743121707947,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999536284026791,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 11.333333333333334,
+    "emitted_s": 11.666666666666666,
+    "quality": 0.5816674882339107,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.1380134522270334,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999536284026791,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 11.266666666666667,
+    "emitted_s": 12.666666666666666,
+    "shadow_only": true,
+    "invalid_score": 0.25139302902992205,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999543944050843,
+    "accept_squat": true,
+    "source": "direct"
+   }
+  ],
+  "summary": {
+   "samples": 168,
+   "seconds": 10.20466899999883,
+   "processed_hz": 16.4630523537823,
+   "compute_ms_p50_p95": [
+    53.53925000235904,
+    79.62192499398952
+   ],
+   "manual_selections": 1,
+   "status_counts": {
+    "locked": 168
+   },
+   "events": {
+    "shallow_depth_events": 5,
+    "shallow_depth_alerts": 0,
+    "forward_lean_events": 5,
+    "forward_lean_alerts": 0,
+    "whole_squat": 5
+   },
+   "short_only": false,
+   "station": true,
+   "stance": false,
+   "guard": "history",
+   "manual_return": false,
+   "review": {
+    "extra_flags": 0,
+    "additional_pose_calls": 0,
+    "accepted_supplements": 0,
+    "counts": {},
+    "live_alerts_from_review": 0
+   }
+  },
+  "rc": 0,
+  "wall_s": 11.2,
+  "stderr_tail": "[gate] Station.step patched=True\n"
+ },
+ "side_person16": {
+  "events": [
+   {
+    "bottom_s": 2.066804453630242,
+    "emitted_s": 2.2668177878525233,
+    "quality": 0.687137160897255,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.5823712698535393,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "低",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.973917966855732,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 2.066804453630242,
+    "emitted_s": 2.2668177878525233,
+    "quality": 0.7009840756654739,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.08420051563417529,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "低"
+     }
+    },
+    "squat_support": 0.973917966855732,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 2.066804453630242,
+    "emitted_s": 3.0668711247416494,
+    "shadow_only": true,
+    "invalid_score": 0.9970841729037158,
+    "threshold": 0.6644090193386708,
+    "flag": true,
+    "confidence": "中",
+    "squat_support": 0.973917966855732,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.200280018667911,
+    "emitted_s": 4.400293352890192,
+    "quality": 0.674579649468263,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.5042992951768216,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "低",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9398123793760916,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 4.200280018667911,
+    "emitted_s": 4.400293352890192,
+    "quality": 0.6860389833649,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.19187201763262668,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "低"
+     }
+    },
+    "squat_support": 0.9398123793760916,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 5.86705780385359,
+    "emitted_s": 6.067071138075871,
+    "quality": 0.5070734495917956,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.1795976091204803,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999813116734014,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 5.86705780385359,
+    "emitted_s": 6.067071138075871,
+    "quality": 0.5111172697506845,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.23672582700862915,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999813116734014,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 5.800386692446163,
+    "emitted_s": 7.467164477631842,
+    "shadow_only": true,
+    "invalid_score": 0.08776824222607064,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999803717054286,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 8.133875591706113,
+    "emitted_s": 8.400560037335822,
+    "quality": 0.5020767562091351,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.15822839573645606,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999731551745856,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 8.133875591706113,
+    "emitted_s": 8.400560037335822,
+    "quality": 0.5114790490931935,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.11193101918778077,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999731551745856,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 8.133875591706113,
+    "emitted_s": 9.800653376891793,
+    "shadow_only": true,
+    "invalid_score": 0.06184372953675123,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999731551745856,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 10.400693379558637,
+    "emitted_s": 10.667377825188346,
+    "quality": 0.5104399683574835,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.15617514281912767,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999786409033745,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 10.400693379558637,
+    "emitted_s": 10.667377825188346,
+    "quality": 0.5117362344430553,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.21477222717599173,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999786409033745,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 10.400693379558637,
+    "emitted_s": 11.934128941929462,
+    "shadow_only": true,
+    "invalid_score": 0.07389748749066641,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999786409033745,
+    "accept_squat": true,
+    "source": "direct"
+   }
+  ],
+  "summary": {
+   "samples": 140,
+   "seconds": 8.96073950000573,
+   "processed_hz": 15.62371052075674,
+   "compute_ms_p50_p95": [
+    66.15320000128122,
+    80.42659500060836
+   ],
+   "manual_selections": 1,
+   "status_counts": {
+    "locked": 111,
+    "uncertain": 27,
+    "confirming": 2
+   },
+   "events": {
+    "shallow_depth_events": 5,
+    "shallow_depth_alerts": 0,
+    "forward_lean_events": 5,
+    "forward_lean_alerts": 0,
+    "whole_squat": 4
+   },
+   "short_only": false,
+   "station": true,
+   "stance": false,
+   "guard": "history",
+   "manual_return": false,
+   "review": {
+    "extra_flags": 0,
+    "additional_pose_calls": 0,
+    "accepted_supplements": 0,
+    "counts": {},
+    "live_alerts_from_review": 0
+   }
+  },
+  "rc": 0,
+  "wall_s": 10.1,
+  "stderr_tail": "[gate] Station.step patched=True\n"
+ },
+ "side_person17": {
+  "events": [
+   {
+    "bottom_s": 2.0,
+    "emitted_s": 2.466666666666667,
+    "quality": 0.47639055984715617,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.049584984446254386,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "低",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999088150053855,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 2.0,
+    "emitted_s": 2.466666666666667,
+    "quality": 0.49610970231393975,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.040871170747025086,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "低"
+     }
+    },
+    "squat_support": 0.9999088150053855,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 2.0,
+    "emitted_s": 3.6666666666666665,
+    "shadow_only": true,
+    "invalid_score": 0.038160749254517116,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999088150053855,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 5.066666666666666,
+    "emitted_s": 5.333333333333333,
+    "quality": 0.4867036095261574,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.04308778194925995,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999586927774397,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 5.066666666666666,
+    "emitted_s": 5.333333333333333,
+    "quality": 0.4878469333052635,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.10019576597689157,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999586927774397,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 5.066666666666666,
+    "emitted_s": 6.666666666666667,
+    "shadow_only": true,
+    "invalid_score": 0.02120538039362594,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999586927774397,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.933333333333334,
+    "emitted_s": 8.2,
+    "quality": 0.4909902935226758,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.05554487212777819,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "低",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999399693241576,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.933333333333334,
+    "emitted_s": 8.2,
+    "quality": 0.4985831721375386,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.10721185153278827,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "低"
+     }
+    },
+    "squat_support": 0.9999399693241576,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 7.933333333333334,
+    "emitted_s": 9.466666666666667,
+    "shadow_only": true,
+    "invalid_score": 0.04418928094201538,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999399693241576,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 10.466666666666667,
+    "emitted_s": 10.866666666666667,
+    "quality": 0.48270439480741817,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.049622866256406495,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "低",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9998912026810375,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 10.466666666666667,
+    "emitted_s": 10.866666666666667,
+    "quality": 0.49162666201591493,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.1157193055265768,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "低"
+     }
+    },
+    "squat_support": 0.9998912026810375,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 10.466666666666667,
+    "emitted_s": 12.066666666666666,
+    "shadow_only": true,
+    "invalid_score": 0.05524668221435223,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9998912026810375,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 13.6,
+    "emitted_s": 13.733333333333333,
+    "quality": 0.4976259014507135,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.00094750472016216,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "低",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.99962088953653,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 13.6,
+    "emitted_s": 13.733333333333333,
+    "quality": 0.5051222903033098,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.23400564046571948,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "低"
+     }
+    },
+    "squat_support": 0.99962088953653,
+    "accept_squat": true,
+    "after_gap": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 13.6,
+    "emitted_s": 14.4,
+    "shadow_only": true,
+    "invalid_score": 0.4161719639168305,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9992138901232431,
+    "accept_squat": true,
+    "source": "direct"
+   }
+  ],
+  "summary": {
+   "samples": 188,
+   "seconds": 9.981195200001821,
+   "processed_hz": 18.83541962990221,
+   "compute_ms_p50_p95": [
+    42.70754999743076,
+    79.56082000164315
+   ],
+   "manual_selections": 1,
+   "status_counts": {
+    "locked": 166,
+    "uncertain": 1,
+    "confirming": 2,
+    "missing": 19
+   },
+   "events": {
+    "shallow_depth_events": 5,
+    "shallow_depth_alerts": 0,
+    "forward_lean_events": 5,
+    "forward_lean_alerts": 0,
+    "whole_squat": 5
+   },
+   "short_only": false,
+   "station": true,
+   "stance": false,
+   "guard": "history",
+   "manual_return": false,
+   "review": {
+    "extra_flags": 0,
+    "additional_pose_calls": 19,
+    "accepted_supplements": 19,
+    "counts": {},
+    "live_alerts_from_review": 0
+   }
+  },
+  "rc": 0,
+  "wall_s": 11.4,
+  "stderr_tail": "[gate] Station.step patched=True\n"
+ },
+ "side_person18": {
+  "events": [
+   {
+    "bottom_s": 2.4001600106673777,
+    "emitted_s": 2.8668577905193677,
+    "quality": 0.5036104805767536,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.05368585227963668,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999972652609624,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 2.4001600106673777,
+    "emitted_s": 2.8668577905193677,
+    "quality": 0.5149106569588184,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.11128686721176931,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999972652609624,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 2.4001600106673777,
+    "emitted_s": 4.066937795853057,
+    "shadow_only": true,
+    "invalid_score": 0.0038014031819121026,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999972652609624,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.067071138075871,
+    "emitted_s": 6.467097806520434,
+    "quality": 0.5214431147442924,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.06378360646106283,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999948832670644,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.067071138075871,
+    "emitted_s": 6.467097806520434,
+    "quality": 0.5194718183742629,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.1542416861008155,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999948832670644,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.067071138075871,
+    "emitted_s": 7.667177811854123,
+    "shadow_only": true,
+    "invalid_score": 0.0034770497164417404,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999948832670644,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.667311154076938,
+    "emitted_s": 10.000666711114073,
+    "quality": 0.5128274415267838,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.07090861848289491,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999780373167745,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.667311154076938,
+    "emitted_s": 10.000666711114073,
+    "quality": 0.5166579244865311,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.22480779687364594,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999780373167745,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.667311154076938,
+    "emitted_s": 11.26741782785519,
+    "shadow_only": true,
+    "invalid_score": 0.007732313662901712,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999780373167745,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 13.067537835855724,
+    "emitted_s": 13.534235615707713,
+    "quality": 0.5028912633160749,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.07081689468166656,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999893112693718,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 13.067537835855724,
+    "emitted_s": 13.534235615707713,
+    "quality": 0.5033347817758719,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.18900092076569244,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999893112693718,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 13.200880058670577,
+    "emitted_s": 14.867657843856257,
+    "shadow_only": true,
+    "invalid_score": 0.009253537350539529,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999777592923913,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 16.467764517634507,
+    "emitted_s": 16.934462297486498,
+    "quality": 0.49826347329550313,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.09165452672967499,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999706748964718,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 16.467764517634507,
+    "emitted_s": 16.934462297486498,
+    "quality": 0.5002621085279517,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.20479050863361076,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999706748964718,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 16.467764517634507,
+    "emitted_s": 18.06787119141276,
+    "shadow_only": true,
+    "invalid_score": 0.016996628297515404,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999706748964718,
+    "accept_squat": true,
+    "source": "direct"
+   }
+  ],
+  "summary": {
+   "samples": 224,
+   "seconds": 12.34713819999888,
+   "processed_hz": 18.14185573787619,
+   "compute_ms_p50_p95": [
+    43.62280000350438,
+    78.75127000006614
+   ],
+   "manual_selections": 1,
+   "status_counts": {
+    "locked": 224
+   },
+   "events": {
+    "shallow_depth_events": 5,
+    "shallow_depth_alerts": 0,
+    "forward_lean_events": 5,
+    "forward_lean_alerts": 0,
+    "whole_squat": 5
+   },
+   "short_only": false,
+   "station": true,
+   "stance": false,
+   "guard": "history",
+   "manual_return": false,
+   "review": {
+    "extra_flags": 0,
+    "additional_pose_calls": 0,
+    "accepted_supplements": 0,
+    "counts": {},
+    "live_alerts_from_review": 0
+   }
+  },
+  "rc": 0,
+  "wall_s": 13.9,
+  "stderr_tail": "[gate] Station.step patched=True\n"
+ },
+ "side_person19": {
+  "events": [
+   {
+    "bottom_s": 2.133475565037669,
+    "emitted_s": 2.7335155677045133,
+    "quality": 0.5780781559314992,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.3757681525803262,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999829216351381,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 2.133475565037669,
+    "emitted_s": 2.7335155677045133,
+    "quality": 0.5814696405496862,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.07120114980256283,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999829216351381,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 2.133475565037669,
+    "emitted_s": 3.733582238815921,
+    "shadow_only": true,
+    "invalid_score": 0.6316781194692678,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "低",
+    "squat_support": 0.9999829216351381,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.000400026668444,
+    "emitted_s": 6.600440029335289,
+    "quality": 0.5643794760107994,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.25847420723256964,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999902200526066,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.000400026668444,
+    "emitted_s": 6.600440029335289,
+    "quality": 0.5734080005851057,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.06267028724280575,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999902200526066,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.000400026668444,
+    "emitted_s": 7.667177811854123,
+    "shadow_only": true,
+    "invalid_score": 0.4004910448094591,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999902200526066,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.733982265484364,
+    "emitted_s": 10.267351156743782,
+    "quality": 0.5602919347584248,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.3303690995371588,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999765735574372,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.733982265484364,
+    "emitted_s": 10.267351156743782,
+    "quality": 0.5612088752289613,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.060696457262383964,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999765735574372,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.733982265484364,
+    "emitted_s": 11.400760050670044,
+    "shadow_only": true,
+    "invalid_score": 0.4601840359609628,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999765735574372,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 13.667577838522568,
+    "emitted_s": 14.134275618374557,
+    "quality": 0.5766994866232077,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.28603057631993006,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.999990085860059,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 13.667577838522568,
+    "emitted_s": 14.134275618374557,
+    "quality": 0.5714928321540356,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.051911283147785335,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.999990085860059,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 13.667577838522568,
+    "emitted_s": 15.26768451230082,
+    "shadow_only": true,
+    "invalid_score": 0.22546093212963675,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.999990085860059,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 17.467831188745915,
+    "emitted_s": 17.934528968597906,
+    "quality": 0.5542942608396212,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.2529738697577227,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999809562514279,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 17.467831188745915,
+    "emitted_s": 17.934528968597906,
+    "quality": 0.5572165648142496,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.05213641846194342,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999809562514279,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 17.467831188745915,
+    "emitted_s": 18.934595639709315,
+    "shadow_only": true,
+    "invalid_score": 0.19200367405784194,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999809562514279,
+    "accept_squat": true,
+    "source": "direct"
+   }
+  ],
+  "summary": {
+   "samples": 210,
+   "seconds": 13.563473799993517,
+   "processed_hz": 15.482759291362392,
+   "compute_ms_p50_p95": [
+    65.11239999963436,
+    80.37185500434134
+   ],
+   "manual_selections": 1,
+   "status_counts": {
+    "locked": 210
+   },
+   "events": {
+    "shallow_depth_events": 5,
+    "shallow_depth_alerts": 0,
+    "forward_lean_events": 5,
+    "forward_lean_alerts": 0,
+    "whole_squat": 5
+   },
+   "short_only": false,
+   "station": true,
+   "stance": false,
+   "guard": "history",
+   "manual_return": false,
+   "review": {
+    "extra_flags": 0,
+    "additional_pose_calls": 0,
+    "accepted_supplements": 0,
+    "counts": {},
+    "live_alerts_from_review": 0
+   }
+  },
+  "rc": 0,
+  "wall_s": 14.6,
+  "stderr_tail": "[gate] Station.step patched=True\n"
+ },
+ "side_person20": {
+  "events": [
+   {
+    "bottom_s": 1.0667377825188344,
+    "emitted_s": 1.4000933395559703,
+    "quality": 0.49402385018765926,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.10100353311709491,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999212963548932,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 1.0667377825188344,
+    "emitted_s": 1.4000933395559703,
+    "quality": 0.5186734586540196,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.0877305405118544,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999212963548932,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 1.0667377825188344,
+    "emitted_s": 2.7335155677045133,
+    "shadow_only": true,
+    "invalid_score": 0.2161746455994114,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999212963548932,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 3.9335955730382026,
+    "emitted_s": 4.266951130075338,
+    "quality": 0.48518780077497164,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.16459764712145813,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9997145295968439,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 3.9335955730382026,
+    "emitted_s": 4.266951130075338,
+    "quality": 0.5294995370010535,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.08140964731833368,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9997145295968439,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 3.9335955730382026,
+    "emitted_s": 5.600373358223881,
+    "shadow_only": true,
+    "invalid_score": 0.512756675393562,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9997145295968439,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.80045336355757,
+    "emitted_s": 7.067137809187279,
+    "quality": 0.47765619607435333,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.10452523269970919,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9999427844131717,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.80045336355757,
+    "emitted_s": 7.067137809187279,
+    "quality": 0.5073090398477184,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.07225408936344682,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9999427844131717,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 6.80045336355757,
+    "emitted_s": 8.400560037335822,
+    "shadow_only": true,
+    "invalid_score": 0.1307502755047049,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9999427844131717,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.60064004266951,
+    "emitted_s": 9.86732448829922,
+    "quality": 0.4991714696254995,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.18110186000695164,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "中",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9998316308641181,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.60064004266951,
+    "emitted_s": 9.86732448829922,
+    "quality": 0.5395308513608243,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.06286550326926942,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9998316308641181,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 9.60064004266951,
+    "emitted_s": 11.26741782785519,
+    "shadow_only": true,
+    "invalid_score": 0.519368657818149,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "中",
+    "squat_support": 0.9998316308641181,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 12.400826721781451,
+    "emitted_s": 12.66751116741116,
+    "quality": 0.4191489399721225,
+    "backup": false,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "shallow_depth": {
+      "score": 0.07169189917199863,
+      "threshold": 0.75,
+      "hit": false,
+      "confidence": "低",
+      "suppressed": false
+     }
+    },
+    "suppressed": false,
+    "squat_support": 0.9998855172150964,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 12.400826721781451,
+    "emitted_s": 12.66751116741116,
+    "quality": 0.4990681391209364,
+    "interrupted": false,
+    "shadow_only": true,
+    "results": {
+     "forward_lean": {
+      "score": 0.07105017280783206,
+      "threshold": 0.6910711629340945,
+      "hit": false,
+      "confidence": "中"
+     }
+    },
+    "squat_support": 0.9998855172150964,
+    "accept_squat": true,
+    "source": "direct"
+   },
+   {
+    "bottom_s": 12.400826721781451,
+    "emitted_s": 13.60090672711514,
+    "shadow_only": true,
+    "invalid_score": 0.13354540153024252,
+    "threshold": 0.6644090193386708,
+    "flag": false,
+    "confidence": "低",
+    "squat_support": 0.9998855172150964,
+    "accept_squat": true,
+    "source": "direct"
+   }
+  ],
+  "summary": {
+   "samples": 157,
+   "seconds": 8.972412900009658,
+   "processed_hz": 17.498080142949174,
+   "compute_ms_p50_p95": [
+    47.042999998666346,
+    79.52235999400727
+   ],
+   "manual_selections": 1,
+   "status_counts": {
+    "locked": 157
+   },
+   "events": {
+    "shallow_depth_events": 5,
+    "shallow_depth_alerts": 0,
+    "forward_lean_events": 5,
+    "forward_lean_alerts": 0,
+    "whole_squat": 5
+   },
+   "short_only": false,
+   "station": true,
+   "stance": false,
+   "guard": "history",
+   "manual_return": false,
+   "review": {
+    "extra_flags": 0,
+    "additional_pose_calls": 0,
+    "accepted_supplements": 0,
+    "counts": {},
+    "live_alerts_from_review": 0
+   }
+  },
+  "rc": 0,
+  "wall_s": 10.4,
+  "stderr_tail": "[gate] Station.step patched=True\n"
+ }
+}

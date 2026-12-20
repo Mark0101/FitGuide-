@@ -183,7 +183,7 @@ def _gap(session, args):
         _HLAST[0] = h
         if h > _HMAX[0]: _HMAX[0] = h
     if _HMAX[0] > 0 and 0 < _HLAST[0] < float(os.environ.get('R6_ADAPT_T', '.90')) * _HMAX[0]:
-        return 1 / 15.
+        return 1. / float(os.environ.get('R6_ADAPT_HZ', '15'))
     return 1 / 7.5
 """
     _src = _src.replace('from runtime import TargetSession,load,cv2,np,ROOT', 'from runtime import TargetSession,load,cv2,np,ROOT\n' + _head)
@@ -253,6 +253,52 @@ if os.environ.get("R6_DIAG") == "1":
             return j
 
     _ver.VerifiedStation.step = _diag_step
+
+if os.environ.get("R6_DROP") == "1":
+    # tolerate short mid-squat pose dropouts: hold accumulated rows instead of finishing an interrupted event at once
+    import math as _math
+    import lean.lean_stream as _ls
+    _DROP_S = float(os.environ.get("R6_DROP_S", "0.35"))
+
+    def _push_drop(self, t, pose, track_id):
+        t = float(t)
+        if not _math.isfinite(t): raise ValueError("timestamp must be finite")
+        if self.view not in ("side", "diagonal") or track_id is None:
+            self.reset(); return
+        if self.track != track_id or self.prev is not None and (t <= self.prev or t - self.prev > .55):
+            self.reset(); self.track = track_id
+        x = _ls.describe(pose)
+        if x is None:
+            if self.mode == "gap" and len(self.rows) >= 3 and max(r[2] for r in self.rows) > 37:
+                if getattr(self, 'drop', None) is None:
+                    self.drop = t
+                if t - self.drop < _DROP_S:
+                    return
+                rows = self.rows; self.rows = []; self.drop = None; self.lock = True
+                if t - self.last >= .72:
+                    return self.finish(t, rows, True)
+            return
+        self.drop = None
+        self.prev = t
+        if x[0] < 18 and x[3] > 145 and x[1] < 26 and x[10] > 0:
+            self.ref = (self.ref + [x])[-10:]
+        signal = x[0] if self.mode == "thigh" else .50 * x[0] + .30 * (180. - x[3]) + .20 * x[1]
+        if self.lock:
+            if signal < 24: self.lock = False
+            return
+        if not self.rows and signal < 19: return
+        self.rows.append((t, x, signal))
+        if t - self.rows[0][0] > 6:
+            self.reset(); return
+        top = max(r[2] for r in self.rows)
+        if signal > max(12, top - 14): return
+        rows = self.rows
+        self.rows = []
+        self.lock = signal > 24
+        if top < 27 or len(rows) < 3 or t - self.last < .72: return
+        return self.finish(t, rows, False)
+
+    _ls.LeanStream.push = _push_drop
 
 video, view, px, py, report = sys.argv[1:6]
 sys.argv = ["monitor.py", "--video", video, "--view", view, "--point", px, py, "--report", report]
