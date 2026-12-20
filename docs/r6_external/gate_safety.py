@@ -19,8 +19,9 @@ if "gate" in V:
     import station as _st_mod
     _gsrc = open(LAB + "/lock/station.py", encoding="utf-8").read()
     _old = "        if min(look,short)>(.43 if lost else .62) or look>.74:return self.pause('uncertain')"
+    _cap = os.environ.get("R6_LOOK_CAP", ".74")
     _new = ("        gate=self.similarity(c[j]) if hasattr(self,'trusted') else 1.-look\n"
-            "        if gate<(.57 if lost else .66) or look>.74:return self.pause('uncertain')")
+            "        if gate<(.57 if lost else .66) or look>" + _cap + ":return self.pause('uncertain')")
     assert _old in _gsrc
     _gsrc = _gsrc.replace(_old, _new)
     _ns = {"__file__": LAB + "/lock/station.py", "__name__": "station_patched"}

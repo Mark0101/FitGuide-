@@ -84,7 +84,7 @@ if os.environ.get("R6_GATE") == "1":
     _old = "        if min(look,short)>(.43 if lost else .62) or look>.74:return self.pause('uncertain')"
     assert _old in _gsrc
     _new = ("        gate=self.similarity(c[j]) if hasattr(self,'trusted') else 1.-look\n"
-            "        if gate<(.57 if lost else .66) or look>.74:return self.pause('uncertain')")
+            "        if gate<(.57 if lost else .66) or look>" + os.environ.get('R6_LOOK_CAP', '.74') + ":return self.pause('uncertain')")
     _gsrc = _gsrc.replace(_old, _new)
     _ns = {"__file__": LAB + "/lock/station.py", "__name__": "station_patched"}
     exec(compile(_gsrc, LAB + "/lock/station.py", "exec"), _ns)
@@ -285,6 +285,32 @@ if os.environ.get("R6_THIN") == "1":
         return _desc(th, standing, idx)
     _ss2.describe = _desc_thin
 
+if os.environ.get("R6_STABLE") == "1":
+    # keep scorer streams across short re-lock token changes (stable stream id), instead of recreating the whole Session
+    import runtime as _rt_mod
+
+    def _up_stable(self, t, pose, token, unsafe=False):
+        G = float(os.environ.get("R6_STABLE_GAP", "0.55"))
+        if pose is None:
+            if self.last is None or t - self.last > G:
+                self.clear()
+            self.lost = True
+            return []
+        gap = self.lost or (self.token is not None and self.token != token)
+        fresh = self.scorer is None or self.last is None or not 0 < t - self.last <= G
+        if fresh:
+            self.scorer = _rt_mod.Session(None, self.view, _rt_mod.ROOT / 'quality_weights.json', True, 'shared')
+            self.sid = 0
+        self.last = t
+        self.token = token
+        self.lost = False
+        if gap:
+            self.downgrade_until = t + .6
+        events = self.scorer.score(t, pose, self.sid)
+        return [self.tag(e, t) for e in events]
+
+    _rt_mod.Feedback.update = _up_stable
+
 if os.environ.get("R6_DROP") == "1":
     # tolerate short mid-squat pose dropouts: hold accumulated rows instead of finishing an interrupted event at once
     import math as _math
@@ -330,6 +356,35 @@ if os.environ.get("R6_DROP") == "1":
         return self.finish(t, rows, False)
 
     _ls.LeanStream.push = _push_drop
+
+if os.environ.get("R6_QDBG") == "1":
+    import quality_live as _ql
+    _QDBG = open(os.environ.get("R6_QDBG_OUT", LAB + "/../qdbg.log"), "w", encoding="utf-8")
+
+    def _qpush(self, t, p, num):
+        pre = "phase=%s rows=%d top=%s armed=%s" % (self.detector.phase, len(self.detector.rows), getattr(self.detector, 'top', None), getattr(self.detector, 'armed', None))
+        if self.id != num or (self.previous is not None and not 0 < t - self.previous <= .55):
+            _QDBG.write("t=%.2f RESET id %s->%s prev_gap=%s pending=%s %s\n" % (t, self.id, num, None if self.previous is None else round(t - self.previous, 2), bool(self.pending), pre))
+            self.pending = None; self.history = []; self.detector.reset()
+        self.previous = t; self.id = num
+        e = self.detector.push(t, p, num)
+        x = _ql.frame(p)
+        result = None
+        if self.pending:
+            event, top = self.pending
+            if e or t - event['bottom_s'] >= 1.55 or (top and x is not None and x[0] > min(a[0] for a in top) + 12):
+                result = self.finish(t)
+                _QDBG.write("t=%.2f FINISH bottom=%s from_pending=%.2f -> %s\n" % (t, None if result is None else round(result['bottom_s'], 2), event['bottom_s'], 'EVENT' if result else 'dropped'))
+            elif x is not None: top.append(x)
+        if e:
+            self.pending = (e, [] if x is None else [x])
+            _QDBG.write("t=%.2f SQEVENT bottom=%.2f q=%.2f %s\n" % (t, e['bottom_s'], e['quality'], pre))
+        elif not self.pending:
+            _QDBG.write("t=%.2f push x=%s %s\n" % (t, None if x is None else round(x[0], 1), pre))
+        _QDBG.flush()
+        return result
+
+    _ql.Quality.push = _qpush
 
 video, view, px, py, report = sys.argv[1:6]
 sys.argv = ["monitor.py", "--video", video, "--view", view, "--point", px, py, "--report", report]
