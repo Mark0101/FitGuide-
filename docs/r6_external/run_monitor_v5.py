@@ -392,6 +392,46 @@ if os.environ.get("R6_QDBG") == "1":
 
     _ql.Quality.push = _qpush
 
+if os.environ.get("R6_RESAMP") == "1":
+    # rate-invariant scoring: resample LeanStream rows onto a 1/7.5 s grid anchored at the 15 Hz peak, then encode
+    import lean.lean_stream as _lsr
+    _orig_enc_r = _lsr.encode
+    _GR = 1. / 7.5
+
+    def _enc_resamp(rows, standing, mode):
+        if not rows:
+            return _orig_enc_r(rows, standing, mode)
+        k = max(range(len(rows)), key=lambda j: rows[j][2])
+        tp = rows[k][0]
+        k0 = int((rows[0][0] - tp) / _GR) - 1
+        k1 = int((rows[-1][0] - tp) / _GR) + 1
+        out = []
+        for m in range(k0, k1 + 1):
+            tt = tp + m * _GR
+            j = min(range(len(rows)), key=lambda j: abs(rows[j][0] - tt))
+            if abs(rows[j][0] - tt) <= 0.45 / 7.5:
+                if not out or out[-1] is not rows[j]:
+                    out.append(rows[j])
+        if len(out) >= 3:
+            rows = out
+        return _orig_enc_r(rows, standing, mode)
+
+    _lsr.encode = _enc_resamp
+
+if os.environ.get("R6_SCORE75") == "1":
+    # keep 15 Hz tracking/phase sampling, but feed scorer streams on a ~7.5 Hz grid (original calibration operating point)
+    import runtime as _rt75
+    _orig_up75 = _rt75.Feedback.update
+    _SP = float(os.environ.get("R6_SCORE75_S", "0.115"))
+
+    def _up75(self, t, pose, token, unsafe=False):
+        if (pose is not None and self.last is not None and not self.lost
+                and (self.token is None or self.token == token) and 0 <= t - self.last < _SP):
+            return []
+        return _orig_up75(self, t, pose, token, unsafe)
+
+    _rt75.Feedback.update = _up75
+
 video, view, px, py, report = sys.argv[1:6]
 sys.argv = ["monitor.py", "--video", video, "--view", view, "--point", px, py, "--report", report]
 runpy.run_path(LAB + "/focus/monitor.py", run_name="__main__")
