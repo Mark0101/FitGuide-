@@ -432,6 +432,16 @@ if os.environ.get("R6_SCORE75") == "1":
 
     _rt75.Feedback.update = _up75
 
+if os.environ.get("R6_PRIMARY") in ("weak", "local", "group"):
+    import group as _grp
+    _PRI = os.environ["R6_PRIMARY"]
+    _OrigGrouped = _grp.Grouped
+
+    def _G2(view, method, _o=_OrigGrouped, _p=_PRI):
+        return _o(view, _p if method == 'base' else method)
+
+    _grp.Grouped = _G2
+
 video, view, px, py, report = sys.argv[1:6]
 sys.argv = ["monitor.py", "--video", video, "--view", view, "--point", px, py, "--report", report]
 runpy.run_path(LAB + "/focus/monitor.py", run_name="__main__")
