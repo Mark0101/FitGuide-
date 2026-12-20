@@ -254,6 +254,37 @@ if os.environ.get("R6_DIAG") == "1":
 
     _ver.VerifiedStation.step = _diag_step
 
+if os.environ.get("R6_THIN") == "1":
+    # keep 15 Hz sampling for tracking/phase, but score features on a ~7.5 Hz grid of rows (original operating point)
+    import lean.lean_stream as _ls2
+    import shared.stream as _ss2
+    _GAP = 1. / 7.5
+
+    def _thin(seq, anchor_t, key):
+        if len(seq) <= 3:
+            return seq
+        out = {}
+        for p in seq:
+            cell = int(round(p[key] / _GAP))
+            d = abs(p[key] - anchor_t)
+            if cell not in out or d < abs(out[cell][key] - anchor_t):
+                out[cell] = p
+        return [out[k] for k in sorted(out)]
+
+    _enc = _ls2.encode
+    def _enc_thin(rows, standing, mode):
+        tp = max(rows, key=lambda r: r[2])[0]
+        return _enc(_thin(rows, tp, 0), standing, mode)
+    _ls2.encode = _enc_thin
+
+    _desc = _ss2.describe
+    def _desc_thin(rows, standing, index):
+        at = rows[index][0]
+        th = _thin(rows, at, 0)
+        idx = min(range(len(th)), key=lambda j: abs(th[j][0] - at))
+        return _desc(th, standing, idx)
+    _ss2.describe = _desc_thin
+
 if os.environ.get("R6_DROP") == "1":
     # tolerate short mid-squat pose dropouts: hold accumulated rows instead of finishing an interrupted event at once
     import math as _math
