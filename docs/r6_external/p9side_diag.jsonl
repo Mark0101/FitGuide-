@@ -1,0 +1,226 @@
+{"n_boxes": 0, "n_zone": 0, "dt": 0.067, "t": 0.333, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.067, "t": 0.333, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[89.8, 430.5, 232.0, 770.8]], "zone": [], "t": 0.867, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[89.8, 430.5, 232.0, 770.8]], "zone": [], "t": 0.867, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.133, "t": 1.267, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.267, "boxes": [[56.8, 435.7, 195.9, 765.3]], "zone": [], "t": 1.4, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[56.8, 435.7, 195.9, 765.3]], "zone": [], "t": 1.4, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.4, "boxes": [[61.1, 428.7, 182.5, 767.1]], "zone": [], "t": 1.533, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.267, "boxes": [[61.1, 428.7, 182.5, 767.1]], "zone": [], "t": 1.533, "reason": "missing", "quarantine": false}
+{"n_boxes": 2, "n_zone": 1, "dt": 0.533, "foot_dist": 0.016, "sim_eff": 0.957, "sim_raw": 0.957, "look": 0.055, "short": 0.049, "lost": true, "t": 1.667, "reason": "confirming", "quarantine": false}
+{"n_boxes": 2, "n_zone": 1, "dt": 0.4, "foot_dist": 0.016, "sim_eff": 0.957, "sim_raw": 0.957, "look": 0.055, "short": 0.049, "lost": true, "t": 1.667, "reason": "confirming", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[80.8, 413.9, 187.7, 776.7]], "zone": [], "t": 2.333, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[80.8, 413.9, 187.7, 776.7]], "zone": [], "t": 2.333, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.267, "boxes": [[79.1, 416.3, 182.3, 774.5]], "zone": [], "t": 2.467, "reason": "missing", "quarantine": false}
+{"n_boxes": 2, "n_zone": 1, "dt": 0.4, "foot_dist": 0.005, "sim_eff": 0.971, "sim_raw": 0.971, "look": 0.049, "short": 0.035, "lost": true, "t": 2.6, "reason": "confirming", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.533, "boxes": [[73.4, 418.9, 176.9, 773.8]], "zone": [], "t": 2.733, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.667, "boxes": [[38.0, 413.8, 211.8, 764.0]], "zone": [], "t": 2.867, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[38.0, 413.8, 211.8, 764.0]], "zone": [], "t": 2.867, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.8, "boxes": [[71.9, 395.1, 176.7, 761.5]], "zone": [], "t": 3.0, "reason": "missing", "quarantine": false}
+{"n_boxes": 2, "n_zone": 1, "dt": 0.933, "foot_dist": 0.007, "sim_eff": 0.97, "sim_raw": 0.97, "look": 0.047, "short": 0.042, "lost": true, "t": 3.133, "reason": "confirming", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[56.1, 424.8, 156.2, 771.2]], "zone": [], "t": 3.667, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.267, "boxes": [[56.2, 425.9, 155.2, 768.5]], "zone": [], "t": 3.8, "reason": "missing", "quarantine": false}
+{"n_boxes": 2, "n_zone": 1, "dt": 0.4, "foot_dist": 0.009, "sim_eff": 0.941, "sim_raw": 0.941, "look": 0.123, "short": 0.064, "lost": true, "t": 3.933, "reason": "confirming", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.133, "t": 4.333, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.133, "t": 4.333, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.267, "boxes": [[38.0, 443.7, 158.4, 767.6]], "zone": [], "t": 4.467, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.267, "boxes": [[38.0, 443.7, 158.4, 767.6]], "zone": [], "t": 4.467, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.4, "boxes": [[49.7, 432.6, 155.8, 770.8]], "zone": [], "t": 4.6, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.4, "boxes": [[49.7, 432.6, 155.8, 770.8]], "zone": [], "t": 4.6, "reason": "missing", "quarantine": false}
+{"n_boxes": 2, "n_zone": 1, "dt": 0.533, "foot_dist": 0.016, "sim_eff": 0.97, "sim_raw": 0.97, "look": 0.061, "short": 0.035, "lost": true, "t": 4.733, "reason": "confirming", "quarantine": false}
+{"n_boxes": 2, "n_zone": 1, "dt": 0.533, "foot_dist": 0.016, "sim_eff": 0.979, "sim_raw": 0.979, "look": 0.061, "short": 0.028, "lost": true, "t": 4.733, "reason": "confirming", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[51.9, 425.3, 154.5, 768.5]], "zone": [], "t": 5.267, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.2, "boxes": [[54.9, 423.7, 160.6, 770.2]], "zone": [], "t": 5.333, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.267, "boxes": [[56.9, 423.3, 160.9, 767.2]], "zone": [], "t": 5.4, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.333, "boxes": [[60.0, 426.8, 163.8, 764.4]], "zone": [], "t": 5.467, "reason": "missing", "quarantine": false}
+{"n_boxes": 2, "n_zone": 1, "dt": 0.4, "foot_dist": 0.013, "sim_eff": 0.961, "sim_raw": 0.961, "look": 0.087, "short": 0.045, "lost": true, "t": 5.533, "reason": "confirming", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[87.5, 434.8, 180.1, 765.0]], "zone": [], "t": 5.8, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[87.5, 434.8, 180.1, 765.0]], "zone": [], "t": 5.8, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.067, "boxes": [[86.7, 458.4, 194.1, 776.6]], "zone": [], "t": 6.133, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.067, "boxes": [[86.7, 458.4, 194.1, 776.6]], "zone": [], "t": 6.133, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.067, "boxes": [[90.7, 429.1, 202.2, 763.8]], "zone": [], "t": 6.267, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.067, "boxes": [[90.7, 429.1, 202.2, 763.8]], "zone": [], "t": 6.267, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.067, "boxes": [[94.6, 427.6, 213.3, 770.7]], "zone": [], "t": 6.4, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.067, "boxes": [[94.6, 427.6, 213.3, 770.7]], "zone": [], "t": 6.4, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.2, "boxes": [[105.8, 432.7, 191.0, 775.1]], "zone": [], "t": 6.533, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.2, "boxes": [[105.8, 432.7, 191.0, 775.1]], "zone": [], "t": 6.533, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 1, "dt": 0.333, "foot_dist": 0.017, "sim_eff": 0.947, "sim_raw": 0.947, "look": 0.056, "short": 0.031, "lost": true, "t": 6.667, "reason": "confirming", "quarantine": false}
+{"n_boxes": 1, "n_zone": 1, "dt": 0.333, "foot_dist": 0.017, "sim_eff": 0.947, "sim_raw": 0.947, "look": 0.056, "short": 0.03, "lost": true, "t": 6.667, "reason": "confirming", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.133, "t": 7.067, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.133, "t": 7.067, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.2, "t": 7.133, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.2, "t": 7.133, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.267, "t": 7.2, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.267, "t": 7.2, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.333, "t": 7.267, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.333, "t": 7.267, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.4, "t": 7.333, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.4, "t": 7.333, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.467, "t": 7.4, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.467, "t": 7.4, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.533, "t": 7.467, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.533, "t": 7.467, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.6, "t": 7.533, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.6, "t": 7.533, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.667, "t": 7.6, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.667, "t": 7.6, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.733, "t": 7.667, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.733, "t": 7.667, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.8, "t": 7.733, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.8, "t": 7.733, "reason": "missing", "quarantine": false}
+{"n_boxes": 2, "n_zone": 1, "dt": 0.867, "foot_dist": 0.011, "sim_eff": 0.976, "sim_raw": 0.976, "look": 0.07, "short": 0.053, "lost": true, "t": 7.8, "reason": "confirming", "quarantine": false}
+{"n_boxes": 2, "n_zone": 1, "dt": 0.867, "foot_dist": 0.011, "sim_eff": 0.976, "sim_raw": 0.976, "look": 0.07, "short": 0.051, "lost": true, "t": 7.8, "reason": "confirming", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.067, "t": 7.933, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.067, "t": 7.933, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[130.3, 426.1, 253.5, 773.7]], "zone": [], "t": 8.2, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[130.3, 426.1, 253.5, 773.7]], "zone": [], "t": 8.2, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.267, "boxes": [[135.9, 425.6, 263.0, 771.7]], "zone": [], "t": 8.333, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.267, "boxes": [[135.9, 425.6, 263.0, 771.7]], "zone": [], "t": 8.333, "reason": "missing", "quarantine": false}
+{"n_boxes": 2, "n_zone": 1, "dt": 0.4, "foot_dist": 0.02, "sim_eff": 0.965, "sim_raw": 0.965, "look": 0.107, "short": 0.061, "lost": true, "t": 8.467, "reason": "confirming", "quarantine": false}
+{"n_boxes": 2, "n_zone": 1, "dt": 0.4, "foot_dist": 0.02, "sim_eff": 0.965, "sim_raw": 0.965, "look": 0.107, "short": 0.06, "lost": true, "t": 8.467, "reason": "confirming", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.067, "t": 8.8, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.067, "t": 8.8, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.067, "t": 8.933, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.133, "t": 9.0, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.067, "t": 9.0, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.067, "t": 9.133, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.067, "t": 9.133, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.133, "t": 9.2, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.133, "t": 9.2, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.067, "t": 9.333, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[211.1, 360.5, 346.4, 772.3]], "zone": [], "t": 9.6, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[211.1, 360.5, 346.4, 772.3]], "zone": [], "t": 9.6, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[207.3, 353.3, 360.1, 773.1]], "zone": [], "t": 9.867, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[207.3, 353.3, 360.1, 773.1]], "zone": [], "t": 9.867, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.067, "boxes": [[206.6, 348.6, 378.4, 770.8]], "zone": [], "t": 10.0, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.067, "boxes": [[206.6, 348.6, 378.4, 770.8]], "zone": [], "t": 10.0, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.133, "t": 10.4, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.067, "t": 10.6, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.133, "t": 10.667, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.2, "t": 10.733, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.067, "t": 10.733, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.133, "t": 11.933, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.067, "t": 12.067, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.067, "t": 12.067, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.133, "t": 12.133, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.133, "t": 12.133, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.2, "t": 12.2, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.2, "t": 12.2, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.267, "t": 12.267, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 1, "dt": 0.333, "foot_dist": 0.015, "sim_eff": 0.974, "sim_raw": 0.974, "look": 0.216, "short": 0.141, "lost": true, "t": 12.333, "reason": "confirming", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.4, "t": 12.4, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 1, "dt": 0.467, "foot_dist": 0.008, "sim_eff": 0.987, "sim_raw": 0.987, "look": 0.083, "short": 0.063, "lost": true, "t": 12.467, "reason": "confirming", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.533, "t": 12.533, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 1, "dt": 0.6, "foot_dist": 0.005, "sim_eff": 0.965, "sim_raw": 0.965, "look": 0.061, "short": 0.046, "lost": true, "t": 12.6, "reason": "confirming", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.133, "t": 13.267, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.067, "boxes": [[208.6, 399.3, 382.8, 758.2]], "zone": [], "t": 13.867, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.067, "boxes": [[208.6, 399.3, 382.8, 758.2]], "zone": [], "t": 13.867, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.133, "t": 13.933, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.067, "t": 14.067, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[223.5, 436.3, 347.7, 762.4]], "zone": [], "t": 14.733, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[223.5, 436.3, 347.7, 762.4]], "zone": [], "t": 14.733, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.133, "t": 15.133, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.2, "t": 15.2, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.267, "t": 15.267, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.067, "t": 15.267, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.333, "t": 15.333, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.4, "t": 15.4, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.467, "t": 15.467, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 1, "dt": 0.533, "foot_dist": 0.025, "sim_eff": 0.931, "sim_raw": 0.931, "look": 0.183, "short": 0.088, "lost": true, "t": 15.533, "reason": "confirming", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.067, "t": 15.733, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.067, "t": 16.733, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.133, "t": 16.8, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.2, "t": 16.867, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[47.9, 445.1, 164.7, 815.0]], "zone": [], "t": 17.933, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[17.6, 513.7, 158.8, 836.9]], "zone": [], "t": 18.2, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.2, "boxes": [[22.8, 497.5, 163.1, 837.1]], "zone": [], "t": 18.267, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.067, "boxes": [[40.1, 468.5, 166.9, 838.3]], "zone": [], "t": 18.467, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[42.1, 498.3, 164.3, 833.4]], "zone": [], "t": 18.533, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.067, "boxes": [[42.6, 488.3, 163.2, 838.5]], "zone": [], "t": 18.8, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[15.2, 439.6, 151.6, 852.8]], "zone": [], "t": 19.267, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.2, "boxes": [[11.2, 444.0, 149.9, 851.1]], "zone": [], "t": 19.333, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.267, "boxes": [[4.4, 434.4, 145.3, 852.1]], "zone": [], "t": 19.4, "reason": "missing", "quarantine": false}
+{"n_boxes": 2, "n_zone": 1, "dt": 0.333, "foot_dist": 0.029, "sim_eff": 0.958, "sim_raw": 0.958, "look": 0.14, "short": 0.043, "lost": true, "t": 19.467, "reason": "confirming", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.4, "boxes": [[-1.3, 434.8, 134.2, 849.6]], "zone": [], "t": 19.533, "reason": "missing", "quarantine": false}
+{"n_boxes": 2, "n_zone": 1, "dt": 0.467, "foot_dist": 0.04, "sim_eff": 0.987, "sim_raw": 0.987, "look": 0.107, "short": 0.046, "lost": true, "t": 19.6, "reason": "confirming", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.533, "boxes": [[1.9, 460.6, 131.8, 857.5]], "zone": [], "t": 19.667, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.6, "boxes": [[-1.5, 439.4, 124.6, 861.9]], "zone": [], "t": 19.733, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.667, "boxes": [[-0.7, 493.5, 129.8, 859.7]], "zone": [], "t": 19.8, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.733, "boxes": [[-1.2, 473.0, 129.0, 866.0]], "zone": [], "t": 19.867, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.8, "boxes": [[-2.6, 456.5, 128.1, 865.4]], "zone": [], "t": 19.933, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.867, "boxes": [[-3.7, 433.4, 125.7, 870.7]], "zone": [], "t": 20.0, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.933, "boxes": [[-3.6, 430.2, 127.3, 871.2]], "zone": [], "t": 20.067, "reason": "missing", "quarantine": false}
+{"n_boxes": 2, "n_zone": 1, "dt": 1.0, "foot_dist": 0.041, "sim_eff": 0.971, "sim_raw": 0.971, "look": 0.094, "short": 0.045, "lost": true, "t": 20.133, "reason": "confirming", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.067, "boxes": [[-1.9, 473.9, 87.6, 873.6]], "zone": [], "t": 21.133, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.2, "boxes": [[-0.8, 426.2, 71.9, 884.0]], "zone": [], "t": 21.267, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.333, "boxes": [[-1.6, 496.5, 72.7, 906.2]], "zone": [], "t": 21.4, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.467, "t": 21.533, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.6, "boxes": [[-1.4, 493.6, 76.6, 924.6]], "zone": [], "t": 21.667, "reason": "missing", "quarantine": false}
+{"n_boxes": 2, "n_zone": 1, "dt": 0.733, "foot_dist": 0.051, "sim_eff": 0.942, "sim_raw": 0.942, "look": 0.229, "short": 0.114, "lost": true, "t": 21.8, "reason": "confirming", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.067, "boxes": [[4.2, 376.2, 151.2, 951.5]], "zone": [], "t": 22.933, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[6.0, 382.8, 261.7, 948.2]], "zone": [], "t": 23.0, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.2, "boxes": [[10.3, 383.5, 236.6, 943.7]], "zone": [], "t": 23.067, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.267, "boxes": [[9.3, 379.6, 217.2, 948.6]], "zone": [], "t": 23.133, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.333, "boxes": [[15.3, 389.2, 188.0, 943.9]], "zone": [], "t": 23.2, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.4, "boxes": [[15.6, 377.8, 240.9, 947.6]], "zone": [], "t": 23.267, "reason": "missing", "quarantine": false}
+{"n_boxes": 2, "n_zone": 1, "dt": 0.467, "foot_dist": 0.053, "sim_eff": 0.969, "sim_raw": 0.969, "look": 0.084, "short": 0.047, "lost": true, "t": 23.333, "reason": "confirming", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.067, "boxes": [[25.5, 380.2, 223.9, 949.3]], "zone": [], "t": 23.467, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.067, "boxes": [[82.5, 389.9, 234.7, 960.7]], "zone": [], "t": 24.067, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.067, "boxes": [[82.5, 389.9, 234.7, 960.7]], "zone": [], "t": 24.067, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[112.4, 394.4, 278.5, 963.8]], "zone": [], "t": 24.333, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[112.4, 394.4, 278.5, 963.8]], "zone": [], "t": 24.333, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.267, "t": 24.467, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.4, "boxes": [[140.3, 390.8, 291.5, 963.6]], "zone": [], "t": 24.6, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[140.3, 390.8, 291.5, 963.6]], "zone": [], "t": 24.6, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.533, "t": 24.733, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.267, "t": 24.733, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.667, "t": 24.867, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.4, "t": 24.867, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 1, "dt": 0.8, "foot_dist": 0.041, "sim_eff": 0.967, "sim_raw": 0.967, "look": 0.057, "short": 0.065, "lost": true, "t": 25.0, "reason": "confirming", "quarantine": false}
+{"n_boxes": 1, "n_zone": 1, "dt": 0.533, "foot_dist": 0.041, "sim_eff": 0.967, "sim_raw": 0.967, "look": 0.057, "short": 0.06, "lost": true, "t": 25.0, "reason": "confirming", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.067, "boxes": [[196.0, 398.3, 349.7, 984.1]], "zone": [], "t": 25.667, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.067, "boxes": [[196.0, 398.3, 349.7, 984.1]], "zone": [], "t": 25.667, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[193.7, 387.0, 399.5, 984.6]], "zone": [], "t": 25.933, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[193.7, 387.0, 399.5, 984.6]], "zone": [], "t": 25.933, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.267, "boxes": [[647.2, 441.8, 784.3, 894.9]], "zone": [], "t": 26.067, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.267, "boxes": [[647.2, 441.8, 784.3, 894.9]], "zone": [], "t": 26.067, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 1, "dt": 0.4, "foot_dist": 0.072, "sim_eff": 0.931, "sim_raw": 0.931, "look": 0.113, "short": 0.096, "lost": true, "t": 26.2, "reason": "confirming", "quarantine": false}
+{"n_boxes": 1, "n_zone": 1, "dt": 0.4, "foot_dist": 0.072, "sim_eff": 0.931, "sim_raw": 0.931, "look": 0.113, "short": 0.095, "lost": true, "t": 26.2, "reason": "confirming", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.533, "t": 26.333, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.533, "t": 26.333, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.667, "t": 26.467, "reason": "missing", "quarantine": false}
+{"n_boxes": 0, "n_zone": 0, "dt": 0.667, "t": 26.467, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 1, "dt": 0.8, "foot_dist": 0.046, "sim_eff": 0.958, "sim_raw": 0.958, "look": 0.071, "short": 0.059, "lost": true, "t": 26.6, "reason": "confirming", "quarantine": false}
+{"n_boxes": 1, "n_zone": 1, "dt": 0.8, "foot_dist": 0.046, "sim_eff": 0.958, "sim_raw": 0.958, "look": 0.071, "short": 0.056, "lost": true, "t": 26.6, "reason": "confirming", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.067, "boxes": [[144.4, 395.0, 335.7, 977.5]], "zone": [], "t": 26.933, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.067, "boxes": [[144.4, 395.0, 335.7, 977.5]], "zone": [], "t": 26.933, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.2, "boxes": [[142.9, 390.0, 336.3, 974.1]], "zone": [], "t": 27.067, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.2, "boxes": [[142.9, 390.0, 336.3, 974.1]], "zone": [], "t": 27.067, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.333, "boxes": [[143.1, 385.9, 344.8, 978.4]], "zone": [], "t": 27.2, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.333, "boxes": [[143.1, 385.9, 344.8, 978.4]], "zone": [], "t": 27.2, "reason": "missing", "quarantine": false}
+{"n_boxes": 2, "n_zone": 1, "dt": 0.467, "foot_dist": 0.022, "sim_eff": 0.954, "sim_raw": 0.954, "look": 0.077, "short": 0.051, "lost": true, "t": 27.333, "reason": "confirming", "quarantine": false}
+{"n_boxes": 2, "n_zone": 1, "dt": 0.467, "foot_dist": 0.022, "sim_eff": 0.954, "sim_raw": 0.954, "look": 0.077, "short": 0.051, "lost": true, "t": 27.333, "reason": "confirming", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[58.2, 569.5, 309.6, 981.0]], "zone": [], "t": 27.6, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[58.2, 569.5, 309.6, 981.0]], "zone": [], "t": 27.6, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.267, "boxes": [[103.5, 418.3, 248.3, 982.0]], "zone": [], "t": 27.733, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.267, "boxes": [[103.5, 418.3, 248.3, 982.0]], "zone": [], "t": 27.733, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.4, "boxes": [[87.7, 393.9, 247.8, 981.2]], "zone": [], "t": 27.867, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.4, "boxes": [[87.7, 393.9, 247.8, 981.2]], "zone": [], "t": 27.867, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.533, "boxes": [[56.8, 445.3, 226.7, 981.9]], "zone": [], "t": 28.0, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.533, "boxes": [[56.8, 445.3, 226.7, 981.9]], "zone": [], "t": 28.0, "reason": "missing", "quarantine": false}
+{"n_boxes": 2, "n_zone": 1, "dt": 0.667, "foot_dist": 0.056, "sim_eff": 0.97, "sim_raw": 0.97, "look": 0.053, "short": 0.046, "lost": true, "t": 28.133, "reason": "confirming", "quarantine": false}
+{"n_boxes": 2, "n_zone": 1, "dt": 0.667, "foot_dist": 0.056, "sim_eff": 0.97, "sim_raw": 0.97, "look": 0.053, "short": 0.045, "lost": true, "t": 28.133, "reason": "confirming", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[52.9, 391.0, 237.7, 969.3]], "zone": [], "t": 28.533, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[52.9, 391.0, 237.7, 969.3]], "zone": [], "t": 28.533, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.267, "boxes": [[52.9, 389.4, 224.4, 972.1]], "zone": [], "t": 28.667, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.4, "boxes": [[51.2, 392.0, 222.7, 975.6]], "zone": [], "t": 28.8, "reason": "missing", "quarantine": false}
+{"n_boxes": 2, "n_zone": 1, "dt": 0.533, "foot_dist": 0.024, "sim_eff": 0.974, "sim_raw": 0.974, "look": 0.121, "short": 0.077, "lost": true, "t": 28.933, "reason": "confirming", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[9.4, 396.8, 264.4, 977.2]], "zone": [], "t": 29.2, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.2, "boxes": [[45.2, 396.7, 213.6, 976.4]], "zone": [], "t": 29.267, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.067, "boxes": [[45.8, 394.0, 196.6, 969.8]], "zone": [], "t": 29.4, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.067, "boxes": [[45.8, 394.0, 196.6, 969.8]], "zone": [], "t": 29.4, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.133, "boxes": [[45.0, 391.2, 209.0, 979.5]], "zone": [], "t": 29.467, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.2, "boxes": [[52.6, 405.4, 176.5, 971.2]], "zone": [], "t": 29.533, "reason": "missing", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.267, "boxes": [[44.7, 391.6, 205.3, 970.6]], "zone": [], "t": 29.6, "reason": "missing", "quarantine": false}
+{"n_boxes": 2, "n_zone": 1, "dt": 0.333, "foot_dist": 0.054, "sim_eff": 0.967, "sim_raw": 0.967, "look": 0.111, "short": 0.04, "lost": true, "t": 29.667, "reason": "confirming", "quarantine": false}
+{"n_boxes": 1, "n_zone": 0, "dt": 0.4, "boxes": [[50.9, 386.7, 215.0, 969.2]], "zone": [], "t": 29.733, "reason": "missing", "quarantine": false}

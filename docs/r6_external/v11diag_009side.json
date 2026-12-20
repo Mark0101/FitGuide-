@@ -1,0 +1,36 @@
+{
+  "samples": 318,
+  "seconds": 22.536740600000485,
+  "processed_hz": 14.1102924173513,
+  "compute_ms_p50_p95": [
+    76.75675000064075,
+    85.35310999650392
+  ],
+  "manual_selections": 1,
+  "status_counts": {
+    "locked": 163,
+    "missing": 130,
+    "confirming": 25
+  },
+  "events": {
+    "shallow_depth_events": 5,
+    "shallow_depth_alerts": 1,
+    "forward_lean_events": 5,
+    "forward_lean_alerts": 0,
+    "whole_squat": 3
+  },
+  "short_only": false,
+  "station": true,
+  "stance": false,
+  "guard": "history",
+  "manual_return": false,
+  "review": {
+    "extra_flags": 6,
+    "additional_pose_calls": 81,
+    "accepted_supplements": 69,
+    "counts": {
+      "shallow_depth": 6
+    },
+    "live_alerts_from_review": 0
+  }
+}
