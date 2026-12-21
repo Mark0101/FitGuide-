@@ -28,6 +28,7 @@ outputs/
 /assets/*
 !/assets/FitGuide头像_最终版.png
 /miniprogram/assets/guide/
+/miniprogram/assets/voice/*.wav
 /make_zip.py
 .idea/
 .vscode/

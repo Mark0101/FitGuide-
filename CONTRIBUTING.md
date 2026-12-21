@@ -1,8 +1,10 @@
 # FitGuide 团队协作与首次上传
 
-## 2026-12-05 当前版本供同学使用
+## 当前开发版本
 
-仓库地址：`https://github.com/Mark0101/FitGuide-.git`。当前更新在`feature/easydl-quality-api`分支，对应[PR #1](https://github.com/Mark0101/FitGuide-/pull/1)。先在GitHub Desktop中Fetch最新提交，切换到该分支后Pull；评审合并后再统一使用`main`。不要用旧的本地文件覆盖新代码。有未提交改动时先自行提交或保存，再同步。
+仓库地址：`https://github.com/Mark0101/FitGuide-.git`。当前小程序 UI 对应体验候选版本 **0.4.1**，开发基线使用 `main`。本次已整合原功能分支与远端主分支的源码，后续任务从更新后的 `main` 创建开发分支。先保存自己的未提交改动，再通过 GitHub Desktop Fetch / Pull 同步。
+
+每次进入均先选训练等级，首次填写资料后进入主页，之后可在个人信息中修改。四个底栏入口为开始训练、视频评价、健身记录、个人信息。详见 [UI 改版与体验验收](docs/UI改版与体验验收.md)。
 
 小程序默认配置为`https://api.myfitguide.cn`和微信登录模式。使用真实接口需要有此小程序的开发／体验权限；在微信公众平台加入对应成员后，用自己的微信账号登录。AppID、模型ID和接口URL可以随源码共享，AppSecret、百度Key及登录令牌不在仓库中。
 

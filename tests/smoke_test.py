@@ -67,7 +67,7 @@ def exercise_server(photo, folder):
             request("/health", expected=401, auth=False)
             catalog = request("/api/exercises")
             ids = {x["id"] for x in catalog if x["live_supported"]}
-            assert {x["id"] for x in catalog if x["quality_supported"]} == {"squat", "barbell_row"}
+            assert {x["id"] for x in catalog if x["quality_supported"]} == {"squat", "barbell_row", "overhead_press"}
             assert ids == {"squat","deadlift","bench_press","dumbbell_lateral_raise","pull_up"}
             demos = request("/api/demo-videos")["items"]
             assert 5 <= len(demos) <= 15 and {d["exercise"] for d in demos} == ids
