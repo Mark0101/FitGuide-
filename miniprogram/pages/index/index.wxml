@@ -1,8 +1,11 @@
-<view class="welcome" style="height:{{layout.height}}px;">
-  <canvas wx:if="{{!finished}}" id="logo-canvas" type="2d" class="logo-stage" style="width:{{layout.width}}px;height:{{layout.width * .75}}px;left:{{lifting ? layout.finalLeft : 0}}px;top:{{lifting ? layout.finalTop : layout.introTop}}px;transform:scale({{lifting ? .54945054945 : 1}});" aria-label="fitguide Logo 动效" />
-  <image wx:if="{{finished}}" class="welcome-logo" src="/assets/startup/logo.png" mode="aspectFit" style="width:{{150 * layout.scale}}px;height:{{50 * layout.scale}}px;top:{{layout.logoTop}}px;" aria-label="fitguide" />
+<view class="welcome flow-page from-{{flowFrom}} {{motionPhase}} {{flowLeaving ? 'is-leaving' : ''}} to-{{flowOut}}" style="height:{{layout.height}}px;">
+  <canvas wx:if="{{!lifting}}" id="logo-canvas" type="2d" class="logo-stage" style="width:{{layout.width}}px;height:{{layout.width * .75}}px;top:{{layout.introTop}}px;" aria-label="fitguide Logo 动效" />
+  <image class="welcome-logo {{lifting ? (finished ? 'at-rest' : 'lift') : ''}}" src="/assets/startup/logo.png" mode="aspectFit" style="--lift-y:{{layout.liftY}}px;width:{{150 * layout.scale}}px;height:{{50 * layout.scale}}px;top:{{layout.logoTop}}px;" aria-label="fitguide" />
   <view class="welcome-copy {{copyShown ? 'is-shown' : ''}}" style="top:{{layout.copyTop}}px;"><text class="welcome-title">Stay Healthy</text><text class="welcome-title">With fitguide</text><text class="welcome-description">让每一次训练，都有方向。</text></view>
   <image class="welcome-art {{artShown ? 'is-shown' : ''}}" src="/assets/ui/welcome.png" mode="aspectFit" style="top:{{layout.artTop}}px;height:{{layout.artHeight}}px;" aria-label="三位正在拉伸的健身者与树木插画" />
   <view class="welcome-bottom {{actionShown ? 'is-shown' : ''}}" style="top:{{layout.buttonTop}}px;"><button class="welcome-start" bindtap="start" hover-class="touch">Get started <text>→</text></button><text class="welcome-caption">开启你的训练指引</text></view>
   <button class="sound-toggle" style="top:{{top + 12}}px;" bindtap="toggleSound" aria-label="{{muted ? '开启启动音效' : '关闭启动音效'}}">{{muted ? '♪̸' : '♪'}}</button>
+  <view wx:if="{{flowOut === 'level'}}" class="welcome-wipe" style="background:{{nextColor}}">
+    <image class="level-glyph" src="/assets/design/level-{{nextLevel}}.png" mode="aspectFit"/>
+  </view>
 </view>

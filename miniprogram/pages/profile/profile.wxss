@@ -1,0 +1,5 @@
+.form-shell{padding-bottom:calc(180rpx + env(safe-area-inset-bottom))}.form-back{margin-bottom:60rpx}.form-fields{margin-top:64rpx}
+
+/* Native inputs are removed while their tab is hidden on iOS. */
+.profile-input-value{display:block;width:100%;height:55rpx;line-height:55rpx;font-size:34rpx;color:inherit}
+.profile-input-value.placeholder{font-size:35rpx;opacity:.55}

@@ -1,8 +1,8 @@
 const tabs = [
-  {page:'equipment',text:'识别器械',icon:'scan'},
-  {page:'upload',text:'动作评价',icon:'dumbbell-nav'},
-  {page:'train',text:'计数与指引',icon:'bolt'},
-  {page:'logs',text:'健身历史',icon:'clock'}
+  {page:'home',text:'开始训练',icon:'training'},
+  {page:'upload',text:'视频评价',icon:'video'},
+  {page:'logs',text:'健身历史',icon:'history'},
+  {page:'profile',text:'个人信息',icon:'profile'}
 ]
 function recordView(record) {
   const {find}=require('./catalog'), exercise=find(record.exercise)

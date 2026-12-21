@@ -14,3 +14,5 @@ view,text,button,input,scroll-view{box-sizing:border-box}button{margin:0;line-he
 page{--lime:#dfea68;--lilac:#bda6e6;--paper:#faf8f3}.primary,.lime{background:#dfea68}.secondary,.lilac{background:#bda6e6}.paper{background:#faf8f3}.with-nav{padding-bottom:calc(196rpx + env(safe-area-inset-bottom))}.organic::before{display:none}.muted,.intro{font-size:28rpx}.small{font-size:25rpx}
 
 button.primary,button.secondary,button.quiet,button.dark-button{width:100%!important}
+
+@import "design.wxss";

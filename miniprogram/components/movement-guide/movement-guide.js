@@ -1,7 +1,7 @@
 const {movement}=require('../../lib/movements')
 Component({
   options:{styleIsolation:'apply-shared'},
-  properties:{exercise:{type:String,value:''}},
+  properties:{entering:Boolean,exercise:{type:String,value:''}},
   data:{frames:[],active:1,playing:false},
   observers:{exercise(id){this.stop();this.setData({frames:movement(id),active:1})}},
   lifetimes:{detached(){this.stop()}},pageLifetimes:{hide(){this.stop()}},

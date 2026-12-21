@@ -27,4 +27,5 @@ function skipRest(){
 }
 function url(s){return '/pages/live/live?id='+s.exercise+'&run='+s.runId+'&step='+s.index}
 function end(){wx.removeStorageSync(key)}
-module.exports={get,step,begin,advance,skipRest,url,end}
+function guideUrl(s){return '/pages/detail/detail?id='+s.exercise+'&run='+s.runId+'&step='+s.index}
+module.exports={get,step,begin,advance,skipRest,url,guideUrl,end}

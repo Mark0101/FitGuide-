@@ -1,0 +1,13 @@
+# Install matching torch / torchvision separately; do not mix this with app env.
+numpy==1.26.4
+scipy==1.17.1
+Pillow==13.0.0
+opencv-contrib-python==4.11.0.86
+requests==2.34.2
+scikit-learn==1.5.2
+rtmlib==0.0.16
+onnxruntime-gpu==1.23.2
+flatbuffers==25.12.19
+tqdm==4.67.1
+coloredlogs==15.0.1
+humanfriendly==10.0

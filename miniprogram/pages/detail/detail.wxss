@@ -1,1 +1,18 @@
 .movement-detail{padding:32rpx 30rpx;border-radius:50rpx}.movement-detail .h1{font-size:54rpx;padding-right:60rpx}.movement-detail .quiet{background:transparent;font-size:25rpx}.movement-detail .primary{margin-top:8rpx}
+
+page{background:#fff}.movement-detail{background:#f6f6f4;color:#171c1e;border:1rpx solid #eee}.movement-detail .primary{width:317rpx!important;height:143rpx;margin:12rpx auto 0}.movement-detail{animation:guide-enter 600ms cubic-bezier(.22,1,.36,1)}@keyframes guide-enter{from{opacity:0;transform:translateY(42rpx)}to{opacity:1;transform:none}}
+
+
+.detail-screen .movement-detail{position:relative;isolation:isolate}
+.detail-screen.from-plan .movement-detail{animation:none;background:transparent;border-color:transparent}
+.detail-screen.from-plan.measuring .movement-detail{opacity:0}
+.detail-screen.from-plan.arrive .movement-detail::before{content:"";position:absolute;inset:0;z-index:-1;background:#f6f6f4;border-radius:50rpx;animation:fly-in 780ms 265ms var(--travel) backwards,panel-shade 780ms 265ms ease backwards}
+@keyframes panel-shade{from{background:#171c1e}}
+.detail-screen.from-plan .movement-detail .h1{animation:enter-up 420ms 435ms var(--out) backwards}
+.detail-screen.from-plan .movement-detail .muted{animation:enter-up 370ms 330ms var(--out) backwards}
+.detail-screen.from-plan.arrive .movement-detail .primary{animation:fly-in 810ms 265ms var(--travel) backwards}
+.detail-screen.from-plan .movement-detail .primary text{animation:dissolve 380ms 765ms backwards}
+.detail-screen.from-plan .movement-detail .quiet{animation:enter-up 290ms 900ms var(--out) backwards}
+.detail-screen.from-live.measuring .movement-detail{opacity:0;animation:none}
+.detail-screen.from-live.arrive .movement-detail{animation:fly-in 795ms var(--travel) backwards}
+.detail-screen.from-live .movement-detail .primary,.detail-screen.from-live .movement-detail .quiet,.detail-screen.from-live .movement-detail .muted{animation:dissolve 320ms 355ms backwards}

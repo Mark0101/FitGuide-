@@ -2,7 +2,7 @@ const api=require('../../lib/api')
 const cloud=require('../../config').AUTH_MODE==='wechat'
 Page({
   data:{url:'',token:'',cloud,busy:false,feedback:'',ok:false,equipment:null},
-  onLoad(){this.setData(api.connection())},
+  onLoad(){require('../../lib/flow').enter(this);this.setData(api.connection())},
   change(e){this.setData({[e.currentTarget.dataset.key]:e.detail.value,feedback:''})},
   async connect(){
     if(this.data.busy)return

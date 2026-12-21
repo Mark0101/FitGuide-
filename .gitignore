@@ -22,6 +22,13 @@ outputs/
 /.codex/
 /.agents/
 /.aws/
+/.chart-data-*/
+/tmp/
+# Superseded drafts stay on the original workstation, outside source control.
+/assets/*
+!/assets/FitGuide头像_最终版.png
+/miniprogram/assets/guide/
+/make_zip.py
 .idea/
 .vscode/
 .DS_Store

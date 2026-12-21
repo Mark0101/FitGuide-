@@ -1,3 +1,4 @@
+const flow=require('../../lib/flow'),onboarding=require('../../lib/onboarding')
 Page({
   data:{top:24,lifting:false,copyShown:false,artShown:false,actionShown:false,finished:false,muted:false,layout:{}},
   onLoad(){
@@ -8,7 +9,8 @@ Page({
     const buttonTop=height-safeBottom-126*scale,artHeight=Math.max(110,Math.min(width*553/800,buttonTop-copyTop-185*scale));
     this.setData({top,layout:{width,height,scale,logoTop,copyTop,buttonTop,artHeight,
       artTop:Math.max(copyTop+150*scale,(copyTop+145*scale+buttonTop-artHeight)/2),
-      introTop:(height-width*.75)/2-4*scale,finalLeft:87.857142857*scale,finalTop:logoTop-53.607142857*scale}});
+      introTop:(height-width*.75)/2-4*scale,
+      liftY:height/2-9*scale-(logoTop+24*scale)}});
   },
   onReady(){
     this.loadTimeout=setTimeout(()=>{if(this.started===undefined){this.stop();this.complete()}},2500);
@@ -39,23 +41,29 @@ Page({
   },
   animate(){
     if(this.destroyed||this.hidden)return;const seconds=(Date.now()-this.started)/1000;
-    if(seconds<3.87){
+    if(seconds<3.04){
       const frame=Math.min(90,Math.floor(seconds*30000/1001)),sheet=Math.floor(frame/16),local=frame%16,image=this.sheets[sheet];
-      if(image){this.context.drawImage(image,(local%4)*640,Math.floor(local/4)*480,640,480,0,0,640,480);for(const key of Object.keys(this.sheets))if(Number(key)<sheet-1)delete this.sheets[key]}
+      if(image && frame!==this.lastFrame){this.lastFrame=frame;this.context.drawImage(image,(local%4)*640,Math.floor(local/4)*480,640,480,0,0,640,480);for(const key of Object.keys(this.sheets))if(Number(key)<sheet-1)delete this.sheets[key]}
       if(sheet<5)this.loadSheet(sheet+1).catch(()=>{});
     }
-    if(seconds>=3.04&&!this.data.lifting)this.setData({lifting:true});
+    if(seconds>=3.04&&!this.data.lifting){this.setData({lifting:true});this.sheets={}}
     if(seconds>=3.45&&!this.data.copyShown)this.setData({copyShown:true});
     if(seconds>=3.74&&!this.data.artShown)this.setData({artShown:true});
     if(seconds>=4.19&&!this.data.actionShown)this.setData({actionShown:true});
     if(seconds>=3.87&&!this.data.finished)this.setData({finished:true});
-    if(seconds<6)this.animation=setTimeout(()=>this.animate(),33);else this.sheets={};
+    if(seconds<4.19)this.animation=setTimeout(()=>this.animate(),33);
   },
   complete(){this.settled=true;if(!this.destroyed)this.setData({lifting:true,copyShown:true,artShown:true,actionShown:true,finished:true})},
   toggleSound(){const muted=!this.data.muted;this.setData({muted});if(this.audio)this.audio.volume=muted?0:1},
   stop(){clearTimeout(this.soundFallback);clearTimeout(this.loadTimeout);clearTimeout(this.animation);if(this.audio)this.audio.stop();this.sheets={};this.loading={}},
-  start(){this.stop();wx.redirectTo({url:'/pages/equipment/equipment'})},
-  onShow(){this.hidden=false},
+  start(){
+    if(this._flowLeaving)return
+    this.stop()
+    const nextLevel=onboarding.level()
+    this.setData({nextLevel,nextColor:onboarding.levels[nextLevel].color})
+    flow.go(onboarding.entry(),{replace:true})
+  },
+  onShow(){this.hidden=false;flow.show(this)},
   onHide(){this.hidden=true;this.stop();this.complete()},
   onUnload(){this.destroyed=true;this.stop();if(this.audio)this.audio.destroy()}
 })

@@ -9,7 +9,7 @@
     <button class="primary" bindtap="start">练习{{exercise.name}} ↗</button><button class="quiet spaced" bindtap="plan">训练计划</button>
   </view>
 </view>
-<function-nav selected="{{2}}" pushed="{{selectionOpen}}" />
+<function-nav selected="{{0}}" pushed="{{selectionOpen}}" />
 <card-sheet id="action-sheet" open="{{!!detail}}" bindclose="close"><view class="sheet-body" wx:if="{{detail}}">
   <text class="h1">{{detail.name}}</text><text class="muted">{{detail.equipmentText}}</text>
   <movement-guide id="movement" exercise="{{detail.id}}" />

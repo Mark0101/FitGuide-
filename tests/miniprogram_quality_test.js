@@ -5,6 +5,10 @@ const root = path.resolve(__dirname, '../miniprogram')
 let definition, route
 const storage = new Map()
 global.Page = value => { definition = value }
+global.getCurrentPages=()=>[]
+// This test verifies media/analysis guards; transition timing is covered separately.
+const timeout=global.setTimeout
+global.setTimeout=fn=>{fn();return 1}
 global.wx = {getStorageSync:k=>storage.get(k), redirectTo:o=>{route=o.url},navigateTo:o=>{route=o.url}}
 function mount(file) {
   delete require.cache[require.resolve(path.join(root,file))]
@@ -45,3 +49,4 @@ for(const file of ['pages/upload/upload.wxml','pages/review/review.wxml']) {
   assert.ok(fs.readFileSync(path.join(root,file),'utf8').includes('quality.findings'))
 }
 console.log('Three quality actions, video-only OHP, duration guards, saved review and retry: OK')
+global.setTimeout=timeout

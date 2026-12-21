@@ -1,0 +1,1 @@
+<view class="ring {{checked ? 'is-checked' : ''}}" aria-label="{{checked ? '填写完成' : '待填写'}}"><view class="tick" /></view>

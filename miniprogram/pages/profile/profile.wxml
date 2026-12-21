@@ -1,0 +1,2 @@
+<include src="./panel.wxml"/>
+<function-nav id="tabs" origin="{{navFrom === undefined ? -1 : navFrom}}" selected="{{3}}"/>

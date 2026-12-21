@@ -89,6 +89,6 @@ function call(path, options) {
   return promise
 }
 function navigate(page, id) {
-  wx.navigateTo({url: '/pages/' + page + '/' + page + (id ? '?id=' + encodeURIComponent(id) : '')})
+  require('./flow').go('/pages/' + page + '/' + page + (id ? '?id=' + encodeURIComponent(id) : ''))
 }
 module.exports = { call, connection, setConnection, navigate }

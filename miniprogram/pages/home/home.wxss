@@ -1,0 +1,23 @@
+page{background:#fff}.home{height:100vh;position:relative;overflow:hidden}.home-art{position:absolute;top:max(10.2%,140rpx);left:0;width:100%;height:59.8%}.object{position:absolute;transform-origin:50% 50%}.dumbbell{width:61%;height:45.55%;left:6.15%;top:8.7%;transform:rotate(-26deg)}.kettlebell{width:38.7%;height:50%;left:52.56%;top:28%;transform:rotate(17deg)}.sneaker{width:71.54%;height:38.4%;left:14.62%;top:62.5%;transform:rotate(-14deg)}.dot{position:absolute;border-radius:50%}.dot-one{width:34rpx;height:34rpx;left:88%;top:12%;background:#e4f06a}.dot-two{width:26rpx;height:26rpx;left:6.5%;top:69%;background:#393dff}.dot-three{width:34rpx;height:34rpx;left:9%;bottom:1%;background:#cdb8f1}.dot-four{width:22rpx;height:22rpx;right:6%;bottom:2%;background:#202425}.home-title{position:absolute;top:72.2%;left:0;right:0;text-align:center;font-size:65rpx;font-weight:500;letter-spacing:-2.8rpx;line-height:1.2}.start-button{position:absolute;left:35.64%;top:80.8%;width:28.72%;height:6.75%;background:#171c1e;border-radius:999rpx;padding:17rpx 56rpx;display:flex;align-items:center;justify-content:center}.start-button image{width:58rpx;height:58rpx}.arriving .dumbbell{animation:dumbbell-enter 1100ms cubic-bezier(.22,1,.36,1) both}.arriving .kettlebell{animation:kettlebell-enter 1050ms 160ms cubic-bezier(.22,1,.36,1) both}.arriving .sneaker{animation:sneaker-enter 950ms 320ms cubic-bezier(.22,1,.36,1) both}.arriving .home-title,.arriving .start-button{animation:home-copy 700ms 600ms both}@keyframes dumbbell-enter{from{opacity:0;transform:translate3d(-170rpx,-300rpx,0) rotate(-100deg)}to{opacity:1;transform:rotate(-26deg)}}@keyframes kettlebell-enter{from{opacity:0;transform:translate3d(300rpx,-160rpx,0) rotate(85deg)}to{opacity:1;transform:rotate(17deg)}}@keyframes sneaker-enter{from{opacity:0;transform:translate3d(40rpx,340rpx,0) rotate(30deg)}to{opacity:1;transform:rotate(-14deg)}}@keyframes home-copy{from{opacity:0;transform:translateY(32rpx)}to{opacity:1;transform:translateY(0)}}
+
+
+.home.measuring .start-button{animation:none;opacity:0}
+.home.arriving.arrive .start-button{animation:fly-in 535ms var(--travel) backwards}
+.home.arriving .start-button image{animation:dissolve 250ms 240ms backwards}
+.home.arriving .dot{animation:dissolve 500ms 520ms backwards}
+.home.arriving .dumbbell{animation-delay:125ms}
+.home.arriving .kettlebell{animation-delay:290ms}
+.home.arriving .sneaker{animation-delay:465ms}
+.home.arriving .home-title{animation-delay:735ms}
+.home.from-live.arrive .start-button{animation:fly-in 830ms var(--travel) backwards,finish-shade 830ms ease backwards}
+@keyframes finish-shade{from{background:#fff}}
+.home-nav-arrival{animation:dissolve 365ms 360ms backwards}
+/* Keep one compositor timeline, including when a tap reverses the motion. */
+.stage,.track,.scene{position:absolute;inset:0;height:100vh;background:#fff;overflow:hidden}
+.moving .track{transition:transform 360ms cubic-bezier(.28,.25,.2,1)}
+.track{overflow:visible}
+.scene{overflow-y:auto;overscroll-behavior:contain;visibility:hidden;pointer-events:none}
+.scene.alongside,.scene.current{visibility:visible}
+.scene.current{pointer-events:auto}
+.stage:not(.moving) .track,.stage:not(.moving) .scene{transform:none!important}
+.modal-open .scene.current{overflow:hidden}

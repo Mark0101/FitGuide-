@@ -1,12 +1,55 @@
-.capture{padding:32rpx 28rpx}
-.capture-title{display:block;font-size:45rpx;font-weight:800;line-height:1.15;margin:8rpx 0 10rpx}
-.capture-art{width:100%;height:245rpx}
-.capture .outline{color:#121113}
-.capture .buttons button{padding-left:12rpx;padding-right:12rpx;font-size:26rpx}
-.photo{position:relative;width:100%;overflow:hidden;border-radius:24rpx;background:#29252f}
-.photo-image{position:absolute;left:0;top:0;width:100%}
-.detection{position:absolute;border:3rpx solid #ddfc32;background:rgba(221,252,50,.1);pointer-events:none}
-.detection-label{position:absolute;left:0;top:0;background:#121113;color:#ddfc32;font-size:21rpx;padding:4rpx 7rpx;white-space:nowrap}
-.selection-row{display:flex;align-items:center;justify-content:space-between;gap:14rpx;margin:16rpx 0 24rpx}
-.selection-row>text{flex:1;min-width:0}
-.selection-row button{font-size:24rpx;padding:18rpx 20rpx;min-height:70rpx}
+.gear-screen:not(.show-result){height:100vh;display:flex;flex-direction:column;padding:0 46rpx calc(248rpx + env(safe-area-inset-bottom))}
+.gear-screen:not(.show-result)>.gear-head{margin:0 -46rpx}
+.gear-main,.gear-display{flex:1;min-height:0;display:flex;flex-direction:column}
+.gear-main{overflow-y:auto}
+.gear-display{min-height:370rpx}
+.gear-display image{width:100%;height:0;min-height:0;display:block}
+.gear-display .sports-title{flex: .73;margin:0 auto 5rpx 0;object-position:left}
+.gear-hero{flex:1;margin:0 0 2vh}
+.gear-actions{display:flex;justify-content:space-between;gap:22rpx}
+.gear-actions button.gear-pill{flex:1;min-width:0;width:calc(50% - 11rpx)!important;margin:0!important;aspect-ratio:126/57;border-radius:999rpx;background:#111;color:#fff;font-size:28rpx;font-weight:500;display:flex;align-items:center;justify-content:center;gap:18rpx;padding:0}
+.gear-pill text,.continue-pill text{font-size:34rpx}
+.camera-pill view{display:flex;align-items:center;gap:18rpx}
+.gear-actions .gear-pill[disabled],.gear-footer .continue-pill[disabled]{background:#e6e6e6;color:#999;opacity:1}
+.gear-actions button.cancel-pill{background:#f0f0f0;color:#171c1e}
+.section-row{display:flex;align-items:center;font-size:31rpx;font-weight:600;margin:1.6vh 0 0}
+.section-row .small{margin-left:auto}
+.section-row button.privacy-link{width:60rpx!important;margin:0!important;font-size:27rpx;color:#777;background:transparent;padding:8rpx;line-height:1}
+.gear-footer{position:fixed;z-index:10;left:46rpx;right:46rpx;bottom:calc(130rpx + env(safe-area-inset-bottom));height:118rpx;background:white;display:flex;align-items:center;gap:10rpx;border-top:2rpx solid #e6e6e4}
+.gear-footer .muted{font-size:21rpx;flex:none}
+.gear-footer .error{position:absolute;bottom:100%;left:0;right:0;font-size:23rpx}
+.selected-gear{display:flex;flex:1;min-width:0;flex-wrap:wrap;align-items:center;gap:6rpx 8rpx;line-height:1}
+.selected-chip{display:inline-flex;align-items:center;vertical-align:middle;border:2rpx solid #dededb;border-radius:80rpx;gap:5rpx;padding:7rpx 13rpx 7rpx 7rpx;white-space:nowrap;font-size:21rpx;line-height:1.2;color:#171c1e;background:#fff;animation:chip-enter 360ms cubic-bezier(.22,1,.36,1) backwards}
+.selected-chip image{width:35rpx;height:29rpx}
+.gear-footer button.continue-pill{flex:none;display:flex;align-items:center;justify-content:center;gap:12rpx;width:178rpx!important;height:81rpx;border-radius:999rpx;background:#171c1e;color:white;font-weight:500;font-size:26rpx;margin:0!important;padding:0;transition:background 220ms,color 220ms}
+@keyframes chip-enter{from{opacity:0;transform:translateY(14rpx) scale(.9)}}
+@media(min-aspect-ratio:9/17){.section-row{margin:6rpx 0 0}.gear-hero{margin-bottom:10rpx}.gear-display{min-height:320rpx}.gear-actions button.gear-pill{flex:0 0 42%;margin:auto!important}}
+.result-page{animation:result-reveal 500ms cubic-bezier(.22,1,.36,1)}.result-back{width:66rpx;height:66rpx;margin-bottom:14rpx;padding:10rpx;background:transparent}.result-back image{width:46rpx;height:46rpx}.result-heading{display:block;font-size:55rpx;font-weight:800;margin-bottom:25rpx}.photo-card{position:relative;overflow:hidden;border-radius:48rpx;background:#f2f2f2}.photo-frame{position:relative;margin:auto;width:100%;height:32vh;overflow:hidden}.photo-frame>image{position:absolute;left:0;top:0;width:100%;height:100%}.detect-box{position:absolute;border:2rpx solid #b1cd50}.detect-box text{position:absolute;left:0;top:0;background:#171c1e;color:#e1ed72;white-space:nowrap;font-size:24rpx;padding:7rpx 12rpx}.recognizing{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.7);font-size:30rpx}.result-labels{display:flex;flex-wrap:wrap;gap:15rpx;margin:28rpx 0}.result-actions{margin-top:34rpx}.result-notice{margin-top:24rpx;line-height:1.6}@keyframes result-reveal{from{opacity:0;transform:translateY(36rpx)}to{opacity:1;transform:translateY(0)}}
+
+
+@media(max-aspect-ratio:3/5){.gear-screen.from-home .gear-main{overflow:visible}}
+.gear-screen.from-home:not(.show-result) .gear-display{z-index:2}
+.gear-screen.from-home.measuring .camera-pill{opacity:0}
+.gear-screen.from-home.arrive .camera-pill{position:relative;z-index:3;animation:fly-in 670ms 275ms var(--travel) backwards}
+.gear-screen.from-home.arrive .camera-pill view{animation:dissolve 280ms 530ms backwards}
+.gear-screen.from-home .sports-title,.gear-screen.from-home .gear-hero,.gear-screen.from-home .album-pill,.gear-screen.from-home .section-row,.gear-screen.from-home .gear-footer{animation:enter-up 550ms 245ms var(--out) backwards}
+.gear-screen.from-home .gear-hero{animation-delay:310ms}
+.gear-screen.from-home .album-pill{animation-delay:375ms}
+.gear-screen.from-home .section-row,.gear-screen.from-home .gear-footer{animation-delay:425ms}
+.gear-screen.from-home .deck-host{animation:deck-fade 480ms 345ms backwards}
+@keyframes deck-fade{from{opacity:0}}
+.gear-screen .result-page{animation:slide-field 520ms var(--out) backwards}
+
+.result-page .photo-card{animation:photo-in 620ms var(--out) backwards}
+.result-page .result-actions{animation:enter-up 415ms 150ms var(--out) backwards}
+@keyframes photo-in{from{opacity:0;transform:scaleY(.48);transform-origin:50% 0}}
+
+
+.return-photo{position:fixed;z-index:45;border-radius:44rpx;background:#f2f2f2;pointer-events:none}
+.return-photo.moving{animation:fly-in 600ms cubic-bezier(.42,0,.58,1) reverse both,photo-out 600ms linear both}
+.return-photo.moving.into-chip{animation-duration:660ms,660ms}
+@keyframes photo-out{0%,70%{opacity:1}100%{opacity:0}}
+.gear-screen.from-photo .gear-main{animation:photo-back 540ms 50ms var(--out) backwards}
+.gear-screen.from-photo .selected-chip{animation-delay:390ms}
+@keyframes photo-back{from{opacity:.1;transform:translate3d(-52rpx,0,0)}}
+@media(min-aspect-ratio:9/17){.result-page .result-heading{font-size:42rpx;margin-bottom:12rpx}.result-page .result-actions{margin-top:14rpx}.result-page .result-labels{margin:16rpx 0}}

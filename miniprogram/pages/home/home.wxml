@@ -1,0 +1,36 @@
+<view class="stage {{moving ? 'moving' : ''}} {{pushed ? 'modal-open' : ''}}">
+  <view class="track" id="track" bindtransitionend="settle" style="transform:translate3d({{(slots[panel] || 0) * -100}}%,0,0)">
+    <view class="scene {{panel === 'home' ? 'current' : slots.home !== undefined ? 'alongside' : ''}}" style="transform:translate3d({{(slots.home || 0) * 100}}%,0,0)" aria-hidden="{{panel !== 'home'}}">
+      <view class="home {{entrance ? 'arriving' : ''}} flow-page from-{{flowFrom}} {{motionPhase}} {{flowLeaving ? 'is-leaving' : ''}} to-{{flowOut}}">
+        <view wx:if="{{motionPhase === 'measuring' && anchorStyle}}" class="motion-anchor" style="{{anchorStyle}}"/>
+        <view class="home-art">
+          <view class="dot dot-one"/>
+          <view class="dot dot-two"/>
+          <view class="dot dot-three"/>
+          <view class="dot dot-four"/>
+          <image class="object dumbbell" src="/assets/design/dumbbell.png" mode="aspectFit"/>
+          <image class="object kettlebell" src="/assets/design/kettlebell.png" mode="aspectFit"/>
+          <image class="object sneaker" src="/assets/design/sneaker.png" mode="aspectFit"/>
+        </view>
+        <text class="home-title">Start Training</text>
+        <button class="start-button" style="{{buttonFlight}}" bindtap="start" aria-label="开始训练"><image src="/assets/design/start-white.png" /></button>
+      </view>
+    </view>
+    <view class="scene {{panel === 'equipment' ? 'current' : slots.equipment !== undefined ? 'alongside' : ''}}" style="transform:translate3d({{(slots.equipment || 0) * 100}}%,0,0)" aria-hidden="{{panel !== 'equipment'}}">
+      <equipment-panel wx:if="{{warm || position === 1}}" id="equipment" visible="{{position === 1}}" bindnavstate="navState"/>
+    </view>
+    <view class="scene {{panel === 'upload' ? 'current' : slots.upload !== undefined ? 'alongside' : ''}}" style="transform:translate3d({{(slots.upload || 0) * 100}}%,0,0)" aria-hidden="{{panel !== 'upload'}}">
+      <upload-panel wx:if="{{warm || position === 2}}" id="upload" visible="{{position === 2}}" bindnavstate="navState"/>
+    </view>
+    <view class="scene {{panel === 'logs' ? 'current' : slots.logs !== undefined ? 'alongside' : ''}}" style="transform:translate3d({{(slots.logs || 0) * 100}}%,0,0)" aria-hidden="{{panel !== 'logs'}}">
+      <logs-panel wx:if="{{warm || position === 3}}" id="logs" visible="{{position === 3}}" bindnavstate="navState"/>
+    </view>
+    <view class="scene {{panel === 'profile' ? 'current' : slots.profile !== undefined ? 'alongside' : ''}}" style="transform:translate3d({{(slots.profile || 0) * 100}}%,0,0)" aria-hidden="{{panel !== 'profile'}}">
+      <profile-panel wx:if="{{warm || position === 4}}" id="profile" visible="{{position === 4}}" bindnavstate="navState"/>
+    </view>
+  </view>
+</view>
+<view class="{{entrance ? 'home-nav-arrival' : ''}}">
+  <function-nav id="tabs" embedded return-home="{{panel === 'equipment'}}" selected="{{tab}}" locked="{{locked}}" pushed="{{pushed}}" bindswitchtab="switchTab"/>
+</view>
+<privacy-sheet id="privacy"/>

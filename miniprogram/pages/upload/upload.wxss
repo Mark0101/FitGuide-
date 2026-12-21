@@ -1,1 +1,12 @@
-.wrap>.row .section{margin-top:5rpx}.exercise-card .art{height:235rpx}.exercise-card .pill{background:#121113;color:#fff;font-size:22rpx}.finding{border-bottom:1rpx solid #504956;padding:22rpx 0}.finding:last-child{border-bottom:0}
+.evaluation-action{display:flex;align-items:center;justify-content:space-between;margin:25rpx 0 36rpx}.evaluation-action>view{flex:1}.evaluation-action .h1{font-size:45rpx;margin-bottom:12rpx}.evaluation-action image{width:220rpx;height:190rpx}.evaluation-pill{width:317rpx;max-width:100%;height:143rpx;background:#171c1e;color:#fff;border-radius:999rpx;font-size:28rpx;font-weight:500;display:flex;align-items:center;justify-content:center;gap:20rpx;margin:25rpx 0}.evaluation-pill text{font-size:35rpx}.evaluation-pill[disabled]{background:#ddd;color:#999}.media-card{padding:28rpx;background:#f6f6f4;border-radius:48rpx}.skeleton{width:100%;height:370rpx;border-radius:32rpx;background:#f0f0f0}.evaluation-results{margin-top:46rpx;animation:feedback-enter 600ms cubic-bezier(.22,1,.36,1)}.result-finding{padding:30rpx 22rpx;border-radius:36rpx;background:#f4f4f3;display:flex;align-items:flex-start;gap:22rpx;margin:20rpx 0}.finding-index{background:#e5ecbe;border-radius:50%;width:60rpx;height:60rpx;line-height:60rpx;text-align:center;font-size:25rpx}.finding-arrow{font-size:33rpx}.analysis-progress text{display:block;margin:20rpx 0;font-size:24rpx}.progress-track{height:7rpx;border-radius:99rpx;background:#ddd;overflow:hidden}.progress-track>view{height:100%;background:#171c1e;transition:width 300ms ease}@keyframes feedback-enter{from{opacity:0;transform:translateY(50rpx)}to{opacity:1;transform:translateY(0)}}
+
+
+.from-upload.measuring .evaluation-action{opacity:0}
+.from-upload.arrive .evaluation-action{animation:fly-in 680ms 245ms var(--travel) backwards,card-color 730ms 245ms ease backwards;border-radius:42rpx}
+@keyframes card-color{from{background:#eee}}
+.from-upload .evaluation-action>view,.from-upload .media-card{animation:enter-up 440ms 280ms var(--out) backwards}
+.from-upload .media-card{animation-delay:540ms}
+.result-finding{animation:enter-up 380ms var(--out) backwards}
+.evaluation-results .evaluation-pill{animation:enter-up 300ms 530ms var(--out) backwards}
+
+.sports-title.aligned-title{height:auto;transform:translateX(-.367647%)}

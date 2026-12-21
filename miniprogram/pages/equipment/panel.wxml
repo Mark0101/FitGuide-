@@ -1,0 +1,29 @@
+<view class="gear-screen flow-page from-{{flowFrom}} {{motionPhase}} {{flowLeaving ? 'is-leaving' : ''}} to-{{flowOut}} {{resultMode ? 'show-result' : ''}}"><view wx:if="{{motionPhase === 'measuring' && anchorStyle}}" class="motion-anchor" style="{{anchorStyle}}"/>
+  <view class="gear-head stack-surrounding {{selectionOpen ? 'is-pushed' : ''}}">
+    <page-header title="{{resultMode ? '识别结果' : '识别器械'}}" section="GEAR / 01" back="{{!resultMode}}" />
+  </view>
+  <block wx:if="{{!resultMode}}">
+    <view class="gear-main">
+      <view class="gear-display stack-surrounding {{selectionOpen ? 'is-pushed' : ''}}">
+        <image class="sports-title" src="/assets/design/gear-title.png" mode="aspectFit" aria-label="KNOW YOUR GEAR."/>
+        <image class="gear-hero" src="/assets/ui/barbell.png" mode="aspectFit"/>
+        <view class="gear-actions">
+          <button class="gear-pill camera-pill" style="{{buttonFlight}}" data-source="camera" bindtap="choose" disabled="{{busy}}"><view>拍照识别 <text>→</text></view></button>
+          <button class="gear-pill album-pill" data-source="album" bindtap="choose" disabled="{{busy}}">从相册选 <text>→</text></button>
+        </view>
+        <view class="section-row"><text>手选器械</text><button class="privacy-link" bindtap="settings" aria-label="识别与照片使用说明">ⓘ</button><text class="muted small">05 / 可多选</text></view>
+      </view>
+      <view class="deck-host"><exercise-deck id="gear-picker" items="{{choices}}" variant="equipment" selected="{{selected}}" disabled="{{busy}}" bindexpandchange="pickerState" bindselect="chooseEquipment"/></view>
+    </view>
+    <view class="gear-footer stack-surrounding {{selectionOpen ? 'is-pushed' : ''}}">
+      <text wx:if="{{error}}" class="error">{{error}}</text>
+      <text class="muted">{{selected.length ? '已选' : '尚未选择器械'}}</text>
+      <view class="selected-gear">
+        <view wx:for="{{selected}}" wx:key="*this" data-gear="{{item}}" class="selected-chip"><image src="{{icons[item]}}" mode="aspectFit"/>{{item}}</view>
+      </view>
+      <button class="continue-pill" disabled="{{!selected.length || busy}}" bindtap="use">继续 <text>→</text></button>
+    </view>
+  </block>
+  <view wx:else class="wrap with-nav"><view class="result-page"><button class="result-back" bindtap="cancelResult" aria-label="取消并返回"><image src="/assets/design/back.png"/></button><text class="result-heading">YOUR GEAR.</text><view class="photo-card"><view class="photo-frame" style="{{file.frame}}"><image src="{{file.path}}" mode="aspectFit" bindload="imageReady" binderror="imageError"/><view wx:for="{{result.detections}}" wx:key="id" class="detect-box" style="{{item.style}}"><text>{{item.label || item.name}} {{item.percent}}%</text></view></view><view wx:if="{{busy || checking}}" class="recognizing">{{progress < 100 ? '识别中 · '+ progress +'%' : '识别中…'}}</view></view><view class="result-labels"><view wx:for="{{pending}}" wx:key="*this" class="selected-chip"><image src="{{icons[item]}}" mode="aspectFit"/>{{item}}</view><text wx:if="{{result && !pending.length}}" class="muted">未识别到支持的器械，可返回手选。</text></view><text class="error" wx:if="{{error}}">{{error}}</text><view class="gear-actions result-actions"><button class="gear-pill cancel-pill" bindtap="cancelResult">取消 <text>×</text></button><button class="gear-pill" bindtap="confirmResult" disabled="{{busy || !pending.length}}">确认 <text>→</text></button></view><text class="muted small result-notice">识别结果需由你确认；置信度不代表识别正确率。</text><button wx:if="{{error && file}}" class="quiet spaced" bindtap="recognizeFile">重试识别</button></view></view>
+</view>
+<image wx:if="{{returnPhoto}}" class="return-photo {{returnPhoto.moving ? 'moving' : ''}} {{returnPhoto.confirmed ? 'into-chip' : ''}}" src="{{returnPhoto.path}}" style="{{returnPhoto.frame}}{{returnPhoto.flight}}" mode="aspectFit"/>

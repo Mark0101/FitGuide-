@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "disableScroll": true,
+  "usingComponents": {
+    "privacy-sheet": "/components/privacy/privacy",
+    "equipment-panel": "/pages/equipment/panel",
+    "upload-panel": "/pages/upload/panel",
+    "logs-panel": "/pages/logs/panel",
+    "profile-panel": "/pages/profile/panel"
+  }
+}

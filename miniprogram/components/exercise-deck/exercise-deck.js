@@ -98,7 +98,7 @@ Component({
       if(this.data.disabled || this.data.phase!=='open')return
       if(this.data.variant==='equipment'){
         const selected=this.data.draftSelected.slice()
-        if(selected.length)this.close(()=>this.triggerEvent('select',{selected}))
+        this.close(()=>this.triggerEvent('select',{selected}))
         return
       }
       const index=typeof value==='number'?value:this.data.active,item=this.data.cards[index]

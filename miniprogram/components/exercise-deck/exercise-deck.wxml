@@ -1,10 +1,10 @@
 <wxs module="motion" src="./motion.wxs" />
-<view class="deck">
+<view class="deck {{variant === 'equipment' ? 'gear-deck' : ''}}">
   <view wx:if="{{front}}" class="stack-trigger {{disabled ? 'is-disabled' : ''}}" style="opacity:{{mounted ? 0 : 1}};" bindtap="expand" hover-class="stack-pressed" role="button" aria-expanded="{{mounted}}" aria-disabled="{{disabled}}" aria-label="展开卡片选择">
     <view wx:if="{{back2}}" class="stack-back stack-back-two {{back2.theme}}" />
     <view wx:if="{{back1}}" class="stack-back stack-back-one {{back1.theme}}" />
     <view class="stack-front organic {{front.theme}}">
-      <view class="stack-copy"><text class="stack-name">{{front.name || front.title}}</text><text wx:if="{{variant === 'history'}}" class="stack-kicker">{{front.date}}</text><text class="stack-hint">↗</text></view>
+      <view class="stack-copy"><text wx:if="{{front.kicker}}" class="stack-kicker">{{front.kicker}}</text><text class="stack-name">{{front.name || front.title}}</text><text wx:if="{{variant === 'history'}}" class="stack-kicker">{{front.date}}</text><text class="stack-hint">↗</text></view>
       <image class="stack-art" src="{{front.art}}" mode="aspectFit" />
     </view>
   </view>
@@ -32,7 +32,7 @@
       </swiper>
       <view class="picker-footer">
         <view class="deck-controls"><button class="deck-arrow" bindtap="previous" disabled="{{disabled || phase !== 'open' || active === 0}}" aria-label="上一张卡片">‹</button><text class="deck-position">{{active + 1}} / {{cards.length}}</text><button class="deck-arrow" bindtap="next" disabled="{{disabled || phase !== 'open' || active === cards.length - 1}}" aria-label="下一张卡片">›</button></view>
-        <button class="primary picker-confirm" bindtap="confirm" disabled="{{disabled || phase !== 'open' || variant === 'equipment' && !draftSelected.length}}">{{variant === 'equipment' ? '使用选中的 ' + draftSelected.length + ' 类器械' : variant === 'history' ? '查看这次记录' : '选择 · ' + (cards[active].name || cards[active].title)}} ↗</button>
+        <button class="primary picker-confirm" bindtap="confirm" disabled="{{disabled || phase !== 'open'}}">{{variant === 'equipment' ? '确认选择 · ' + draftSelected.length : variant === 'history' ? '查看这次记录' : '选择 · ' + (cards[active].name || cards[active].title)}} →</button>
       </view>
     </view>
   </view>

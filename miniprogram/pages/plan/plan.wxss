@@ -1,1 +1,23 @@
+.plan-page{padding-top:calc(60rpx + env(safe-area-inset-top))}.plan-page .form-title{font-size:55rpx}.plan-page .form-back{margin-bottom:60rpx}.plan-page .form-subtitle{font-size:36rpx}.action-capsules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26rpx;margin:88rpx 0 44rpx}.action-capsule{position:relative;width:100%;box-sizing:border-box;height:96rpx;border-radius:999rpx;background:#171c1e;color:#fff;display:flex;justify-content:center;align-items:center;padding:12rpx 16rpx;font-size:27rpx;animation:action-arrive 500ms cubic-bezier(.22,1,.36,1)}.remove-action{position:absolute;right:-5rpx;top:-12rpx;width:42rpx;height:42rpx;border-radius:50%;border:4rpx solid #fff;background:#171c1e;color:#fff;line-height:31rpx;font-size:34rpx;padding:0}.plan-page .form-fields{margin-top:0}.plan-page .input-shell{margin-bottom:38rpx}.plan-page .form-submit{margin-top:65rpx;transition:background-color .18s}.plan-page button.form-submit[disabled]{background:#e6e6e6;color:#777;opacity:1}.plan-page button.form-submit.is-busy[disabled]{background:#333;color:#fff}.plan-page input{font-size:39rpx}@keyframes action-arrive{from{opacity:0;transform:translate3d(0,-35rpx,0) scale(.92)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
 
+
+.plan-page.from-equipment.measuring .action-capsule,.plan-page.from-equipment.measuring .form-submit{opacity:0;animation:none}
+.plan-page.from-equipment.arrive .action-capsule{animation-name:move-chip;animation-duration:780ms;animation-timing-function:cubic-bezier(.42,0,.58,1);animation-fill-mode:backwards}
+@keyframes move-chip{
+  0%{transform:translate3d(var(--dx,0px),var(--dy,250px),0) scale(var(--sx,.5),var(--sy,.5));background:#fff;border:1px solid #dededb}
+  100%{transform:translate3d(0,0,0) scale(1);background:#171c1e}
+}
+.plan-page.from-equipment .action-capsule>text{animation:dissolve 325ms 550ms backwards}
+.plan-page.from-equipment .remove-action{animation:enter-up 220ms 1035ms var(--out) backwards}
+.plan-page.from-equipment.arrive .form-submit{animation:fly-in 885ms 265ms var(--travel) backwards}
+.plan-page.from-equipment .form-submit text{animation:dissolve 285ms 810ms backwards}
+.plan-page.from-equipment .form-back,.plan-page.from-equipment .form-title,.plan-page.from-equipment .form-subtitle,.plan-page.from-equipment .input-shell{animation:enter-up 350ms var(--out) backwards}
+.plan-page.from-equipment .form-title{animation-delay:60ms}
+.plan-page.from-equipment .form-subtitle{animation-delay:145ms}
+.plan-page.from-equipment .input-shell:nth-child(1){animation-delay:850ms}
+.plan-page.from-equipment .input-shell:nth-child(2){animation-delay:970ms}
+.plan-page.from-equipment .input-shell:nth-child(3){animation-delay:1090ms}
+.plan-page.from-equipment .input-check{animation:marker-pop 300ms 1255ms cubic-bezier(.32,2.32,.61,.27) backwards}
+.plan-page.from-equipment .input-shell:nth-child(2) .input-check{animation-delay:1395ms}
+.plan-page.from-equipment .input-shell:nth-child(3) .input-check{animation-delay:1535ms}
+@keyframes marker-pop{from{opacity:0;transform:translateY(-50%) scale(.3)}}

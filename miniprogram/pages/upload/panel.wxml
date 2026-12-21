@@ -1,0 +1,2 @@
+<view class="stack-surrounding {{selectionOpen ? 'is-pushed' : ''}}"><page-header id="header" title="视频评价"/></view>
+<view class="wrap with-nav"><include src="./picker.wxml"/></view>

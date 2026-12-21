@@ -1,0 +1,5 @@
+# Use the Notebook's compatible GPU torch/torchvision pair; do not replace CUDA wheels here.
+numpy==1.26.4
+opencv-python-headless==4.11.0.86
+scikit-learn==1.5.2
+matplotlib>=3.8,<4
