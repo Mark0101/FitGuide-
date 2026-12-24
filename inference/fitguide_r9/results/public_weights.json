@@ -1,0 +1,111 @@
+{
+  "models": {
+    "shallow_depth": {
+      "mean": [
+        0.2762175346850696
+      ],
+      "scale": [
+        0.4351167377771077
+      ],
+      "coef": [
+        1.1915113748967174
+      ],
+      "bias": 0.0156346470247033,
+      "threshold": 0.52,
+      "task": "shallow_depth",
+      "features": [
+        "knee_hip_over_shin_y"
+      ],
+      "eligible": 400,
+      "train_n": 391,
+      "positive": 134,
+      "by_source": {
+        "z2": 176,
+        "z3": 215
+      },
+      "cv_tp": 111,
+      "cv_fp": 25,
+      "production_enabled": false
+    },
+    "forward_lean": {
+      "mean": [
+        41.52555158793523,
+        14.350428291913337,
+        17.573012458293228,
+        27.93394836627975
+      ],
+      "scale": [
+        11.021792077559118,
+        12.919362359044401,
+        11.096232754963125,
+        11.547991063104778
+      ],
+      "coef": [
+        0.5069381311863456,
+        0.38338439320373535,
+        1.0703647676347117,
+        0.45910298157669316
+      ],
+      "bias": -0.08862156133833458,
+      "threshold": 0.66,
+      "task": "forward_lean",
+      "features": [
+        "trunk",
+        "trunk_minus_shin",
+        "trunk_minus_0.3_thigh",
+        "trunk_minus_0.5_shin"
+      ],
+      "eligible": 227,
+      "train_n": 174,
+      "positive": 101,
+      "by_source": {
+        "z3": 174
+      },
+      "cv_tp": 64,
+      "cv_fp": 9,
+      "production_enabled": false
+    },
+    "knee_valgus": {
+      "mean": [
+        0.9206592860811936,
+        -0.1434814876500777,
+        1.3572092953861323,
+        0.18931373815315108
+      ],
+      "scale": [
+        0.32632354657150603,
+        0.4983272187485205,
+        0.5337816340373385,
+        0.2925639592512449
+      ],
+      "coef": [
+        -0.9005955472572656,
+        -0.820736028464565,
+        -0.15869254701186963,
+        0.4870388532321273
+      ],
+      "bias": 0.03325619965240133,
+      "threshold": 0.32,
+      "task": "knee_valgus",
+      "features": [
+        "knee_over_ankle",
+        "knee_minus_ankle_over_hip",
+        "knee_over_hip",
+        "max_medial_offset"
+      ],
+      "eligible": 217,
+      "train_n": 210,
+      "positive": 106,
+      "by_source": {
+        "z3": 210
+      },
+      "cv_tp": 100,
+      "cv_fp": 9,
+      "production_enabled": false
+    }
+  },
+  "scope": "shadow_only",
+  "accepted": false,
+  "production_enabled": false,
+  "features_sha256": "3ad64fec01cc643b9f778e47fa05a99adfbbd85e0faccfb305cfc683f7e3858d"
+}

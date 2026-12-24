@@ -1,0 +1,34 @@
+{
+  "accepted": false,
+  "production_enabled": false,
+  "scope": "shadow_only",
+  "public_weights_sha256": "3968f394f257d8047d396b559a54e927dfb24c32fbada5635812d2b54fd9604b",
+  "model": {
+    "mean": [
+      0.26855576640200635,
+      0.4918167696618808
+    ],
+    "scale": [
+      1.8495578693229127,
+      1.026057941210585
+    ],
+    "coef": [
+      0.9310419127453436,
+      0.43616497167412677
+    ],
+    "bias": 0.002393489890662903,
+    "task": "shallow_depth",
+    "feature_names": [
+      "R7_logit",
+      "public_depth_logit"
+    ],
+    "threshold": 0.6100000000000001,
+    "train_n": 175,
+    "positive": 137,
+    "cv_tp": 89,
+    "cv_fp": 2,
+    "cv_r7_fp_limit": 2,
+    "cv_r7_tp": 84,
+    "production_enabled": false
+  }
+}

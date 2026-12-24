@@ -1,0 +1,140 @@
+{
+  "version": "8.1",
+  "binding": {
+    "results/singlephone_weights.json": "3ad600bc2f1065fed1c913c2df9211db3a186af3246fae6f6568b4ec08f1b18a",
+    "results/public_weights.json": "3968f394f257d8047d396b559a54e927dfb24c32fbada5635812d2b54fd9604b",
+    "results/phone_view_weights.json": "87a39564d6a86a2d342ea48e20b6ce85314f76bcd64e5a952597ba97e40a8346"
+  },
+  "models": {
+    "shallow_depth": {
+      "geometry": {
+        "mean": [
+          0.48153438297293655,
+          0.32684270299301876,
+          0.3908264905273359,
+          66.4509724361608
+        ],
+        "scale": [
+          0.3931286022358466,
+          0.21010265048382964,
+          0.20390344296526278,
+          41.488827261870654
+        ],
+        "features": [
+          "hip_knee_y_over_shin_y",
+          "rel_hip_drop",
+          "hip_width_shin",
+          "knee_flexion_proxy"
+        ],
+        "threshold": 0.4500000000000001,
+        "task": "shallow_depth",
+        "bias": -0.006157778060051165,
+        "coef": [
+          0.749727187942134,
+          -0.3926249011015449,
+          0.27705750938571944,
+          -0.3075632690813146
+        ]
+      },
+      "history_weight": 0.1085124924160374,
+      "persistence": 0.8884291187739464,
+      "strong_pos": 0.4012948183493995,
+      "strong_neg": -0.7200068480726892
+    },
+    "forward_lean": {
+      "geometry": {
+        "mean": [
+          41.52555158793523,
+          14.350428291913337,
+          17.573012458293228,
+          27.93394836627975
+        ],
+        "scale": [
+          11.021792077559118,
+          12.919362359044401,
+          11.096232754963125,
+          11.547991063104778
+        ],
+        "features": [
+          "trunk",
+          "trunk_minus_shin",
+          "trunk_minus_0.3_thigh",
+          "trunk_minus_0.5_shin"
+        ],
+        "threshold": 0.66,
+        "task": "forward_lean",
+        "bias": 0.4392303115825444,
+        "coef": [
+          0.38422736805063085,
+          -0.34405198856368896,
+          0.9949968818166804,
+          -0.2843681144099288
+        ]
+      },
+      "history_weight": 0.1085124924160374,
+      "persistence": 0.9343968095712861,
+      "strong_pos": 0.0,
+      "strong_neg": 0.0
+    }
+  },
+  "production_enabled": false,
+  "training": {
+    "shallow_depth": {
+      "n": 120,
+      "positive": 99,
+      "persons": 13,
+      "negative_people": 4,
+      "positive_people": 9,
+      "delta": [
+        0.05178069425314432,
+        -0.28865564882831984,
+        0.15935261703239206,
+        -0.1824810948213948,
+        0.00923730433874705
+      ],
+      "transitions": [
+        [
+          79,
+          6
+        ],
+        [
+          6,
+          217
+        ]
+      ]
+    },
+    "forward_lean": {
+      "n": 274,
+      "positive": 12,
+      "persons": 15,
+      "negative_people": 13,
+      "positive_people": 3,
+      "delta": [
+        -0.1227107631357147,
+        -0.7274363817674243,
+        -0.07536788581803121,
+        -0.743471095986622,
+        0.527851872920879
+      ],
+      "transitions": [
+        [
+          292,
+          1
+        ],
+        [
+          0,
+          15
+        ]
+      ]
+    },
+    "shared_context": {
+      "n": 98,
+      "positive": 82,
+      "weight": 0.1085124924160374
+    }
+  },
+  "choice": {
+    "shallow_depth": "sequence",
+    "forward_lean": "r7"
+  }
+}
