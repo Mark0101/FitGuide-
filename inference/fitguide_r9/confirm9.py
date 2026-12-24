@@ -63,6 +63,7 @@ class Confirm:
         if not any(abs(r['t']-b)<.07 for r in direct):return no('bottom')
         if not all(link(p,q) for p,q in zip(window,window[1:])):return no('motion')
         verdict['arms'].append('matched')
+        verdict['pose_checks']=sorted({r['agreement'] for r in window if r.get('agreement')})
         # Re-score the contiguous, verified history including real weak-box poses.
         # No model state is shared with the original alert. Never interpolate joints.
         while i>0 and t-rows[i-1]['t']<=2.5 and link(rows[i-1],rows[i]):i-=1
@@ -80,6 +81,11 @@ class Confirm:
 
     def step(self,f,events):
         t=f['t'];out=[];prev=self.history[-1] if self.history else None
+        if prev is not None and f['token'] != prev['token']:
+            self.history.clear()
+            if self.pending:
+                out.append(dict(self.pending[0],reason='cancelled'))
+                self.pending=None
         self.history.append(f)
         if self.pending is not None:
             v,n=self.pending;self.pending=None
@@ -100,6 +106,13 @@ class Confirm:
             if v['reason']=='pending':self.pending=(v,2)
             else:out.append(v)
         return out
+
+    def anchored(self, frame, bottom):
+        """Require a clear direct observation at both the turn and decision."""
+        if frame['kind'] != 'direct':
+            return False
+        return any(row['kind'] == 'direct' and row['token'] == frame['token']
+                   and abs(row['t'] - bottom) < .07 for row in self.history)
 
     def finish(self):
         v=self.pending;self.pending=None
@@ -123,8 +136,13 @@ class Phone9(Capture):
         f,modified=routed(self.latest,events,alt)
         for e,m in zip(events,modified,strict=True):
             if LEAN in m.get('r81_research',{}):
+                baseline=e['r81_research'][LEAN]['would_display']
+                eligible=m['r81_research'][LEAN]['would_display']
+                anchored=self.verify.anchored(f,e['bottom_s'])
+                if eligible and not baseline:
+                    eligible=anchored
                 e['r9_angle_study']=dict(view=alt,guarded_view=f['view'],shadow_only=True,
-                    baseline=e['r81_research'][LEAN]['would_display'],candidate=m['r81_research'][LEAN]['would_display'])
+                    baseline=baseline,candidate=bool(eligible),direct_anchors=anchored)
         updates=self.verify.step(f,modified)
         return events+self.messages(t,updates)
     def finish(self):

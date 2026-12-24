@@ -29,7 +29,9 @@ class View9:
     def reset(self):
         self.token=self.last=self.stamp=None;self.place='unknown';self.buf=deque(maxlen=15)
     def push(self,t,pose,token,state):
-        if state in ('expired','unselected'):self.reset();return 'unknown'
+        if state in ('expired','unselected') or token is None:self.reset();return 'unknown'
+        if token != self.token or (self.last is not None and t <= self.last):
+            self.reset()
         if pose is None or self.token!=token or self.last is None or not 0<t-self.last<=.28:
             self.buf.clear()
         self.last=t;self.token=token

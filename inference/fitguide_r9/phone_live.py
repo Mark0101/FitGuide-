@@ -17,13 +17,17 @@ class PhoneSession(Shadow):
         super().__init__(net,'diagonal',weights(folder))
     def reset(self):
         super().reset();self.router.reset();self.guide=None;self.last_guide=None;self.placement=None;self.placement_time=None
+        self.placement_token = None
     def step(self,t,img,point=None,*,det=None):
         events=super().step(t,img,point,det=det)
         p=self.primary;ok=self.state=='locked' and p.source=='direct' and self.last_clear==t
-        self.guide=self.router.push(t,p.last_pose if ok else None,p.selector.generation)
-        # Camera placement is a session property, not a tracker identity token.
-        # Keep a recent standing-view observation across the brief occlusions at
-        # the bottom of the squat. No identity or pose data is carried by it.
+        token = p.selector.generation
+        if token != self.placement_token:
+            self.router.reset()
+            self.placement = self.placement_time = self.last_guide = None
+            self.placement_token = token
+        self.guide=self.router.push(t,p.last_pose if ok else None,token)
+        # Bridge a brief occlusion only within the same track generation.
         if self.guide['view']!='unknown':
             self.placement=self.guide['view'];self.placement_time=t-float(self.guide.get('age_s',0.))
         if self.state in ('expired','unselected') or self.placement_time is not None and t-self.placement_time>5.:

@@ -15,6 +15,19 @@ def contained(boxes,h):
     if np.any(inter<.75*np.maximum(1.,smaller)) or np.any(abs(boxes[:,3]-top[3])>.10*h):return boxes
     return top[None]
 
+def same_pose(primary, alternate, height):
+    """Check a possible duplicate in image coordinates, without fitting a transform."""
+    if not np.isfinite(height) or height <= 0:
+        return False
+    a, b = primary[BODY], alternate[BODY]
+    if not np.isfinite(a).all() or not np.isfinite(b).all():
+        return False
+    visible = np.minimum(a[:, 2], b[:, 2]) >= .25
+    if visible.sum() < 6 or not visible.reshape(4, 2).any(1).all():
+        return False
+    distance = np.linalg.norm(a[visible, :2] - b[visible, :2], axis=1) / height
+    return bool(np.median(distance) <= .035 and distance.max() <= .09)
+
 def observe(s,t,img,det):
     p=s.primary;tr=p.selector
     info=dict(t=float(t),state=s.state,token=int(tr.generation),view=s.guide['view'],
@@ -27,7 +40,17 @@ def observe(s,t,img,det):
     near=(np.abs((boxes[:,0]+boxes[:,2])*.5-tr.position[0])<.45*tr.height)
     floor=np.abs(boxes[:,3]-tr.initial_bottom)<.32*tr.height
     boxes=boxes[near&floor]
-    if s.solo_review:boxes=contained(boxes,tr.height)
+    alternate = None
+    if s.solo_review:
+        boxes=contained(boxes,tr.height)
+    elif (len(boxes)==2 and not tr.quarantine and
+          info['view'] in ('diagonal', 'front')):
+        # Two overlapping crops may describe one squat. Never fuse two
+        # strong detections. The second pose is used only as a veto.
+        top=contained(boxes,tr.height)
+        if len(top)==1:
+            alternate=boxes[1-int(np.argmax(boxes[:,4])),:4]
+            boxes=top
     if len(boxes)!=1:return dict(info,reason='multiple' if len(boxes)>1 else 'absent')
     b=boxes[0,:4]
     if p.source=='direct' and s.state=='locked' and s.last_clear==t:
@@ -48,6 +71,12 @@ def observe(s,t,img,det):
     else:return dict(info,reason='no_support')
     xy=feet(pose); q=float(np.median(pose[BODY,2]))
     if xy is None or not np.isfinite(pose).all() or q<.38:return dict(info,reason='joints')
+    if alternate is not None:
+        other=s.net.estimate(img,[alternate])[0][0]
+        s.extra_pose+=1
+        if not same_pose(pose,other,tr.height):
+            return dict(info,reason='pose_conflict')
+        info['agreement']='nested_boxes'
     return dict(info,kind=kind,pose=pose.copy(),foot=xy.copy(),span=float(tr.height),reason='ok',quality=q)
 
 class Capture(Phone81):

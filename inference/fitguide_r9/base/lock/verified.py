@@ -8,12 +8,20 @@ from station import SameBottom,np
 class VerifiedStation(SameBottom):
     capacity=30
     def similarity(self,c):
-        return float(np.max(np.asarray(self.trusted)@c))/2.
+        scores = np.asarray(self.trusted) @ c
+        # Recovery needs two past matches, or three when multiple people
+        # are visible. Never count the current observation as a vote.
+        if self.quarantine or self.state in ('ambiguous', 'uncertain', 'confirming'):
+            votes = min(3 if self.crowded else 2, len(scores) // 2 + 1)
+            return float(np.partition(scores, -votes)[-votes]) / 2.
+        return float(np.max(scores)) / 2.
     def start(self,t,boxes,colors,j,pose):
         super().start(t,boxes,colors,j,pose)
         self.trusted=deque([colors[j].copy()],maxlen=self.capacity)
         self.quarantine=False
+        self.crowded = len(boxes) > 1
     def step(self,t,b,c,valid,poses):
+        self.crowded = len(b) > 1
         if self.quarantine and self.state not in ('expired','unselected','confirming'):
             self.state='uncertain'
         mismatch=False
