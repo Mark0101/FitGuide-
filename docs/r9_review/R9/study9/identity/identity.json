@@ -1,0 +1,1614 @@
+{
+  "window_s": 0.6,
+  "sampling_hz": 7.5,
+  "sequences": {
+    "KITTI-17": {
+      "frames": 109,
+      "boxes": 321,
+      "pose_calls": 319,
+      "cache_sha": "ac6d1c9f46cbc1572af4ce1c517cef37c3e3f16e80b587560dc213670f640b94",
+      "gt_sha": "2ce74cd1b86b43efc71705ab8962223197e7abf0307bd230527f0cb3f3d5fef3"
+    },
+    "ETH-Pedcross2": {
+      "frames": 448,
+      "boxes": 1914,
+      "pose_calls": 1906,
+      "cache_sha": "75600736cb675e766745b8598e3a5df908a01742019f7e924337d03e05b9197c",
+      "gt_sha": "17bd74ff423236fa16e2e94dcd23a1e3c88d0f19c3e13981e04a948c02965af4"
+    },
+    "ETH-Bahnhof": {
+      "frames": 536,
+      "boxes": 1138,
+      "pose_calls": 1136,
+      "cache_sha": "a24a69835bd295244860ec4fce0ecfc869d31720e3c97cb5e82ac268e388d471",
+      "gt_sha": "4ee87de7e4cca09dd54755fb3ce5127ae18a5be360eabd7585e55e1face3cd00"
+    },
+    "ADL-Rundle-8": {
+      "frames": 164,
+      "boxes": 272,
+      "pose_calls": 271,
+      "cache_sha": "2c898bd2cef0d061fee517eb8a7670a0063d001db3582f4d1127c5d7e9cc5011",
+      "gt_sha": "4635507e9fba8b2bc5c330e66f2103e5759b20615c198ac96ee51d995992a9c2"
+    }
+  },
+  "sha256": {
+    "lock\\verified.py": "4c92671e2d08701250d23286017a6da8aabdf7a94610a4d0541076a21beac685",
+    "lock\\station.py": "205fc1500d610eb28ebf59e1f90bb5f73790f77c5d427c0105f53592385feb40",
+    "lock\\evaluate.py": "dfed6603c8f059d588f94cad8ddcb0109ca6be2e5f5fb2ba995a71988d8c6f15",
+    "lock\\target.py": "dd7631209ab00dcd5aa0d1d1e52ff96fdd18cc6e79f415ca431538243ed475c6",
+    "lock\\observe.py": "b1af2e126c8c74d590231e242912ccc7634eafd5d0e061598d1e235f19fb9620",
+    "models\\rtmpose_m_end2end.onnx": "2bec7771c89ed178eac9275f43bd155153dba59120837a27f1543ec8a15d3dd0"
+  },
+  "0.5": {
+    "first": {
+      "KITTI-17": {
+        "ids": 9,
+        "seeds": 9,
+        "attempts": 393,
+        "abstentions": 367,
+        "all": {
+          "selected": 26,
+          "correct": 11,
+          "other": 12,
+          "unmatched": 3,
+          "absent": 1,
+          "other_per_selected": 0.46153846153846156
+        },
+        "stable": {
+          "selected": 12,
+          "correct": 10,
+          "other": 0,
+          "unmatched": 2,
+          "absent": 0,
+          "other_per_selected": 0.0
+        },
+        "after_gap": {
+          "selected": 14,
+          "correct": 1,
+          "other": 12,
+          "unmatched": 1,
+          "absent": 1,
+          "other_per_selected": 0.8571428571428571
+        },
+        "same_generation": {
+          "selected": 1,
+          "correct": 1,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": 0.0
+        },
+        "generation_change": {
+          "selected": 13,
+          "correct": 0,
+          "other": 12,
+          "unmatched": 1,
+          "absent": 1,
+          "other_per_selected": 0.9230769230769231
+        },
+        "return_frame": {
+          "selected": 8,
+          "correct": 1,
+          "other": 6,
+          "unmatched": 1,
+          "absent": 1,
+          "other_per_selected": 0.75
+        },
+        "same_generation_return": {
+          "selected": 1,
+          "correct": 1,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": 0.0
+        },
+        "generation_change_return": {
+          "selected": 7,
+          "correct": 0,
+          "other": 6,
+          "unmatched": 1,
+          "absent": 1,
+          "other_per_selected": 0.8571428571428571
+        },
+        "target_absent": {
+          "selected": 1,
+          "correct": 0,
+          "other": 1,
+          "unmatched": 0,
+          "absent": 1,
+          "other_per_selected": 1.0
+        }
+      },
+      "ETH-Pedcross2": {
+        "ids": 81,
+        "seeds": 81,
+        "attempts": 2708,
+        "abstentions": 2504,
+        "all": {
+          "selected": 204,
+          "correct": 177,
+          "other": 22,
+          "unmatched": 5,
+          "absent": 14,
+          "other_per_selected": 0.10784313725490197
+        },
+        "stable": {
+          "selected": 137,
+          "correct": 133,
+          "other": 1,
+          "unmatched": 3,
+          "absent": 2,
+          "other_per_selected": 0.0072992700729927005
+        },
+        "after_gap": {
+          "selected": 67,
+          "correct": 44,
+          "other": 21,
+          "unmatched": 2,
+          "absent": 12,
+          "other_per_selected": 0.31343283582089554
+        },
+        "same_generation": {
+          "selected": 1,
+          "correct": 1,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": 0.0
+        },
+        "generation_change": {
+          "selected": 66,
+          "correct": 43,
+          "other": 21,
+          "unmatched": 2,
+          "absent": 12,
+          "other_per_selected": 0.3181818181818182
+        },
+        "return_frame": {
+          "selected": 23,
+          "correct": 15,
+          "other": 7,
+          "unmatched": 1,
+          "absent": 5,
+          "other_per_selected": 0.30434782608695654
+        },
+        "same_generation_return": {
+          "selected": 1,
+          "correct": 1,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": 0.0
+        },
+        "generation_change_return": {
+          "selected": 22,
+          "correct": 14,
+          "other": 7,
+          "unmatched": 1,
+          "absent": 5,
+          "other_per_selected": 0.3181818181818182
+        },
+        "target_absent": {
+          "selected": 14,
+          "correct": 0,
+          "other": 13,
+          "unmatched": 1,
+          "absent": 14,
+          "other_per_selected": 0.9285714285714286
+        }
+      },
+      "ETH-Bahnhof": {
+        "ids": 86,
+        "seeds": 86,
+        "attempts": 1654,
+        "abstentions": 1399,
+        "all": {
+          "selected": 255,
+          "correct": 208,
+          "other": 43,
+          "unmatched": 4,
+          "absent": 30,
+          "other_per_selected": 0.16862745098039217
+        },
+        "stable": {
+          "selected": 201,
+          "correct": 187,
+          "other": 10,
+          "unmatched": 4,
+          "absent": 7,
+          "other_per_selected": 0.04975124378109453
+        },
+        "after_gap": {
+          "selected": 54,
+          "correct": 21,
+          "other": 33,
+          "unmatched": 0,
+          "absent": 23,
+          "other_per_selected": 0.6111111111111112
+        },
+        "same_generation": {
+          "selected": 14,
+          "correct": 10,
+          "other": 4,
+          "unmatched": 0,
+          "absent": 4,
+          "other_per_selected": 0.2857142857142857
+        },
+        "generation_change": {
+          "selected": 40,
+          "correct": 11,
+          "other": 29,
+          "unmatched": 0,
+          "absent": 19,
+          "other_per_selected": 0.725
+        },
+        "return_frame": {
+          "selected": 25,
+          "correct": 10,
+          "other": 15,
+          "unmatched": 0,
+          "absent": 11,
+          "other_per_selected": 0.6
+        },
+        "same_generation_return": {
+          "selected": 6,
+          "correct": 5,
+          "other": 1,
+          "unmatched": 0,
+          "absent": 1,
+          "other_per_selected": 0.16666666666666666
+        },
+        "generation_change_return": {
+          "selected": 19,
+          "correct": 5,
+          "other": 14,
+          "unmatched": 0,
+          "absent": 10,
+          "other_per_selected": 0.7368421052631579
+        },
+        "target_absent": {
+          "selected": 30,
+          "correct": 0,
+          "other": 27,
+          "unmatched": 3,
+          "absent": 30,
+          "other_per_selected": 0.9
+        }
+      },
+      "ADL-Rundle-8": {
+        "ids": 12,
+        "seeds": 12,
+        "attempts": 308,
+        "abstentions": 256,
+        "all": {
+          "selected": 52,
+          "correct": 40,
+          "other": 7,
+          "unmatched": 5,
+          "absent": 3,
+          "other_per_selected": 0.1346153846153846
+        },
+        "stable": {
+          "selected": 36,
+          "correct": 32,
+          "other": 0,
+          "unmatched": 4,
+          "absent": 3,
+          "other_per_selected": 0.0
+        },
+        "after_gap": {
+          "selected": 16,
+          "correct": 8,
+          "other": 7,
+          "unmatched": 1,
+          "absent": 0,
+          "other_per_selected": 0.4375
+        },
+        "same_generation": {
+          "selected": 0,
+          "correct": 0,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": null
+        },
+        "generation_change": {
+          "selected": 16,
+          "correct": 8,
+          "other": 7,
+          "unmatched": 1,
+          "absent": 0,
+          "other_per_selected": 0.4375
+        },
+        "return_frame": {
+          "selected": 4,
+          "correct": 2,
+          "other": 2,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": 0.5
+        },
+        "same_generation_return": {
+          "selected": 0,
+          "correct": 0,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": null
+        },
+        "generation_change_return": {
+          "selected": 4,
+          "correct": 2,
+          "other": 2,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": 0.5
+        },
+        "target_absent": {
+          "selected": 3,
+          "correct": 0,
+          "other": 0,
+          "unmatched": 3,
+          "absent": 3,
+          "other_per_selected": 0.0
+        }
+      },
+      "total": {
+        "ids": 188,
+        "seeds": 188,
+        "attempts": 5063,
+        "abstentions": 4526,
+        "all": {
+          "selected": 537,
+          "correct": 436,
+          "other": 84,
+          "unmatched": 17,
+          "absent": 48,
+          "other_per_selected": 0.1564245810055866
+        },
+        "stable": {
+          "selected": 386,
+          "correct": 362,
+          "other": 11,
+          "unmatched": 13,
+          "absent": 12,
+          "other_per_selected": 0.02849740932642487
+        },
+        "after_gap": {
+          "selected": 151,
+          "correct": 74,
+          "other": 73,
+          "unmatched": 4,
+          "absent": 36,
+          "other_per_selected": 0.48344370860927155
+        },
+        "same_generation": {
+          "selected": 16,
+          "correct": 12,
+          "other": 4,
+          "unmatched": 0,
+          "absent": 4,
+          "other_per_selected": 0.25
+        },
+        "generation_change": {
+          "selected": 135,
+          "correct": 62,
+          "other": 69,
+          "unmatched": 4,
+          "absent": 32,
+          "other_per_selected": 0.5111111111111111
+        },
+        "return_frame": {
+          "selected": 60,
+          "correct": 28,
+          "other": 30,
+          "unmatched": 2,
+          "absent": 17,
+          "other_per_selected": 0.5
+        },
+        "same_generation_return": {
+          "selected": 8,
+          "correct": 7,
+          "other": 1,
+          "unmatched": 0,
+          "absent": 1,
+          "other_per_selected": 0.125
+        },
+        "generation_change_return": {
+          "selected": 52,
+          "correct": 21,
+          "other": 29,
+          "unmatched": 2,
+          "absent": 16,
+          "other_per_selected": 0.5576923076923077
+        },
+        "target_absent": {
+          "selected": 48,
+          "correct": 0,
+          "other": 41,
+          "unmatched": 7,
+          "absent": 48,
+          "other_per_selected": 0.8541666666666666
+        }
+      }
+    },
+    "spaced": {
+      "KITTI-17": {
+        "ids": 9,
+        "seeds": 27,
+        "attempts": 375,
+        "abstentions": 323,
+        "all": {
+          "selected": 52,
+          "correct": 38,
+          "other": 11,
+          "unmatched": 3,
+          "absent": 2,
+          "other_per_selected": 0.21153846153846154
+        },
+        "stable": {
+          "selected": 37,
+          "correct": 35,
+          "other": 0,
+          "unmatched": 2,
+          "absent": 0,
+          "other_per_selected": 0.0
+        },
+        "after_gap": {
+          "selected": 15,
+          "correct": 3,
+          "other": 11,
+          "unmatched": 1,
+          "absent": 2,
+          "other_per_selected": 0.7333333333333333
+        },
+        "same_generation": {
+          "selected": 3,
+          "correct": 3,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": 0.0
+        },
+        "generation_change": {
+          "selected": 12,
+          "correct": 0,
+          "other": 11,
+          "unmatched": 1,
+          "absent": 2,
+          "other_per_selected": 0.9166666666666666
+        },
+        "return_frame": {
+          "selected": 8,
+          "correct": 2,
+          "other": 5,
+          "unmatched": 1,
+          "absent": 1,
+          "other_per_selected": 0.625
+        },
+        "same_generation_return": {
+          "selected": 2,
+          "correct": 2,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": 0.0
+        },
+        "generation_change_return": {
+          "selected": 6,
+          "correct": 0,
+          "other": 5,
+          "unmatched": 1,
+          "absent": 1,
+          "other_per_selected": 0.8333333333333334
+        },
+        "target_absent": {
+          "selected": 2,
+          "correct": 0,
+          "other": 2,
+          "unmatched": 0,
+          "absent": 2,
+          "other_per_selected": 1.0
+        }
+      },
+      "ETH-Pedcross2": {
+        "ids": 81,
+        "seeds": 176,
+        "attempts": 2613,
+        "abstentions": 2004,
+        "all": {
+          "selected": 609,
+          "correct": 563,
+          "other": 39,
+          "unmatched": 7,
+          "absent": 13,
+          "other_per_selected": 0.06403940886699508
+        },
+        "stable": {
+          "selected": 465,
+          "correct": 446,
+          "other": 12,
+          "unmatched": 7,
+          "absent": 3,
+          "other_per_selected": 0.025806451612903226
+        },
+        "after_gap": {
+          "selected": 144,
+          "correct": 117,
+          "other": 27,
+          "unmatched": 0,
+          "absent": 10,
+          "other_per_selected": 0.1875
+        },
+        "same_generation": {
+          "selected": 3,
+          "correct": 3,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": 0.0
+        },
+        "generation_change": {
+          "selected": 141,
+          "correct": 114,
+          "other": 27,
+          "unmatched": 0,
+          "absent": 10,
+          "other_per_selected": 0.19148936170212766
+        },
+        "return_frame": {
+          "selected": 56,
+          "correct": 43,
+          "other": 13,
+          "unmatched": 0,
+          "absent": 4,
+          "other_per_selected": 0.23214285714285715
+        },
+        "same_generation_return": {
+          "selected": 2,
+          "correct": 2,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": 0.0
+        },
+        "generation_change_return": {
+          "selected": 54,
+          "correct": 41,
+          "other": 13,
+          "unmatched": 0,
+          "absent": 4,
+          "other_per_selected": 0.24074074074074073
+        },
+        "target_absent": {
+          "selected": 13,
+          "correct": 0,
+          "other": 12,
+          "unmatched": 1,
+          "absent": 13,
+          "other_per_selected": 0.9230769230769231
+        }
+      },
+      "ETH-Bahnhof": {
+        "ids": 86,
+        "seeds": 112,
+        "attempts": 1628,
+        "abstentions": 1304,
+        "all": {
+          "selected": 324,
+          "correct": 270,
+          "other": 45,
+          "unmatched": 9,
+          "absent": 45,
+          "other_per_selected": 0.1388888888888889
+        },
+        "stable": {
+          "selected": 264,
+          "correct": 250,
+          "other": 6,
+          "unmatched": 8,
+          "absent": 12,
+          "other_per_selected": 0.022727272727272728
+        },
+        "after_gap": {
+          "selected": 60,
+          "correct": 20,
+          "other": 39,
+          "unmatched": 1,
+          "absent": 33,
+          "other_per_selected": 0.65
+        },
+        "same_generation": {
+          "selected": 17,
+          "correct": 10,
+          "other": 6,
+          "unmatched": 1,
+          "absent": 7,
+          "other_per_selected": 0.35294117647058826
+        },
+        "generation_change": {
+          "selected": 43,
+          "correct": 10,
+          "other": 33,
+          "unmatched": 0,
+          "absent": 26,
+          "other_per_selected": 0.7674418604651163
+        },
+        "return_frame": {
+          "selected": 27,
+          "correct": 9,
+          "other": 18,
+          "unmatched": 0,
+          "absent": 14,
+          "other_per_selected": 0.6666666666666666
+        },
+        "same_generation_return": {
+          "selected": 7,
+          "correct": 5,
+          "other": 2,
+          "unmatched": 0,
+          "absent": 2,
+          "other_per_selected": 0.2857142857142857
+        },
+        "generation_change_return": {
+          "selected": 20,
+          "correct": 4,
+          "other": 16,
+          "unmatched": 0,
+          "absent": 12,
+          "other_per_selected": 0.8
+        },
+        "target_absent": {
+          "selected": 45,
+          "correct": 0,
+          "other": 37,
+          "unmatched": 8,
+          "absent": 45,
+          "other_per_selected": 0.8222222222222222
+        }
+      },
+      "ADL-Rundle-8": {
+        "ids": 12,
+        "seeds": 23,
+        "attempts": 297,
+        "abstentions": 217,
+        "all": {
+          "selected": 80,
+          "correct": 62,
+          "other": 12,
+          "unmatched": 6,
+          "absent": 8,
+          "other_per_selected": 0.15
+        },
+        "stable": {
+          "selected": 68,
+          "correct": 57,
+          "other": 5,
+          "unmatched": 6,
+          "absent": 6,
+          "other_per_selected": 0.07352941176470588
+        },
+        "after_gap": {
+          "selected": 12,
+          "correct": 5,
+          "other": 7,
+          "unmatched": 0,
+          "absent": 2,
+          "other_per_selected": 0.5833333333333334
+        },
+        "same_generation": {
+          "selected": 0,
+          "correct": 0,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": null
+        },
+        "generation_change": {
+          "selected": 12,
+          "correct": 5,
+          "other": 7,
+          "unmatched": 0,
+          "absent": 2,
+          "other_per_selected": 0.5833333333333334
+        },
+        "return_frame": {
+          "selected": 5,
+          "correct": 3,
+          "other": 2,
+          "unmatched": 0,
+          "absent": 1,
+          "other_per_selected": 0.4
+        },
+        "same_generation_return": {
+          "selected": 0,
+          "correct": 0,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": null
+        },
+        "generation_change_return": {
+          "selected": 5,
+          "correct": 3,
+          "other": 2,
+          "unmatched": 0,
+          "absent": 1,
+          "other_per_selected": 0.4
+        },
+        "target_absent": {
+          "selected": 8,
+          "correct": 0,
+          "other": 2,
+          "unmatched": 6,
+          "absent": 8,
+          "other_per_selected": 0.25
+        }
+      },
+      "total": {
+        "ids": 188,
+        "seeds": 338,
+        "attempts": 4913,
+        "abstentions": 3848,
+        "all": {
+          "selected": 1065,
+          "correct": 933,
+          "other": 107,
+          "unmatched": 25,
+          "absent": 68,
+          "other_per_selected": 0.10046948356807511
+        },
+        "stable": {
+          "selected": 834,
+          "correct": 788,
+          "other": 23,
+          "unmatched": 23,
+          "absent": 21,
+          "other_per_selected": 0.027577937649880094
+        },
+        "after_gap": {
+          "selected": 231,
+          "correct": 145,
+          "other": 84,
+          "unmatched": 2,
+          "absent": 47,
+          "other_per_selected": 0.36363636363636365
+        },
+        "same_generation": {
+          "selected": 23,
+          "correct": 16,
+          "other": 6,
+          "unmatched": 1,
+          "absent": 7,
+          "other_per_selected": 0.2608695652173913
+        },
+        "generation_change": {
+          "selected": 208,
+          "correct": 129,
+          "other": 78,
+          "unmatched": 1,
+          "absent": 40,
+          "other_per_selected": 0.375
+        },
+        "return_frame": {
+          "selected": 96,
+          "correct": 57,
+          "other": 38,
+          "unmatched": 1,
+          "absent": 20,
+          "other_per_selected": 0.3958333333333333
+        },
+        "same_generation_return": {
+          "selected": 11,
+          "correct": 9,
+          "other": 2,
+          "unmatched": 0,
+          "absent": 2,
+          "other_per_selected": 0.18181818181818182
+        },
+        "generation_change_return": {
+          "selected": 85,
+          "correct": 48,
+          "other": 36,
+          "unmatched": 1,
+          "absent": 18,
+          "other_per_selected": 0.4235294117647059
+        },
+        "target_absent": {
+          "selected": 68,
+          "correct": 0,
+          "other": 53,
+          "unmatched": 15,
+          "absent": 68,
+          "other_per_selected": 0.7794117647058824
+        }
+      }
+    }
+  },
+  "0.3": {
+    "first": {
+      "KITTI-17": {
+        "ids": 9,
+        "seeds": 9,
+        "attempts": 393,
+        "abstentions": 367,
+        "all": {
+          "selected": 26,
+          "correct": 13,
+          "other": 12,
+          "unmatched": 1,
+          "absent": 1,
+          "other_per_selected": 0.46153846153846156
+        },
+        "stable": {
+          "selected": 12,
+          "correct": 12,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": 0.0
+        },
+        "after_gap": {
+          "selected": 14,
+          "correct": 1,
+          "other": 12,
+          "unmatched": 1,
+          "absent": 1,
+          "other_per_selected": 0.8571428571428571
+        },
+        "same_generation": {
+          "selected": 1,
+          "correct": 1,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": 0.0
+        },
+        "generation_change": {
+          "selected": 13,
+          "correct": 0,
+          "other": 12,
+          "unmatched": 1,
+          "absent": 1,
+          "other_per_selected": 0.9230769230769231
+        },
+        "return_frame": {
+          "selected": 8,
+          "correct": 1,
+          "other": 6,
+          "unmatched": 1,
+          "absent": 1,
+          "other_per_selected": 0.75
+        },
+        "same_generation_return": {
+          "selected": 1,
+          "correct": 1,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": 0.0
+        },
+        "generation_change_return": {
+          "selected": 7,
+          "correct": 0,
+          "other": 6,
+          "unmatched": 1,
+          "absent": 1,
+          "other_per_selected": 0.8571428571428571
+        },
+        "target_absent": {
+          "selected": 1,
+          "correct": 0,
+          "other": 1,
+          "unmatched": 0,
+          "absent": 1,
+          "other_per_selected": 1.0
+        }
+      },
+      "ETH-Pedcross2": {
+        "ids": 83,
+        "seeds": 83,
+        "attempts": 2739,
+        "abstentions": 2546,
+        "all": {
+          "selected": 193,
+          "correct": 170,
+          "other": 20,
+          "unmatched": 3,
+          "absent": 11,
+          "other_per_selected": 0.10362694300518134
+        },
+        "stable": {
+          "selected": 135,
+          "correct": 132,
+          "other": 1,
+          "unmatched": 2,
+          "absent": 2,
+          "other_per_selected": 0.007407407407407408
+        },
+        "after_gap": {
+          "selected": 58,
+          "correct": 38,
+          "other": 19,
+          "unmatched": 1,
+          "absent": 9,
+          "other_per_selected": 0.3275862068965517
+        },
+        "same_generation": {
+          "selected": 1,
+          "correct": 1,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": 0.0
+        },
+        "generation_change": {
+          "selected": 57,
+          "correct": 37,
+          "other": 19,
+          "unmatched": 1,
+          "absent": 9,
+          "other_per_selected": 0.3333333333333333
+        },
+        "return_frame": {
+          "selected": 19,
+          "correct": 13,
+          "other": 6,
+          "unmatched": 0,
+          "absent": 3,
+          "other_per_selected": 0.3157894736842105
+        },
+        "same_generation_return": {
+          "selected": 1,
+          "correct": 1,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": 0.0
+        },
+        "generation_change_return": {
+          "selected": 18,
+          "correct": 12,
+          "other": 6,
+          "unmatched": 0,
+          "absent": 3,
+          "other_per_selected": 0.3333333333333333
+        },
+        "target_absent": {
+          "selected": 11,
+          "correct": 0,
+          "other": 10,
+          "unmatched": 1,
+          "absent": 11,
+          "other_per_selected": 0.9090909090909091
+        }
+      },
+      "ETH-Bahnhof": {
+        "ids": 86,
+        "seeds": 86,
+        "attempts": 1654,
+        "abstentions": 1399,
+        "all": {
+          "selected": 255,
+          "correct": 209,
+          "other": 43,
+          "unmatched": 3,
+          "absent": 30,
+          "other_per_selected": 0.16862745098039217
+        },
+        "stable": {
+          "selected": 201,
+          "correct": 188,
+          "other": 10,
+          "unmatched": 3,
+          "absent": 7,
+          "other_per_selected": 0.04975124378109453
+        },
+        "after_gap": {
+          "selected": 54,
+          "correct": 21,
+          "other": 33,
+          "unmatched": 0,
+          "absent": 23,
+          "other_per_selected": 0.6111111111111112
+        },
+        "same_generation": {
+          "selected": 14,
+          "correct": 10,
+          "other": 4,
+          "unmatched": 0,
+          "absent": 4,
+          "other_per_selected": 0.2857142857142857
+        },
+        "generation_change": {
+          "selected": 40,
+          "correct": 11,
+          "other": 29,
+          "unmatched": 0,
+          "absent": 19,
+          "other_per_selected": 0.725
+        },
+        "return_frame": {
+          "selected": 25,
+          "correct": 10,
+          "other": 15,
+          "unmatched": 0,
+          "absent": 11,
+          "other_per_selected": 0.6
+        },
+        "same_generation_return": {
+          "selected": 6,
+          "correct": 5,
+          "other": 1,
+          "unmatched": 0,
+          "absent": 1,
+          "other_per_selected": 0.16666666666666666
+        },
+        "generation_change_return": {
+          "selected": 19,
+          "correct": 5,
+          "other": 14,
+          "unmatched": 0,
+          "absent": 10,
+          "other_per_selected": 0.7368421052631579
+        },
+        "target_absent": {
+          "selected": 30,
+          "correct": 0,
+          "other": 27,
+          "unmatched": 3,
+          "absent": 30,
+          "other_per_selected": 0.9
+        }
+      },
+      "ADL-Rundle-8": {
+        "ids": 12,
+        "seeds": 12,
+        "attempts": 308,
+        "abstentions": 256,
+        "all": {
+          "selected": 52,
+          "correct": 40,
+          "other": 7,
+          "unmatched": 5,
+          "absent": 3,
+          "other_per_selected": 0.1346153846153846
+        },
+        "stable": {
+          "selected": 36,
+          "correct": 32,
+          "other": 0,
+          "unmatched": 4,
+          "absent": 3,
+          "other_per_selected": 0.0
+        },
+        "after_gap": {
+          "selected": 16,
+          "correct": 8,
+          "other": 7,
+          "unmatched": 1,
+          "absent": 0,
+          "other_per_selected": 0.4375
+        },
+        "same_generation": {
+          "selected": 0,
+          "correct": 0,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": null
+        },
+        "generation_change": {
+          "selected": 16,
+          "correct": 8,
+          "other": 7,
+          "unmatched": 1,
+          "absent": 0,
+          "other_per_selected": 0.4375
+        },
+        "return_frame": {
+          "selected": 4,
+          "correct": 2,
+          "other": 2,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": 0.5
+        },
+        "same_generation_return": {
+          "selected": 0,
+          "correct": 0,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": null
+        },
+        "generation_change_return": {
+          "selected": 4,
+          "correct": 2,
+          "other": 2,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": 0.5
+        },
+        "target_absent": {
+          "selected": 3,
+          "correct": 0,
+          "other": 0,
+          "unmatched": 3,
+          "absent": 3,
+          "other_per_selected": 0.0
+        }
+      },
+      "total": {
+        "ids": 190,
+        "seeds": 190,
+        "attempts": 5094,
+        "abstentions": 4568,
+        "all": {
+          "selected": 526,
+          "correct": 432,
+          "other": 82,
+          "unmatched": 12,
+          "absent": 45,
+          "other_per_selected": 0.155893536121673
+        },
+        "stable": {
+          "selected": 384,
+          "correct": 364,
+          "other": 11,
+          "unmatched": 9,
+          "absent": 12,
+          "other_per_selected": 0.028645833333333332
+        },
+        "after_gap": {
+          "selected": 142,
+          "correct": 68,
+          "other": 71,
+          "unmatched": 3,
+          "absent": 33,
+          "other_per_selected": 0.5
+        },
+        "same_generation": {
+          "selected": 16,
+          "correct": 12,
+          "other": 4,
+          "unmatched": 0,
+          "absent": 4,
+          "other_per_selected": 0.25
+        },
+        "generation_change": {
+          "selected": 126,
+          "correct": 56,
+          "other": 67,
+          "unmatched": 3,
+          "absent": 29,
+          "other_per_selected": 0.5317460317460317
+        },
+        "return_frame": {
+          "selected": 56,
+          "correct": 26,
+          "other": 29,
+          "unmatched": 1,
+          "absent": 15,
+          "other_per_selected": 0.5178571428571429
+        },
+        "same_generation_return": {
+          "selected": 8,
+          "correct": 7,
+          "other": 1,
+          "unmatched": 0,
+          "absent": 1,
+          "other_per_selected": 0.125
+        },
+        "generation_change_return": {
+          "selected": 48,
+          "correct": 19,
+          "other": 28,
+          "unmatched": 1,
+          "absent": 14,
+          "other_per_selected": 0.5833333333333334
+        },
+        "target_absent": {
+          "selected": 45,
+          "correct": 0,
+          "other": 38,
+          "unmatched": 7,
+          "absent": 45,
+          "other_per_selected": 0.8444444444444444
+        }
+      }
+    },
+    "spaced": {
+      "KITTI-17": {
+        "ids": 9,
+        "seeds": 27,
+        "attempts": 375,
+        "abstentions": 321,
+        "all": {
+          "selected": 54,
+          "correct": 42,
+          "other": 12,
+          "unmatched": 0,
+          "absent": 2,
+          "other_per_selected": 0.2222222222222222
+        },
+        "stable": {
+          "selected": 39,
+          "correct": 39,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": 0.0
+        },
+        "after_gap": {
+          "selected": 15,
+          "correct": 3,
+          "other": 12,
+          "unmatched": 0,
+          "absent": 2,
+          "other_per_selected": 0.8
+        },
+        "same_generation": {
+          "selected": 3,
+          "correct": 3,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": 0.0
+        },
+        "generation_change": {
+          "selected": 12,
+          "correct": 0,
+          "other": 12,
+          "unmatched": 0,
+          "absent": 2,
+          "other_per_selected": 1.0
+        },
+        "return_frame": {
+          "selected": 8,
+          "correct": 2,
+          "other": 6,
+          "unmatched": 0,
+          "absent": 1,
+          "other_per_selected": 0.75
+        },
+        "same_generation_return": {
+          "selected": 2,
+          "correct": 2,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": 0.0
+        },
+        "generation_change_return": {
+          "selected": 6,
+          "correct": 0,
+          "other": 6,
+          "unmatched": 0,
+          "absent": 1,
+          "other_per_selected": 1.0
+        },
+        "target_absent": {
+          "selected": 2,
+          "correct": 0,
+          "other": 2,
+          "unmatched": 0,
+          "absent": 2,
+          "other_per_selected": 1.0
+        }
+      },
+      "ETH-Pedcross2": {
+        "ids": 83,
+        "seeds": 180,
+        "attempts": 2642,
+        "abstentions": 2038,
+        "all": {
+          "selected": 604,
+          "correct": 560,
+          "other": 42,
+          "unmatched": 2,
+          "absent": 12,
+          "other_per_selected": 0.0695364238410596
+        },
+        "stable": {
+          "selected": 462,
+          "correct": 446,
+          "other": 14,
+          "unmatched": 2,
+          "absent": 3,
+          "other_per_selected": 0.030303030303030304
+        },
+        "after_gap": {
+          "selected": 142,
+          "correct": 114,
+          "other": 28,
+          "unmatched": 0,
+          "absent": 9,
+          "other_per_selected": 0.19718309859154928
+        },
+        "same_generation": {
+          "selected": 4,
+          "correct": 4,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": 0.0
+        },
+        "generation_change": {
+          "selected": 138,
+          "correct": 110,
+          "other": 28,
+          "unmatched": 0,
+          "absent": 9,
+          "other_per_selected": 0.2028985507246377
+        },
+        "return_frame": {
+          "selected": 56,
+          "correct": 43,
+          "other": 13,
+          "unmatched": 0,
+          "absent": 3,
+          "other_per_selected": 0.23214285714285715
+        },
+        "same_generation_return": {
+          "selected": 3,
+          "correct": 3,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": 0.0
+        },
+        "generation_change_return": {
+          "selected": 53,
+          "correct": 40,
+          "other": 13,
+          "unmatched": 0,
+          "absent": 3,
+          "other_per_selected": 0.24528301886792453
+        },
+        "target_absent": {
+          "selected": 12,
+          "correct": 0,
+          "other": 11,
+          "unmatched": 1,
+          "absent": 12,
+          "other_per_selected": 0.9166666666666666
+        }
+      },
+      "ETH-Bahnhof": {
+        "ids": 86,
+        "seeds": 112,
+        "attempts": 1628,
+        "abstentions": 1304,
+        "all": {
+          "selected": 324,
+          "correct": 271,
+          "other": 45,
+          "unmatched": 8,
+          "absent": 45,
+          "other_per_selected": 0.1388888888888889
+        },
+        "stable": {
+          "selected": 264,
+          "correct": 251,
+          "other": 6,
+          "unmatched": 7,
+          "absent": 12,
+          "other_per_selected": 0.022727272727272728
+        },
+        "after_gap": {
+          "selected": 60,
+          "correct": 20,
+          "other": 39,
+          "unmatched": 1,
+          "absent": 33,
+          "other_per_selected": 0.65
+        },
+        "same_generation": {
+          "selected": 17,
+          "correct": 10,
+          "other": 6,
+          "unmatched": 1,
+          "absent": 7,
+          "other_per_selected": 0.35294117647058826
+        },
+        "generation_change": {
+          "selected": 43,
+          "correct": 10,
+          "other": 33,
+          "unmatched": 0,
+          "absent": 26,
+          "other_per_selected": 0.7674418604651163
+        },
+        "return_frame": {
+          "selected": 27,
+          "correct": 9,
+          "other": 18,
+          "unmatched": 0,
+          "absent": 14,
+          "other_per_selected": 0.6666666666666666
+        },
+        "same_generation_return": {
+          "selected": 7,
+          "correct": 5,
+          "other": 2,
+          "unmatched": 0,
+          "absent": 2,
+          "other_per_selected": 0.2857142857142857
+        },
+        "generation_change_return": {
+          "selected": 20,
+          "correct": 4,
+          "other": 16,
+          "unmatched": 0,
+          "absent": 12,
+          "other_per_selected": 0.8
+        },
+        "target_absent": {
+          "selected": 45,
+          "correct": 0,
+          "other": 37,
+          "unmatched": 8,
+          "absent": 45,
+          "other_per_selected": 0.8222222222222222
+        }
+      },
+      "ADL-Rundle-8": {
+        "ids": 12,
+        "seeds": 23,
+        "attempts": 297,
+        "abstentions": 217,
+        "all": {
+          "selected": 80,
+          "correct": 62,
+          "other": 12,
+          "unmatched": 6,
+          "absent": 8,
+          "other_per_selected": 0.15
+        },
+        "stable": {
+          "selected": 68,
+          "correct": 57,
+          "other": 5,
+          "unmatched": 6,
+          "absent": 6,
+          "other_per_selected": 0.07352941176470588
+        },
+        "after_gap": {
+          "selected": 12,
+          "correct": 5,
+          "other": 7,
+          "unmatched": 0,
+          "absent": 2,
+          "other_per_selected": 0.5833333333333334
+        },
+        "same_generation": {
+          "selected": 0,
+          "correct": 0,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": null
+        },
+        "generation_change": {
+          "selected": 12,
+          "correct": 5,
+          "other": 7,
+          "unmatched": 0,
+          "absent": 2,
+          "other_per_selected": 0.5833333333333334
+        },
+        "return_frame": {
+          "selected": 5,
+          "correct": 3,
+          "other": 2,
+          "unmatched": 0,
+          "absent": 1,
+          "other_per_selected": 0.4
+        },
+        "same_generation_return": {
+          "selected": 0,
+          "correct": 0,
+          "other": 0,
+          "unmatched": 0,
+          "absent": 0,
+          "other_per_selected": null
+        },
+        "generation_change_return": {
+          "selected": 5,
+          "correct": 3,
+          "other": 2,
+          "unmatched": 0,
+          "absent": 1,
+          "other_per_selected": 0.4
+        },
+        "target_absent": {
+          "selected": 8,
+          "correct": 0,
+          "other": 2,
+          "unmatched": 6,
+          "absent": 8,
+          "other_per_selected": 0.25
+        }
+      },
+      "total": {
+        "ids": 190,
+        "seeds": 342,
+        "attempts": 4942,
+        "abstentions": 3880,
+        "all": {
+          "selected": 1062,
+          "correct": 935,
+          "other": 111,
+          "unmatched": 16,
+          "absent": 67,
+          "other_per_selected": 0.10451977401129943
+        },
+        "stable": {
+          "selected": 833,
+          "correct": 793,
+          "other": 25,
+          "unmatched": 15,
+          "absent": 21,
+          "other_per_selected": 0.030012004801920768
+        },
+        "after_gap": {
+          "selected": 229,
+          "correct": 142,
+          "other": 86,
+          "unmatched": 1,
+          "absent": 46,
+          "other_per_selected": 0.37554585152838427
+        },
+        "same_generation": {
+          "selected": 24,
+          "correct": 17,
+          "other": 6,
+          "unmatched": 1,
+          "absent": 7,
+          "other_per_selected": 0.25
+        },
+        "generation_change": {
+          "selected": 205,
+          "correct": 125,
+          "other": 80,
+          "unmatched": 0,
+          "absent": 39,
+          "other_per_selected": 0.3902439024390244
+        },
+        "return_frame": {
+          "selected": 96,
+          "correct": 57,
+          "other": 39,
+          "unmatched": 0,
+          "absent": 19,
+          "other_per_selected": 0.40625
+        },
+        "same_generation_return": {
+          "selected": 12,
+          "correct": 10,
+          "other": 2,
+          "unmatched": 0,
+          "absent": 2,
+          "other_per_selected": 0.16666666666666666
+        },
+        "generation_change_return": {
+          "selected": 84,
+          "correct": 47,
+          "other": 37,
+          "unmatched": 0,
+          "absent": 17,
+          "other_per_selected": 0.44047619047619047
+        },
+        "target_absent": {
+          "selected": 67,
+          "correct": 0,
+          "other": 52,
+          "unmatched": 15,
+          "absent": 67,
+          "other_per_selected": 0.7761194029850746
+        }
+      }
+    }
+  }
+}

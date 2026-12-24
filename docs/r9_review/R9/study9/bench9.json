@@ -1,0 +1,120 @@
+{
+  "python": "3.12.16",
+  "onnxruntime": "1.32.0",
+  "numpy": "2.5.5",
+  "opencv": "5.1.0",
+  "cpu_threads": 4,
+  "recordings": [
+    {
+      "arm": "strict",
+      "samples": 337,
+      "checked": 13,
+      "unchanged_base": true,
+      "extra_pose": 2,
+      "delayed": 5
+    },
+    {
+      "arm": "solo",
+      "samples": 337,
+      "checked": 13,
+      "unchanged_base": true,
+      "extra_pose": 2,
+      "delayed": 7
+    },
+    {
+      "arm": "strict",
+      "samples": 305,
+      "checked": 14,
+      "unchanged_base": true,
+      "extra_pose": 0,
+      "delayed": 0
+    },
+    {
+      "arm": "solo",
+      "samples": 305,
+      "checked": 14,
+      "unchanged_base": true,
+      "extra_pose": 2,
+      "delayed": 3
+    },
+    {
+      "arm": "strict",
+      "samples": 335,
+      "checked": 8,
+      "unchanged_base": true,
+      "extra_pose": 3,
+      "delayed": 0
+    },
+    {
+      "arm": "solo",
+      "samples": 335,
+      "checked": 8,
+      "unchanged_base": true,
+      "extra_pose": 3,
+      "delayed": 0
+    },
+    {
+      "arm": "strict",
+      "samples": 310,
+      "checked": 10,
+      "unchanged_base": true,
+      "extra_pose": 0,
+      "delayed": 0
+    },
+    {
+      "arm": "solo",
+      "samples": 310,
+      "checked": 10,
+      "unchanged_base": true,
+      "extra_pose": 1,
+      "delayed": 0
+    }
+  ],
+  "performance": {
+    "r81": {
+      "n": 1287,
+      "p50_ms": 44.47630001232028,
+      "p95_ms": 54.16923997690902,
+      "p99_ms": 59.49646999360994,
+      "max_ms": 141.1630999937188,
+      "over_budget": 1,
+      "delay_ms": []
+    },
+    "strict": {
+      "n": 1287,
+      "p50_ms": 44.804499979363754,
+      "p95_ms": 54.793839997728355,
+      "p99_ms": 60.405541996588,
+      "max_ms": 68.99459997657686,
+      "over_budget": 0,
+      "delay_ms": [
+        133.33333333333286,
+        133.3333333333364,
+        199.9999999999993,
+        133.33333333333286,
+        199.9999999999993
+      ]
+    },
+    "solo": {
+      "n": 1287,
+      "p50_ms": 44.67279999516904,
+      "p95_ms": 54.99019999115262,
+      "p99_ms": 60.11660800490063,
+      "max_ms": 77.59810000425205,
+      "over_budget": 0,
+      "delay_ms": [
+        133.33333333333286,
+        133.3333333333364,
+        199.9999999999993,
+        199.9999999999993,
+        199.9999999999993,
+        133.33333333333286,
+        199.9999999999993,
+        200.00000000000017,
+        133.33333333333286,
+        199.9999999999993
+      ]
+    }
+  },
+  "note": "Recording identifiers omitted. Same four videos per arm. CPU step only."
+}

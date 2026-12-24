@@ -1,0 +1,13 @@
+﻿split,view,method,locked_samples,side,diagonal,front,unknown
+test,diagonal,new,2807,0,2743,15,49
+test,diagonal,old,2807,0,2559,196,52
+test,front,new,1135,0,0,1121,14
+test,front,old,1135,0,0,886,249
+test,side,new,2127,1999,48,0,80
+test,side,old,2127,2047,0,0,80
+val,diagonal,new,2064,4,2009,0,51
+val,diagonal,old,2064,0,1717,298,49
+val,front,new,340,0,0,333,7
+val,front,old,340,0,0,323,17
+val,side,new,1159,1046,20,0,93
+val,side,old,1159,1083,0,0,76

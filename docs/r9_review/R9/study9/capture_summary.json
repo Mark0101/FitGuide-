@@ -1,0 +1,16 @@
+[
+  {
+    "mode": "strict",
+    "videos": 33,
+    "samples": 9922,
+    "extra_pose": 23,
+    "baseline_changes": 0
+  },
+  {
+    "mode": "solo",
+    "videos": 33,
+    "samples": 9922,
+    "extra_pose": 73,
+    "baseline_changes": 0
+  }
+]
